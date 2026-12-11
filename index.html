@@ -702,7 +702,11 @@ const DIVERSE = { id: "diverse", name: "Diverse Fächer", werkzeuge: [
 const LEHRPERSONEN = { id: "lehrpersonen", name: "Tools für Lehrpersonen", werkzeuge: [
   { name: "Wortwolken", info: "Aus Text eine gestaltete Wortwolke erstellen, Form und Farben wählen · Download als PNG, JPG oder SVG · kostenlos, ohne Anmeldung", url: "https://www.wortwolken.com/" },
   { name: "Kahoot! erstellen", info: "Eigene Quiz für die ganze Klasse erstellen und starten · Kahoot-Konto nötig, Gratisplan für Lehrpersonen", url: "https://create.kahoot.it/" },
-  { name: "Wordwall", info: "Quiz, Zuordnungen und Lernspiele erstellen · Klasse spielt über Link, auch als Arbeitsblatt druckbar", url: "https://wordwall.net/de" },
+  { name: "Wordwall", info: "Quiz, Zuordnungen und Lernspiele erstellen · Klasse spielt über Link, auch als Arbeitsblatt druckbar", url: "https://wordwall.net/de" }
+]};
+
+// Fächerübergreifend · Reiter «Rätsel & Quiz»: gleicher Aufbau wie die Werkzeuge
+const RAETSEL_QUIZ = { id: "start", name: "Rätsel & Quiz", werkzeuge: [
   { name: "Weihnachtsquiz Streckung", eigen: true, info: "Mathematik 3. Oberstufe · «Der Streck-Kopierer spinnt!» · 5 Fragen für den Beamer, ca. 5 Minuten, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-streckung.html" }
 ]};
 
@@ -996,9 +1000,10 @@ function render() {
   if (istFaecherprojekt) {
     out.push(h("p", { class: "lp" }, {
       projekte: "Hier erscheinen fächerübergreifende Projekte.",
-      quiz: "Hier erscheinen fächerübergreifende Rätsel und Quiz.",
+      quiz: RAETSEL_QUIZ.werkzeuge.length ? "Rätsel und Quiz für die Klasse, zum Beispiel am Beamer." : "Hier erscheinen fächerübergreifende Rätsel und Quiz.",
       "dies-und-das": "Hier erscheinen weitere fächerübergreifende Materialien und Ideen."
     }[state.tab]));
+    if (state.tab === "quiz" && RAETSEL_QUIZ.werkzeuge.length) out.push(toolGrid(RAETSEL_QUIZ));
   } else if (istLP) {
     out.push(h("section", { "data-fach": "lehrpersonen" },
       h("p", { class: "lp" }, "Werkzeuge zum Vorbereiten und Gestalten des Unterrichts. Sie erscheinen nicht bei den Werkzeugen der Schülerinnen und Schüler."),
