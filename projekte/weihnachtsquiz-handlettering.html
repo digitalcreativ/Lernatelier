@@ -6,7 +6,7 @@
 <title>Weihnachtsquiz: Lettering-Detektive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Great+Vibes&family=Playfair+Display:wght@700&family=Pacifico&family=Dancing+Script:wght@500;700&family=Bebas+Neue&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700&family=Dancing+Script:wght@500;700&family=Bebas+Neue&display=swap">
 <style>
   /* Farben aus dem Lernatelier-Layout: Salbei, Altrosa, Senf */
   :root {
@@ -95,6 +95,15 @@
   .f-mono   { font-family: "Dancing Script", cursive; font-weight: 500; color: #555; }
   .f-block  { font-family: "Bebas Neue", sans-serif; letter-spacing: .04em; }
   .lettering span.l { display: inline-block; }
+  /* vergessene Bleistift-Hilfslinien */
+  .lettering.guides {
+    background:
+      linear-gradient(#a9a9a9, #a9a9a9) 0 34% / 100% 1px no-repeat,
+      linear-gradient(#a9a9a9, #a9a9a9) 0 52% / 100% 1px no-repeat,
+      linear-gradient(#a9a9a9, #a9a9a9) 0 70% / 100% 1px no-repeat,
+      repeating-linear-gradient(110deg, transparent 0 58px, rgba(150,150,150,.55) 58px 59px),
+      #fff;
+  }
 
   /* Karte im A6-Querformat für den Platz-Fehler */
   .card-a6 {
@@ -201,113 +210,25 @@
 
   <!-- Start -->
   <section class="slide active">
-    <div class="emoji"><span class="wobble">✒️</span>🎄</div>
+    <div class="emoji"><span class="wobble">🕵️</span>🎄</div>
     <h1>Lettering-Detektive</h1>
-    <p>Bevor ihr eure Weihnachtskarten gestaltet: Wie gut kennt ihr euch mit Handlettering aus?</p>
+    <p>Bevor ihr eure Weihnachtskarten gestaltet: Jeder Schriftzug hat einen typischen Anfängerfehler. Findet ihn!</p>
     <ul class="rules">
       <li>👥 Arbeitet in Zweier- oder Dreierteams</li>
       <li>✏️ Schreibt pro Frage den richtigen Buchstaben (a, b oder c) auf einen Zettel</li>
-      <li>🔍 Runde 1: Stile erkennen · 20 Sekunden pro Frage</li>
-      <li>🕵️ Runde 2: Finde den Fehler · 30 Sekunden pro Frage</li>
+      <li>⏱️ 7 Fragen, je 30 Sekunden</li>
       <li>🍫 Das Team mit den meisten Punkten gewinnt Schokolade</li>
     </ul>
   </section>
 
-  <!-- Runde 1 -->
-  <section class="slide">
-    <div class="emoji">🔍</div>
-    <span class="tag">Runde 1</span>
-    <h1>Stile erkennen</h1>
-    <p>Ihr seht einen Schriftzug. Welcher Stil oder welche Technik steckt dahinter?</p>
-    <p class="big">4 Fragen · je 20 Sekunden</p>
-  </section>
-
   <section class="slide">
     <span class="tag">Frage 1</span>
-    <h2>Welcher Lettering-Stil ist das?</h2>
-    <div class="lettering"><span class="f-brush">Zimtstern</span></div>
-    <ul class="options">
-      <li><b>a)</b>Blockbuchstaben</li>
-      <li class="correct"><b>b)</b>Brush Lettering</li>
-      <li><b>c)</b>Bounce Lettering</li>
-    </ul>
-    <div class="timer" data-seconds="20">⏱️ 20 s</div>
-    <button class="reveal">Lösung zeigen</button>
-    <div class="answer">
-      <p class="result">b) Brush Lettering</p>
-      <p>Erkennbar am Wechsel von dick und dünn: <span class="big">Abstriche</span> (der Stift fährt nach unten) sind dick, <span class="big">Aufstriche</span> (nach oben) sind dünn. Das gelingt mit einem Brush Pen und mehr oder weniger Druck.</p>
-    </div>
-  </section>
-
-  <section class="slide">
-    <span class="tag">Frage 2</span>
-    <h2>Wie heissen die kleinen «Füsschen» und Querstriche an den Enden der Buchstaben?</h2>
-    <div class="lettering"><span class="f-serif">Advent</span></div>
-    <ul class="options">
-      <li class="correct"><b>a)</b>Serifen</li>
-      <li><b>b)</b>Schnörkel</li>
-      <li><b>c)</b>Haarstriche</li>
-    </ul>
-    <div class="timer" data-seconds="20">⏱️ 20 s</div>
-    <button class="reveal">Lösung zeigen</button>
-    <div class="answer">
-      <p class="result">a) Serifen</p>
-      <p>Serifen sind die kleinen Abschlussstriche an den Buchstabenenden, zum Beispiel unten am «A» und oben am «d». Eine Schrift mit Serifen wirkt elegant und klassisch.</p>
-    </div>
-  </section>
-
-  <section class="slide">
-    <span class="tag">Frage 3</span>
-    <h2>Die Buchstaben hüpfen über und unter die Linie. Wie heisst dieser Stil?</h2>
-    <div class="lettering"><span class="f-bounce" id="bounce-word">Merry Christmas</span></div>
-    <ul class="options">
-      <li><b>a)</b>Faux Calligraphy</li>
-      <li><b>b)</b>Outline Lettering</li>
-      <li class="correct"><b>c)</b>Bounce Lettering</li>
-    </ul>
-    <div class="timer" data-seconds="20">⏱️ 20 s</div>
-    <button class="reveal">Lösung zeigen</button>
-    <div class="answer">
-      <p class="result">c) Bounce Lettering</p>
-      <p>Beim Bounce Lettering «hüpfen» die Buchstaben absichtlich über und unter die Grundlinie. Das wirkt fröhlich und verspielt, passt also super zu Weihnachtskarten.</p>
-    </div>
-  </section>
-
-  <section class="slide">
-    <span class="tag">Frage 4</span>
-    <h2>Faux Calligraphy: Du hast das Wort mit einem dünnen Stift geschrieben. Was machst du als Nächstes?</h2>
-    <div class="lettering small"><span class="f-mono">Joy</span></div>
-    <ul class="options">
-      <li><b>a)</b>Bei allen Aufstrichen eine zweite Linie ziehen</li>
-      <li class="correct"><b>b)</b>Bei allen Abstrichen eine zweite Linie ziehen und ausmalen</li>
-      <li><b>c)</b>Alles mit einem dicken Filzstift nachfahren</li>
-    </ul>
-    <div class="timer" data-seconds="20">⏱️ 20 s</div>
-    <button class="reveal">Lösung zeigen</button>
-    <div class="answer">
-      <p class="result">b) Abstriche verdoppeln und ausmalen</p>
-      <p>«Faux» heisst «falsch»: Du machst eine Kalligrafie ohne Pinsel nach. Dort, wo der Stift nach unten fährt, ziehst du eine zweite Linie daneben und malst den Zwischenraum aus. So entsteht der dick-dünn-Effekt.</p>
-      <div class="lettering small"><span class="f-brush">Joy</span></div>
-    </div>
-  </section>
-
-  <!-- Runde 2 -->
-  <section class="slide">
-    <div class="emoji">🕵️</div>
-    <span class="tag">Runde 2</span>
-    <h1>Finde den Fehler!</h1>
-    <p>Jeder Schriftzug hat einen typischen Anfängerfehler. Was ist schiefgelaufen?</p>
-    <p class="big">4 Fragen · je 30 Sekunden</p>
-  </section>
-
-  <section class="slide">
-    <span class="tag">Frage 5</span>
     <h2>Was ist hier schiefgelaufen?</h2>
     <div class="lettering"><span class="f-script" style="display:inline-block; transform: rotate(8deg);">Lebkuchen</span></div>
     <ul class="options">
       <li class="correct"><b>a)</b>Der Schriftzug rutscht schräg nach unten</li>
       <li><b>b)</b>Die Buchstaben sind zu dick</li>
-      <li><b>c)</b>Es fehlen die Serifen</li>
+      <li><b>c)</b>Die Buchstaben sind zu weit auseinander</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
@@ -320,7 +241,7 @@
   </section>
 
   <section class="slide">
-    <span class="tag">Frage 6</span>
+    <span class="tag">Frage 2</span>
     <h2>Was ist hier schiefgelaufen?</h2>
     <div class="lettering"><span class="f-block" id="spacing-wrong">SCHNEEFLOCKE</span></div>
     <ul class="options">
@@ -339,18 +260,37 @@
   </section>
 
   <section class="slide">
-    <span class="tag">Frage 7</span>
-    <h2>Was ist bei dieser Karte schiefgelaufen?</h2>
-    <div class="card-a6" id="card-wrong"></div>
+    <span class="tag">Frage 3</span>
+    <h2>Was ist hier schiefgelaufen?</h2>
+    <div class="lettering"><span class="f-block" id="size-wrong">TANNENBAUM</span></div>
     <ul class="options">
-      <li><b>a)</b>Es wurden zu viele Farben verwendet</li>
-      <li><b>b)</b>Der Stil passt nicht zu Weihnachten</li>
-      <li class="correct"><b>c)</b>Der Platz wurde nicht eingeteilt, das Wort passt nicht auf die Karte</li>
+      <li><b>a)</b>Die Buchstaben sind zu eng</li>
+      <li><b>b)</b>Es fehlt ein Schatten</li>
+      <li class="correct"><b>c)</b>Die Buchstaben sind unterschiedlich gross</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
     <div class="answer">
-      <p class="result">c) Platz nicht eingeteilt</p>
+      <p class="result">c) Unterschiedlich grosse Buchstaben</p>
+      <p class="label">So ist es richtig:</p>
+      <div class="lettering small"><span class="f-block" style="letter-spacing:.08em">TANNENBAUM</span></div>
+      <p>💡 Tipp: Mit Bleistift zwei Linien vorzeichnen, eine unten und eine oben. Alle Buchstaben reichen genau von Linie zu Linie.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Frage 4</span>
+    <h2>Was ist bei dieser Karte schiefgelaufen?</h2>
+    <div class="card-a6" id="card-wrong"></div>
+    <ul class="options">
+      <li><b>a)</b>Es wurden zu viele Farben verwendet</li>
+      <li class="correct"><b>b)</b>Der Platz wurde nicht eingeteilt, das Wort passt nicht auf die Karte</li>
+      <li><b>c)</b>Die Schrift ist zu schräg</li>
+    </ul>
+    <div class="timer" data-seconds="30">⏱️ 30 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) Platz nicht eingeteilt</p>
       <p class="label">So ist es richtig:</p>
       <div class="card-a6 ok" style="font-size:2.3rem"><span>Frohe</span><span>Weihnachten</span></div>
       <p>💡 Tipp: Zuerst die Karte einteilen und das längste Wort mit Bleistift skizzieren. Lange Texte auf zwei Zeilen verteilen.</p>
@@ -358,21 +298,59 @@
   </section>
 
   <section class="slide">
-    <span class="tag">Frage 8</span>
+    <span class="tag">Frage 5</span>
     <h2>Was ist hier schiefgelaufen?</h2>
     <div class="lettering"><span class="f-serif" id="slant-wrong">Kerzenlicht</span></div>
     <ul class="options">
-      <li><b>a)</b>Die Buchstaben sind zu weit auseinander</li>
-      <li class="correct"><b>b)</b>Die Buchstaben sind unterschiedlich schräg geneigt</li>
-      <li><b>c)</b>Es fehlt ein Schatten</li>
+      <li class="correct"><b>a)</b>Die Buchstaben sind unterschiedlich schräg geneigt</li>
+      <li><b>b)</b>Die Buchstaben sind zu weit auseinander</li>
+      <li><b>c)</b>Der Schriftzug rutscht nach unten</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
     <div class="answer">
-      <p class="result">b) Uneinheitliche Neigung</p>
+      <p class="result">a) Uneinheitliche Neigung</p>
       <p class="label">So ist es richtig:</p>
       <div class="lettering small"><span class="f-serif" style="display:inline-block; transform: skewX(-12deg)">Kerzenlicht</span></div>
       <p>💡 Tipp: Mit Bleistift ein paar schräge Hilfslinien im gleichen Winkel vorzeichnen. Alle Buchstaben folgen dieser Neigung.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Frage 6</span>
+    <h2>Was ist hier schiefgelaufen?</h2>
+    <div class="lettering"><span class="f-block" id="shadow-wrong">GESCHENK</span></div>
+    <ul class="options">
+      <li><b>a)</b>Die Buchstaben sind zu dick</li>
+      <li><b>b)</b>Die Buchstaben sind unterschiedlich gross</li>
+      <li class="correct"><b>c)</b>Der Schatten liegt auf verschiedenen Seiten</li>
+    </ul>
+    <div class="timer" data-seconds="30">⏱️ 30 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">c) Schatten auf verschiedenen Seiten</p>
+      <p class="label">So ist es richtig:</p>
+      <div class="lettering small"><span class="f-block" style="letter-spacing:.08em; text-shadow: 5px 5px 0 var(--red-soft)">GESCHENK</span></div>
+      <p>💡 Tipp: Zuerst entscheiden, woher das Licht kommt. Der Schatten liegt dann bei allen Buchstaben auf derselben Seite, zum Beispiel immer rechts unten.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Frage 7</span>
+    <h2>Die Karte ist fertig. Was wurde vergessen?</h2>
+    <div class="lettering guides"><span class="f-script">Winterzauber</span></div>
+    <ul class="options">
+      <li><b>a)</b>Die Buchstaben ausmalen</li>
+      <li class="correct"><b>b)</b>Die Bleistift-Hilfslinien wegradieren</li>
+      <li><b>c)</b>Einen Schatten zeichnen</li>
+    </ul>
+    <div class="timer" data-seconds="30">⏱️ 30 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) Hilfslinien wegradieren</p>
+      <p class="label">So ist es richtig:</p>
+      <div class="lettering small"><span class="f-script">Winterzauber</span></div>
+      <p>💡 Tipp: Hilfslinien nur ganz fein mit Bleistift ziehen. Erst radieren, wenn die Tinte richtig trocken ist, sonst verschmiert sie.</p>
     </div>
   </section>
 
@@ -380,7 +358,7 @@
   <section class="slide">
     <div class="emoji">✏️🔢</div>
     <h1>Punkte zählen!</h1>
-    <p>Jede richtige Antwort gibt <span class="big">1 Punkt</span>. Maximal sind <span class="big">8 Punkte</span> möglich.</p>
+    <p>Jede richtige Antwort gibt <span class="big">1 Punkt</span>. Maximal sind <span class="big">7 Punkte</span> möglich.</p>
     <p>Welches Team hat am meisten Punkte? 🍫</p>
     <p class="big">Bei Gleichstand entscheidet die Speed-Lettering-Challenge!</p>
   </section>
@@ -407,15 +385,16 @@
     <h1>Fall gelöst!</h1>
     <p>Jetzt seid ihr bereit für eure Weihnachtskarten:</p>
     <ul class="rules">
-      <li>📏 Grundlinie mit Bleistift vorzeichnen</li>
+      <li>🗺️ Platz auf der Karte zuerst einteilen</li>
+      <li>📏 Hilfslinien fein mit Bleistift vorzeichnen</li>
+      <li>🔠 Alle Buchstaben gleich gross</li>
       <li>↔️ Gleichmässige Abstände</li>
       <li>📐 Einheitliche Neigung</li>
-      <li>🗺️ Platz auf der Karte zuerst einteilen</li>
-      <li>✒️ Abstriche dick, Aufstriche dünn</li>
+      <li>🌗 Schatten immer auf derselben Seite</li>
+      <li>🧽 Am Schluss die Hilfslinien wegradieren</li>
     </ul>
     <p class="big">Frohe Weihnachten! 🎅</p>
   </section>
-
 </main>
 
 <nav>
@@ -432,8 +411,10 @@
     el.innerHTML = [...el.textContent].map((ch, i) =>
       ch === ' ' ? '<span class="l">&nbsp;</span>' : `<span class="l" style="${styler(i)}">${ch}</span>`).join('');
   }
-  const bounce = [0, -14, 8, -6, 12, 0, -12, 6, -8, 10, -4, 8, -10, 4, -6];
-  letters('bounce-word', i => `transform: translateY(${bounce[i % bounce.length]}px)`);
+  const sizes = [1, .72, 1.18, .86, 1.1, .66, 1, 1.24, .8, 1.06];
+  letters('size-wrong', i => `font-size: ${sizes[i]}em; margin: 0 .03em`);
+  const shadows = ['5px 5px', '-5px 5px', '5px -5px', '5px 5px', '-5px -5px', '-5px 5px', '5px 5px', '5px -5px'];
+  letters('shadow-wrong', i => `text-shadow: ${shadows[i]} 0 var(--red-soft); margin: 0 .05em`);
   const gaps = [2, 26, 0, 6, 34, 0, 4, 20, 0, 38, 2, 0];
   letters('spacing-wrong', i => `margin-right: ${gaps[i]}px`);
   const skew = [-16, 12, -2, 18, -14, 6, -12, 16, -4, 14, -14];
@@ -492,7 +473,7 @@
   // Speed-Lettering
   const WOERTER = ["Schneeflocke", "Zimtstern", "Advent", "Lebkuchen", "Merry Christmas", "Frohe Weihnachten",
                    "Kerzenlicht", "Joy", "Winterzauber", "Guetzli", "Samichlaus", "Noel", "Tannenbaum", "Let it snow"];
-  const STILE = ["Bounce Lettering", "Faux Calligraphy", "Serifenschrift", "Blockbuchstaben mit Schatten", "Outline-Buchstaben", "Brush Lettering"];
+  const STILE = ["Blockbuchstaben", "Schreibschrift", "Blockbuchstaben mit Schatten", "nur Umriss (Outline)", "hüpfende Buchstaben", "dick-dünn (Abstriche verdoppeln)"];
   const DEKO = ["mit Schneeflocken", "mit Sternen", "mit Tannenzweig", "mit Banner", "mit Lichterkette", "mit Geschenkschleife", "mit Mistelzweig"];
   const pick = a => a[Math.floor(Math.random() * a.length)];
   let speedId = null;
