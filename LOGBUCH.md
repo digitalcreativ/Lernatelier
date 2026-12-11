@@ -4,6 +4,7 @@
 
 ### Fächerübergreifend · Projekt «Wunder im Advent»
 - Projektkarte «Wunder im Advent» im Reiter **Fächerübergreifend → Rätsel & Quiz**, unter der Kachel Weihnachtsquiz Streckung (Chips «Weihnachten», «Aktiv», «Lesen & Quiz») mit zwei Buttons: **«Geschichte als PDF»** (Download) und **«Quiz starten»**. Projektkarten dieses Reiters stehen in `RAETSEL_QUIZ_PROJEKTE` und nutzen dieselbe Projektkarte (`modulKarte`) wie die Fächer.
+- Quiz mit Knopf **«⛶ Vollbild»** in der Navigation unten ergänzt (auch Taste F). Im Vollbild heisst er «✕ Vollbild beenden». Wird ausgeblendet, wenn der Browser kein Vollbild erlaubt.
 - Die Karte stand zuerst im Reiter **Projekte** und ist von dort in «Rätsel & Quiz» verschoben; der Reiter «Projekte» ist wieder leer.
 - **Geschichte** unter `projekte/pdf/Ein_Wunder_im_Advent.pdf`: für 14-Jährige, ca. 2'300 Wörter, rund 12 Minuten Lesezeit, Schulmotto «zäme starch» kommt vor.
 - **Quiz** unter `projekte/weihnachtsquiz-wunder-im-advent.html`: Beamer-Lesequiz im Aufbau und in den Farben des Weihnachtsquiz Streckung. Startfolie mit Regeln (Teams, Antworten auf Zettel, Schokolade fürs Siegerteam), 10 Multiple-Choice-Fragen mit 20-Sekunden-Timer und Lösung zum Aufdecken, Folie «Punkte zählen», Stichfrage bei Gleichstand (Schätzfrage, Lösung 300), Schlussfolie. Ca. 5 Minuten.
