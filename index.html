@@ -707,7 +707,9 @@ const LEHRPERSONEN = { id: "lehrpersonen", name: "Tools für Lehrpersonen", werk
 
 // Fächerübergreifend · Reiter «Rätsel & Quiz»: gleicher Aufbau wie die Werkzeuge
 const RAETSEL_QUIZ = { id: "start", name: "Rätsel & Quiz", werkzeuge: [
-  { name: "Weihnachtsquiz Streckung", eigen: true, info: "Mathematik 3. Oberstufe · «Der Streck-Kopierer spinnt!» · 5 Fragen für den Beamer, ca. 5 Minuten, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-streckung.html" }
+  { name: "Weihnachtsquiz Streckung", eigen: true, info: "Mathematik 3. Oberstufe · «Der Streck-Kopierer spinnt!» · 5 Fragen für den Beamer, ca. 5 Minuten, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-streckung.html" },
+  { name: "Weihnachtsquiz Wunder im Advent", eigen: true, info: "Lesequiz zur Weihnachtsgeschichte «Ein Wunder im Advent» · 10 Fragen für den Beamer, ca. 5 Minuten, Teams schreiben auf, mit Timer, Lösungen und Stichfrage", url: "projekte/weihnachtsquiz-wunder-im-advent.html" },
+  { name: "Weihnachtsgeschichte Ein Wunder im Advent", eigen: true, info: "Geschichte zum Vorlesen für 14-Jährige, ca. 12 Minuten · Freundschaft, erste Liebe und ein Wunder im Advent · PDF zum Herunterladen", url: "projekte/pdf/Ein_Wunder_im_Advent.pdf", download: true }
 ]};
 
 // Fächer, die später dazukommen: { kurz: "..", name: "...", stufe: "..." }
@@ -817,7 +819,7 @@ window.addEventListener("message", event => {
 
 function toolGrid(f) {
   return h("div", { class: "tools", "data-fach": f.id }, f.werkzeuge.map(w =>
-    h("a", { class: "tool", href: w.url, target: "_blank", rel: "noopener" },
+    h("a", Object.assign({ class: "tool", href: w.url, target: "_blank", rel: "noopener" }, w.download ? { download: "" } : {}),
       h("span", { class: "ico", "aria-hidden": "true" }, w.name.replace(/[^A-Za-z]/g, "").slice(0, 2)),
       h("span", { class: "txt" }, h("strong", {}, w.name, w.eigen ? h("span", { class: "own" }, "Eigenes Tool") : null), h("small", {}, w.info)),
       h("span", { class: "arrow", "aria-hidden": "true" }, "↗")

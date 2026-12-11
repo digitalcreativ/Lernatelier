@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsquiz: Ein Wunder im Advent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+<style>
+  /* Farben aus dem Lernatelier-Layout: Salbei, Altrosa, Senf */
+  :root {
+    --bg: #2a2c25;
+    --bg-glow: #4a4f3c;
+    --card: #f7f7f4;
+    --ink: #2a2c25;
+    --red: #94544e;
+    --red-dark: #6e3d38;
+    --red-soft: #e2c1be;
+    --gold: #e3d6b4;
+    --gold-ink: #7a6431;
+    --green: #5b6149;
+    --green-soft: #e6e7e0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Open Sans", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 0%, var(--bg-glow), var(--bg) 70%);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; }
+  main {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 2rem 5rem;
+  }
+  .slide {
+    display: none;
+    width: min(1000px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 24px;
+    border: 6px solid var(--red);
+    box-shadow: 0 0 0 6px var(--gold), 0 20px 60px rgba(0,0,0,.5);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    text-align: center;
+  }
+  .slide.active { display: block; animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+  .emoji { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; }
+  .tag {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    border-radius: 999px;
+    padding: .3em 1em;
+    font-weight: 700;
+    letter-spacing: .05em;
+    margin: .8rem 0 .4rem;
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: .4rem 0; color: var(--red); }
+  h2 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); margin: .4rem 0 1rem; color: var(--green); line-height: 1.3; }
+  p { font-size: clamp(1.2rem, 2.5vw, 1.7rem); line-height: 1.45; margin: .6rem 0; }
+  .big { font-weight: 700; }
+  .options { list-style: none; padding: 0; margin: 1rem auto 0; display: grid; gap: .6rem; max-width: 760px; text-align: left; }
+  .options li {
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+    background: #fff;
+    border: 3px solid var(--green-soft);
+    border-radius: 14px;
+    padding: .5em .9em;
+    transition: background .3s, border-color .3s, opacity .3s;
+  }
+  .options li b { color: var(--red); margin-right: .4em; }
+  .slide.revealed .options li { opacity: .45; }
+  .slide.revealed .options li.correct { opacity: 1; background: var(--green-soft); border-color: var(--green); font-weight: 700; }
+  .slide.revealed .options li.correct::after { content: "  ✓"; color: var(--green); }
+  button {
+    font: inherit;
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    padding: .7em 1.4em;
+    margin-top: 1.2rem;
+    cursor: pointer;
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--red-dark);
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
+  .answer {
+    display: none;
+    margin-top: 1.2rem;
+    padding: .8rem 1.4rem;
+    background: var(--green-soft);
+    border-left: 8px solid var(--green);
+    border-radius: 12px;
+    text-align: left;
+  }
+  .answer.shown { display: block; animation: pop .3s ease-out; }
+  .answer .result { font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 800; color: var(--green); margin: 0; }
+  .answer p { font-size: clamp(1.05rem, 2.1vw, 1.35rem); }
+  .timer {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 800;
+    color: var(--red);
+    margin-top: .8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.done { animation: blink .6s 4; }
+  @keyframes blink { 50% { opacity: .2; } }
+  nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+    color: #fff;
+    font-weight: 700;
+  }
+  nav button { margin: 0; background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 var(--gold-ink); padding: .5em 1.1em; }
+  .rules { text-align: left; display: inline-block; }
+  .rules li { font-size: clamp(1.1rem, 2.3vw, 1.5rem); margin: .4rem 0; }
+  .wobble { display: inline-block; animation: wobble 2.5s ease-in-out infinite; }
+  @keyframes wobble { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.15); } }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main id="slides">
+
+  <!-- Start -->
+  <section class="slide active">
+    <div class="emoji"><span class="wobble">🎄</span>📖</div>
+    <h1>Ein Wunder im Advent</h1>
+    <p>Wie gut habt ihr bei der Geschichte von Lena, Jonas und der 2b aufgepasst?</p>
+    <ul class="rules">
+      <li>👥 Arbeitet in Zweier- oder Dreierteams</li>
+      <li>✏️ Schreibt pro Frage den richtigen Buchstaben (a, b oder c) auf einen Zettel</li>
+      <li>⏱️ Pro Frage habt ihr 20 Sekunden</li>
+      <li>🍫 Das Team mit den meisten Punkten gewinnt Schokolade</li>
+    </ul>
+    <p class="big">Zäme starch – los geht's! 💪</p>
+  </section>
+
+  <!-- Fragen werden per Script eingefügt -->
+
+  <!-- Auswertung -->
+  <section class="slide" id="count-slide">
+    <div class="emoji">✏️🔢</div>
+    <h1>Punkte zählen!</h1>
+    <p>Jede richtige Antwort gibt <span class="big">1 Punkt</span>. Maximal sind <span class="big">10 Punkte</span> möglich.</p>
+    <p>Welches Team hat am meisten Punkte?</p>
+    <p class="big">Bei Gleichstand gibt es eine Stichfrage!</p>
+  </section>
+
+  <!-- Stichfrage -->
+  <section class="slide">
+    <div class="emoji">🍪</div>
+    <span class="tag">Stichfrage</span>
+    <h2>Arda im Backfieber</h2>
+    <p>Wie viele Zimtsterne hat Arda laut Lenas Nachricht an Jonas gebacken?</p>
+    <p class="big">Schreibt eine Zahl auf! Wer am nächsten dran ist, gewinnt.</p>
+    <div class="timer" data-seconds="20">⏱️ 20 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">300 Zimtsterne</p>
+      <p>«Arda hat 300 Zimtsterne gebacken. Wir zählen mit.» Seine Mutter hatte danach keinen Zucker mehr im Haus. 😄</p>
+    </div>
+  </section>
+
+  <!-- Ende -->
+  <section class="slide">
+    <div class="emoji">🎄🏆🍫</div>
+    <h1>Herzlichen Glückwunsch!</h1>
+    <p>Das Siegerteam bekommt die Schokolade.</p>
+    <p>Und alle anderen? Die waren trotzdem <span class="big">zäme starch</span>! ⭐</p>
+    <p class="big">Frohe Weihnachten! 🎅❄️</p>
+  </section>
+
+</main>
+
+<nav>
+  <button id="prev" aria-label="Zurück">◀</button>
+  <span id="counter"></span>
+  <button id="next" aria-label="Weiter">▶</button>
+</nav>
+
+<script>
+  const QUESTIONS = [
+    { e: "🏔️", t: "Der Neue", q: "Woher kommt Jonas, der neue Schüler?",
+      o: ["aus dem Wallis", "aus dem Engadin", "aus dem Tessin"], a: 1,
+      x: "Jonas kommt aus dem Engadin, mit grüner Mütze und einem Rucksack wie nach drei Bergtouren." },
+    { e: "🚨", t: "Das Guetzli-Desaster", q: "Was kam beim Guetzli-Projekt im letzten Jahr heraus?",
+      o: ["84 Franken und ein heulender Rauchmelder", "ein Preis für die beste Klasse", "500 Franken für ein Tierheim"], a: 0,
+      x: "84 Franken und ein Rauchmelder, der fünf Minuten lang durchs ganze Schulhaus heulte." },
+    { e: "🎸", t: "Der Gitarrist", q: "Wie viele Akkorde kann Elias am Anfang auf der Gitarre spielen?",
+      o: ["einen", "drei", "zehn"], a: 1,
+      x: "Drei Akkorde. Später kommt noch ein vierter dazu, vielleicht zufällig." },
+    { e: "🏡", t: "Das Altersheim", q: "Wie heisst das Altersheim, in dem Jonas' Grossvater wohnt?",
+      o: ["Abendrot", "Sonnenberg", "Sonnmatt"], a: 2,
+      x: "Das Adventssingen findet im Altersheim Sonnmatt statt." },
+    { e: "🚲", t: "Am Velounterstand", q: "Wer war das Mädchen, das Lena mit Jonas beim Velounterstand sah?",
+      o: ["seine Cousine Selina", "seine Ex-Freundin", "eine Schülerin aus der Parallelklasse"], a: 0,
+      x: "Es war seine Cousine Selina aus Chur. Lena hat sich ganz umsonst Sorgen gemacht." },
+    { e: "🤗", t: "Trost unter Freunden", q: "Womit kommt Arda zu Lena, um sie zu trösten?",
+      o: ["mit Grittibänzen", "mit einer Dose Zimtsterne", "mit einer Tafel Schokolade"], a: 1,
+      x: "Mit einer Dose Zimtsterne. «Hilft gegen Idiotie. Wissenschaftlich bewiesen.»" },
+    { e: "🏥", t: "Sorgen um den Grossvater", q: "Warum fehlt Jonas mehrere Tage in der Schule?",
+      o: ["Er hat die Grippe.", "Er ist in den Skiferien.", "Sein Grossvater liegt mit einer Lungenentzündung im Spital."], a: 2,
+      x: "Der Grossvater ist gestürzt und liegt mit einer Lungenentzündung im Spital." },
+    { e: "💪", t: "Nicht aufgeben!", q: "Wer sagt in der Klasse, dass das Adventssingen nicht abgesagt wird?",
+      o: ["Timo", "Mia", "Frau Keller"], a: 0,
+      x: "Ausgerechnet Timo: «Ist ja unser Motto oder so.»" },
+    { e: "🎶", t: "Das Wunder", q: "Bei welchem Lied erkennt der Grossvater Jonas wieder?",
+      o: ["Stille Nacht", "beim rätoromanischen Lied", "O du fröhliche"], a: 1,
+      x: "Beim rätoromanischen Lied, das er früher immer gesungen hat." },
+    { e: "❄️", t: "Ein Blick aus dem Fenster", q: "Was passiert draussen, als der Grossvater Jonas erkennt?",
+      o: ["Ein Feuerwerk beginnt.", "Es schneit zum ersten Mal in diesem Winter.", "Die Kirchenglocken läuten."], a: 1,
+      x: "Es beginnt zu schneien, zum ersten Mal in diesem Winter." },
+  ];
+  const SECONDS = 20;
+  const L = "abc";
+
+  // Fragen-Folien erzeugen
+  const anchor = document.getElementById("count-slide");
+  QUESTIONS.forEach((item, i) => {
+    const s = document.createElement("section");
+    s.className = "slide";
+    const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    s.innerHTML = `
+      <div class="emoji">${item.e}</div>
+      <span class="tag">Frage ${i + 1}</span>
+      <h2>${esc(item.q)}</h2>
+      <ul class="options">${item.o.map((o, j) =>
+        `<li class="${j === item.a ? "correct" : ""}"><b>${L[j]})</b>${esc(o)}</li>`).join("")}</ul>
+      <div class="timer" data-seconds="${SECONDS}">⏱️ ${SECONDS} s</div>
+      <button class="reveal">Lösung zeigen</button>
+      <div class="answer">
+        <p class="result">${L[item.a]}) ${esc(item.o[item.a])}</p>
+        <p>${esc(item.x)}</p>
+      </div>`;
+    document.getElementById("slides").insertBefore(s, anchor);
+  });
+
+  const slides = [...document.querySelectorAll('.slide')];
+  let current = 0;
+  let timerId = null;
+
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  function startTimer(slide) {
+    stopTimer();
+    const el = slide.querySelector('.timer');
+    if (!el || slide.classList.contains('revealed')) return;
+    let s = Number(el.dataset.seconds);
+    el.classList.remove('done');
+    el.textContent = '⏱️ ' + s + ' s';
+    timerId = setInterval(() => {
+      s--;
+      el.textContent = s > 0 ? '⏱️ ' + s + ' s' : '⏰ Stifte weg!';
+      if (s <= 0) { el.classList.add('done'); stopTimer(); }
+    }, 1000);
+  }
+
+  function show(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('active', n === current));
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+    startTimer(slides[current]);
+  }
+
+  function reveal(slide) {
+    const btn = slide.querySelector('.reveal');
+    const ans = slide.querySelector('.answer');
+    if (!btn || !ans || ans.classList.contains('shown')) return false;
+    ans.classList.add('shown');
+    slide.classList.add('revealed');
+    btn.style.display = 'none';
+    stopTimer();
+    return true;
+  }
+
+  document.querySelectorAll('.reveal').forEach(b =>
+    b.addEventListener('click', () => reveal(b.closest('.slide'))));
+  document.getElementById('prev').onclick = () => show(current - 1);
+  document.getElementById('next').onclick = () => show(current + 1);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(current + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(current - 1);
+    else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (!reveal(slides[current])) show(current + 1);
+    }
+  });
+
+  show(0);
+
+  // Schneefall
+  const c = document.getElementById('snow');
+  const ctx = c.getContext('2d');
+  let flakes = [];
+  function resize() {
+    c.width = innerWidth; c.height = innerHeight;
+    flakes = Array.from({ length: Math.round(innerWidth / 12) }, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      r: 1 + Math.random() * 3, v: .4 + Math.random() * 1.2, d: Math.random() * 2 * Math.PI
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      f.y += f.v; f.d += .01; f.x += Math.sin(f.d) * .5;
+      if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 2 * Math.PI); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', resize);
+  resize(); tick();
+</script>
+</body>
+</html>

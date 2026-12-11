@@ -2,11 +2,18 @@
 
 ## 11.12.2026
 
+### Fächerübergreifend · Weihnachtsquiz und Weihnachtsgeschichte «Ein Wunder im Advent»
+- Zwei neue Kacheln im Reiter **Fächerübergreifend → Rätsel & Quiz**, beide als «Eigenes Tool» markiert, nach dem Weihnachtsquiz Streckung.
+- **«Weihnachtsquiz Wunder im Advent»** unter `projekte/weihnachtsquiz-wunder-im-advent.html`: Beamer-Lesequiz im Aufbau und in den Farben des Weihnachtsquiz Streckung. Startfolie mit Regeln (Teams, Antworten auf Zettel, Schokolade fürs Siegerteam), 10 Multiple-Choice-Fragen mit 20-Sekunden-Timer und Lösung zum Aufdecken, Folie «Punkte zählen», Stichfrage bei Gleichstand (Schätzfrage, Lösung 300), Schlussfolie. Ca. 5 Minuten.
+- **«Weihnachtsgeschichte Ein Wunder im Advent»** als PDF unter `projekte/pdf/Ein_Wunder_im_Advent.pdf`: Geschichte für 14-Jährige, ca. 2'300 Wörter, rund 12 Minuten Lesezeit, Schulmotto «zäme starch» kommt vor. Die Kachel lädt das PDF herunter.
+- `toolGrid` unterstützt dafür neu `download: true` bei Kacheln (setzt das `download`-Attribut am Link).
+
 ### Fächerübergreifend · Weihnachtsquiz Streckung
 - **«Weihnachtsquiz Streckung»** als erste Kachel im Reiter **Fächerübergreifend → Rätsel & Quiz** ergänzt, als «Eigenes Tool» markiert. Seite unter `projekte/weihnachtsquiz-streckung.html`. Die Kacheln dieses Reiters stehen in `RAETSEL_QUIZ` und sind gleich aufgebaut wie die Werkzeuge. Der Platzhaltertext erscheint nur, solange der Reiter leer ist.
 - Das Quiz stand zuerst bei den **Tools für Lehrpersonen** und ist von dort wieder entfernt.
 - Inhalt: Beamer-Quiz «Der Streck-Kopierer spinnt!» für Mathematik 3. Oberstufe, ca. 5 Minuten. Startfolie mit Geschichte und Regeln, 5 Fragen (Länge mit k, Fläche mit k², Fläche und Volumen mit k² und k³, k = −1 als Punktspiegelung, k aus zwei Längen bestimmen), Schlussfolie mit den Regeln. Jede Frage hat einen 45-Sekunden-Timer und eine Lösung zum Aufdecken. Leichter Schneefall im Hintergrund.
 - Bedienung: Pfeiltasten blättern, Leertaste deckt die Lösung auf und geht danach zur nächsten Frage.
+- Farben ans Lernatelier-Layout angepasst: Salbei statt Tannengrün, Altrosa statt Knallrot, helles Senf statt Gold, dunkler Salbei-Hintergrund, Schrift Open Sans. In den Regeln steht jetzt «Schokolade» statt «Schoggi-Taler».
 
 ## 20.11.2026
 

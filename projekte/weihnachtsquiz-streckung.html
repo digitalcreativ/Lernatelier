@@ -4,20 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weihnachtsquiz: Der Streck-Kopierer spinnt!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
 <style>
+  /* Farben aus dem Lernatelier-Layout: Salbei, Altrosa, Senf */
   :root {
-    --bg: #0f2a1d;
-    --card: #fffaf0;
-    --ink: #1d1d1d;
-    --red: #c0392b;
-    --gold: #e0a526;
-    --green: #1e6b45;
+    --bg: #2a2c25;          /* dunkles Salbei-Grau */
+    --bg-glow: #4a4f3c;
+    --card: #f7f7f4;
+    --ink: #2a2c25;
+    --red: #94544e;         /* Altrosa */
+    --red-dark: #6e3d38;
+    --red-soft: #e2c1be;
+    --gold: #e3d6b4;        /* Senf hell */
+    --gold-ink: #7a6431;    /* Senf dunkel */
+    --green: #5b6149;       /* Salbei */
+    --green-soft: #e6e7e0;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
-    font-family: "Segoe UI", system-ui, sans-serif;
-    background: radial-gradient(circle at 50% 0%, #1d4a33, var(--bg) 70%);
+    font-family: "Open Sans", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 0%, var(--bg-glow), var(--bg) 70%);
     color: var(--ink);
     overflow: hidden;
   }
@@ -69,14 +78,14 @@
     cursor: pointer;
     background: var(--red);
     color: #fff;
-    box-shadow: 0 4px 0 #7f1f15;
+    box-shadow: 0 4px 0 var(--red-dark);
   }
-  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #7f1f15; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
   .answer {
     display: none;
     margin-top: 1.4rem;
     padding: 1rem 1.4rem;
-    background: #e9f6ee;
+    background: var(--green-soft);
     border-left: 8px solid var(--green);
     border-radius: 12px;
     text-align: left;
@@ -104,7 +113,7 @@
     color: #fff;
     font-weight: 700;
   }
-  nav button { margin: 0; background: var(--gold); color: #3a2a00; box-shadow: 0 4px 0 #8a6510; padding: .5em 1.1em; }
+  nav button { margin: 0; background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 var(--gold-ink); padding: .5em 1.1em; }
   .rules { text-align: left; display: inline-block; }
   .rules li { font-size: clamp(1.1rem, 2.3vw, 1.5rem); margin: .4rem 0; }
   .wobble { display: inline-block; animation: wobble 2.5s ease-in-out infinite; }
@@ -128,7 +137,7 @@
       <li>👥 Arbeitet in Zweier- oder Dreierteams</li>
       <li>✏️ Schreibt eure Antworten auf einen Zettel</li>
       <li>⏱️ Pro Frage habt ihr 45 Sekunden</li>
-      <li>🍫 Das Siegerteam bekommt Schoggi-Taler (die lassen sich nicht strecken)</li>
+      <li>🍫 Das Siegerteam bekommt Schokolade (die lässt sich nicht strecken)</li>
     </ul>
   </section>
 
