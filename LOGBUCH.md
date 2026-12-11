@@ -2,6 +2,12 @@
 
 ## 11.12.2026
 
+### Fächerübergreifend / BG · Weihnachtsquiz Handlettering
+- **«Weihnachtsquiz Handlettering»** als Kachel im Reiter **Fächerübergreifend → Rätsel & Quiz** ergänzt (nach dem Weihnachtsquiz Streckung), als «Eigenes Tool» markiert. Seite unter `projekte/weihnachtsquiz-handlettering.html`. Zusätzlich als Button **«Quiz Lettering-Detektive»** im BG-Projekt «Kartenwerkstatt – Handlettering & Stempeldruck».
+- Inhalt: Beamer-Quiz «Lettering-Detektive» für BG 1. Oberstufe, ca. 8 Minuten, gleicher Aufbau und gleiche Farben wie die anderen Weihnachtsquiz, mit Vollbild-Knopf. Runde 1 «Stile erkennen» (Brush Lettering, Serifen, Bounce Lettering, Faux Calligraphy), 20 Sekunden pro Frage. Runde 2 «Finde den Fehler!» (schräge Grundlinie, ungleiche Abstände, Platz auf der Karte nicht eingeteilt, uneinheitliche Neigung), 30 Sekunden pro Frage, Lösung jeweils mit korrigierter Version und Tipp. Folie «Punkte zählen» (max. 8 Punkte), Schlussfolie mit den wichtigsten Regeln.
+- Bonus «Speed-Lettering-Challenge» (ca. 5 Minuten, auch als Entscheidung bei Gleichstand): Zufallsziehung von Wort, Stil und Deko, 3-Minuten-Timer, danach Abstimmung in der Klasse.
+- Schriftzüge mit Google Fonts (Great Vibes, Playfair Display, Pacifico, Dancing Script, Bebas Neue) direkt auf der Seite dargestellt, keine Bilder.
+
 ### Fächerübergreifend · Projekt «Wunder im Advent»
 - Projektkarte «Wunder im Advent» im Reiter **Fächerübergreifend → Rätsel & Quiz**, unter der Kachel Weihnachtsquiz Streckung (Chips «Weihnachten», «Aktiv», «Lesen & Quiz») mit zwei Buttons: **«Geschichte als PDF»** (Download) und **«Quiz starten»**. Projektkarten dieses Reiters stehen in `RAETSEL_QUIZ_PROJEKTE` und nutzen dieselbe Projektkarte (`modulKarte`) wie die Fächer.
 - Quiz mit Knopf **«⛶ Vollbild»** in der Navigation unten ergänzt (auch Taste F). Im Vollbild heisst er «✕ Vollbild beenden». Wird ausgeblendet, wenn der Browser kein Vollbild erlaubt.
