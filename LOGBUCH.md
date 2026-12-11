@@ -2,11 +2,11 @@
 
 ## 11.12.2026
 
-### Fächerübergreifend · Weihnachtsquiz und Weihnachtsgeschichte «Ein Wunder im Advent»
-- Zwei neue Kacheln im Reiter **Fächerübergreifend → Rätsel & Quiz**, beide als «Eigenes Tool» markiert, nach dem Weihnachtsquiz Streckung.
-- **«Weihnachtsquiz Wunder im Advent»** unter `projekte/weihnachtsquiz-wunder-im-advent.html`: Beamer-Lesequiz im Aufbau und in den Farben des Weihnachtsquiz Streckung. Startfolie mit Regeln (Teams, Antworten auf Zettel, Schokolade fürs Siegerteam), 10 Multiple-Choice-Fragen mit 20-Sekunden-Timer und Lösung zum Aufdecken, Folie «Punkte zählen», Stichfrage bei Gleichstand (Schätzfrage, Lösung 300), Schlussfolie. Ca. 5 Minuten.
-- **«Weihnachtsgeschichte Ein Wunder im Advent»** als PDF unter `projekte/pdf/Ein_Wunder_im_Advent.pdf`: Geschichte für 14-Jährige, ca. 2'300 Wörter, rund 12 Minuten Lesezeit, Schulmotto «zäme starch» kommt vor. Die Kachel lädt das PDF herunter.
-- `toolGrid` unterstützt dafür neu `download: true` bei Kacheln (setzt das `download`-Attribut am Link).
+### Fächerübergreifend · Projekt «Wunder im Advent»
+- Erstes Projekt im Reiter **Fächerübergreifend → Projekte**: Karte «Wunder im Advent» (Chips «Weihnachten», «Aktiv», «Lesen & Quiz») mit zwei Buttons: **«Geschichte als PDF»** (Download) und **«Quiz starten»**. Die Projekte dieses Reiters stehen in `FAECHERPROJEKTE_PROJEKTE` und nutzen dieselbe Projektkarte (`modulKarte`) wie die Fächer. Der Platzhaltertext erscheint nur, solange der Reiter leer ist.
+- **Geschichte** unter `projekte/pdf/Ein_Wunder_im_Advent.pdf`: für 14-Jährige, ca. 2'300 Wörter, rund 12 Minuten Lesezeit, Schulmotto «zäme starch» kommt vor.
+- **Quiz** unter `projekte/weihnachtsquiz-wunder-im-advent.html`: Beamer-Lesequiz im Aufbau und in den Farben des Weihnachtsquiz Streckung. Startfolie mit Regeln (Teams, Antworten auf Zettel, Schokolade fürs Siegerteam), 10 Multiple-Choice-Fragen mit 20-Sekunden-Timer und Lösung zum Aufdecken, Folie «Punkte zählen», Stichfrage bei Gleichstand (Schätzfrage, Lösung 300), Schlussfolie. Ca. 5 Minuten.
+- Quiz und Geschichte standen zuerst als zwei einzelne Kacheln unter **Rätsel & Quiz** und sind von dort wieder entfernt.
 
 ### Fächerübergreifend · Weihnachtsquiz Streckung
 - **«Weihnachtsquiz Streckung»** als erste Kachel im Reiter **Fächerübergreifend → Rätsel & Quiz** ergänzt, als «Eigenes Tool» markiert. Seite unter `projekte/weihnachtsquiz-streckung.html`. Die Kacheln dieses Reiters stehen in `RAETSEL_QUIZ` und sind gleich aufgebaut wie die Werkzeuge. Der Platzhaltertext erscheint nur, solange der Reiter leer ist.
