@@ -710,8 +710,8 @@ const RAETSEL_QUIZ = { id: "start", name: "Rätsel & Quiz", werkzeuge: [
   { name: "Weihnachtsquiz Streckung", eigen: true, info: "Mathematik 3. Oberstufe · «Der Streck-Kopierer spinnt!» · 5 Fragen für den Beamer, ca. 5 Minuten, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-streckung.html" }
 ]};
 
-// Fächerübergreifend · Reiter «Projekte»: gleicher Aufbau wie die Projekte der Fächer
-const FAECHERPROJEKTE_PROJEKTE = [
+// Fächerübergreifend · Reiter «Rätsel & Quiz»: Projektkarten (gleicher Aufbau wie die Projekte der Fächer), unter den Kacheln
+const RAETSEL_QUIZ_PROJEKTE = [
   { titel: "Wunder im Advent", lp: "Weihnachten", status: "aktiv", quer: "Lesen & Quiz",
     text: "Weihnachtsgeschichte für 14-Jährige über Freundschaft, erste Liebe und ein Wunder im Advent, mit unserem Schulmotto «zäme starch». Rund 12 Minuten zum Vorlesen. Danach ein Beamer-Quiz mit 10 Fragen (ca. 5 Minuten): Teams schreiben ihre Antworten auf, das Siegerteam gewinnt Schokolade.",
     links: [ { label: "Geschichte als PDF", url: "projekte/pdf/Ein_Wunder_im_Advent.pdf", download: true },
@@ -1007,13 +1007,13 @@ function render() {
   let out = [];
   if (istFaecherprojekt) {
     out.push(h("p", { class: "lp" }, {
-      projekte: FAECHERPROJEKTE_PROJEKTE.length ? "Projekte für alle Fächer und Klassen." : "Hier erscheinen fächerübergreifende Projekte.",
-      quiz: RAETSEL_QUIZ.werkzeuge.length ? "Rätsel und Quiz für die Klasse, zum Beispiel am Beamer." : "Hier erscheinen fächerübergreifende Rätsel und Quiz.",
+      projekte: "Hier erscheinen fächerübergreifende Projekte.",
+      quiz: RAETSEL_QUIZ.werkzeuge.length || RAETSEL_QUIZ_PROJEKTE.length ?"Rätsel und Quiz für die Klasse, zum Beispiel am Beamer." : "Hier erscheinen fächerübergreifende Rätsel und Quiz.",
       "dies-und-das": "Hier erscheinen weitere fächerübergreifende Materialien und Ideen."
     }[state.tab]));
     if (state.tab === "quiz" && RAETSEL_QUIZ.werkzeuge.length) out.push(toolGrid(RAETSEL_QUIZ));
-    const fpProjekte = sichtbareModule(FAECHERPROJEKTE_PROJEKTE);
-    if (state.tab === "projekte" && fpProjekte.length) out.push(h("div", { class: "grid" }, fpProjekte.map(modulKarte)));
+    const quizProjekte = sichtbareModule(RAETSEL_QUIZ_PROJEKTE);
+    if (state.tab === "quiz" && quizProjekte.length) out.push(h("div", { class: "grid" }, quizProjekte.map(modulKarte)));
   } else if (istLP) {
     out.push(h("section", { "data-fach": "lehrpersonen" },
       h("p", { class: "lp" }, "Werkzeuge zum Vorbereiten und Gestalten des Unterrichts. Sie erscheinen nicht bei den Werkzeugen der Schülerinnen und Schüler."),
