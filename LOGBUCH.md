@@ -15,6 +15,7 @@
 - Das Quiz stand zuerst bei den **Tools für Lehrpersonen** und ist von dort wieder entfernt.
 - Inhalt: Beamer-Quiz «Der Streck-Kopierer spinnt!» für Mathematik 3. Oberstufe, ca. 5 Minuten. Startfolie mit Geschichte und Regeln, 5 Fragen (Länge mit k, Fläche mit k², Fläche und Volumen mit k² und k³, k = −1 als Punktspiegelung, k aus zwei Längen bestimmen), Schlussfolie mit den Regeln. Jede Frage hat einen 45-Sekunden-Timer und eine Lösung zum Aufdecken. Leichter Schneefall im Hintergrund.
 - Bedienung: Pfeiltasten blättern, Leertaste deckt die Lösung auf und geht danach zur nächsten Frage.
+- Knopf **«⛶ Vollbild»** in der Navigation unten ergänzt (auch Taste F), gleich wie beim Quiz «Wunder im Advent».
 - Farben ans Lernatelier-Layout angepasst: Salbei statt Tannengrün, Altrosa statt Knallrot, helles Senf statt Gold, dunkler Salbei-Hintergrund, Schrift Open Sans. In den Regeln steht jetzt «Schokolade» statt «Schoggi-Taler».
 
 ## 20.11.2026

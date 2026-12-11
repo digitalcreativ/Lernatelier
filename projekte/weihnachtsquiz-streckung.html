@@ -245,6 +245,7 @@
   <button id="prev" aria-label="Zurück">◀</button>
   <span id="counter"></span>
   <button id="next" aria-label="Weiter">▶</button>
+  <button id="fullscreen" title="Vollbild (Taste F)">⛶ Vollbild</button>
 </nav>
 
 <script>
@@ -291,8 +292,21 @@
   document.getElementById('prev').onclick = () => show(current - 1);
   document.getElementById('next').onclick = () => show(current + 1);
 
+  // Vollbild
+  const fsBtn = document.getElementById('fullscreen');
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  }
+  fsBtn.onclick = () => { toggleFullscreen(); fsBtn.blur(); };
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '✕ Vollbild beenden' : '⛶ Vollbild';
+  });
+  if (!document.fullscreenEnabled) fsBtn.style.display = 'none';
+
   document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(current + 1);
+    if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown') show(current + 1);
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(current - 1);
     else if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
