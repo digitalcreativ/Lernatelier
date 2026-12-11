@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsquiz: Der Streck-Kopierer spinnt!</title>
+<style>
+  :root {
+    --bg: #0f2a1d;
+    --card: #fffaf0;
+    --ink: #1d1d1d;
+    --red: #c0392b;
+    --gold: #e0a526;
+    --green: #1e6b45;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1d4a33, var(--bg) 70%);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; }
+  main {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .slide {
+    display: none;
+    width: min(1000px, 100%);
+    background: var(--card);
+    border-radius: 24px;
+    border: 6px solid var(--red);
+    box-shadow: 0 0 0 6px var(--gold), 0 20px 60px rgba(0,0,0,.5);
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    text-align: center;
+  }
+  .slide.active { display: block; animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+  .emoji { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; }
+  .tag {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    border-radius: 999px;
+    padding: .3em 1em;
+    font-weight: 700;
+    letter-spacing: .05em;
+    margin: 1rem 0 .5rem;
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: .4rem 0; color: var(--red); }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); margin: .4rem 0 1rem; color: var(--green); }
+  p { font-size: clamp(1.25rem, 2.6vw, 1.75rem); line-height: 1.45; margin: .6rem 0; }
+  .big { font-weight: 700; }
+  .k { font-family: "Cambria Math", Cambria, serif; font-style: italic; font-weight: 700; }
+  button {
+    font: inherit;
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    padding: .7em 1.4em;
+    margin-top: 1.4rem;
+    cursor: pointer;
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 4px 0 #7f1f15;
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #7f1f15; }
+  .answer {
+    display: none;
+    margin-top: 1.4rem;
+    padding: 1rem 1.4rem;
+    background: #e9f6ee;
+    border-left: 8px solid var(--green);
+    border-radius: 12px;
+    text-align: left;
+  }
+  .answer.shown { display: block; animation: pop .3s ease-out; }
+  .answer .result { font-size: clamp(1.6rem, 3.6vw, 2.4rem); font-weight: 800; color: var(--green); margin: 0; }
+  .answer p { font-size: clamp(1.05rem, 2.1vw, 1.35rem); }
+  .timer {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 800;
+    color: var(--red);
+    margin-top: .6rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.done { animation: blink .6s 4; }
+  @keyframes blink { 50% { opacity: .2; } }
+  nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+    color: #fff;
+    font-weight: 700;
+  }
+  nav button { margin: 0; background: var(--gold); color: #3a2a00; box-shadow: 0 4px 0 #8a6510; padding: .5em 1.1em; }
+  .rules { text-align: left; display: inline-block; }
+  .rules li { font-size: clamp(1.1rem, 2.3vw, 1.5rem); margin: .4rem 0; }
+  .wobble { display: inline-block; animation: wobble 2.5s ease-in-out infinite; }
+  @keyframes wobble { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.15); } }
+  .upside { display: inline-block; transition: transform 1s; }
+  .upside.flip { transform: rotate(180deg); }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+
+  <!-- Start -->
+  <section class="slide active">
+    <div class="emoji"><span class="wobble">🖨️</span>🎅</div>
+    <h1>Der Streck-Kopierer spinnt!</h1>
+    <p>Kurz vor Weihnachten ist der Wunder-Kopierer in der Werkstatt des Samichlaus kaputt gegangen.
+      Er kopiert nichts mehr in Originalgrösse, sondern <span class="big">streckt alles</span>!</p>
+    <p>Ihr seid die Reparatur-Crew. Findet heraus, was er angerichtet hat.</p>
+    <ul class="rules">
+      <li>👥 Arbeitet in Zweier- oder Dreierteams</li>
+      <li>✏️ Schreibt eure Antworten auf einen Zettel</li>
+      <li>⏱️ Pro Frage habt ihr 45 Sekunden</li>
+      <li>🍫 Das Siegerteam bekommt Schoggi-Taler (die lassen sich nicht strecken)</li>
+    </ul>
+  </section>
+
+  <!-- Frage 1 -->
+  <section class="slide">
+    <div class="emoji">🦌🔴</div>
+    <span class="tag">Frage 1</span>
+    <h2>Rudolfs Nase</h2>
+    <p>Auf dem Poster ist Rudolfs Nase <span class="big">4 cm</span> breit.<br>
+      Der Kopierer streckt mit <span class="k">k</span> = <span class="big">2,5</span>.</p>
+    <p class="big">Wie breit ist die Nase jetzt?</p>
+    <div class="timer" data-seconds="45">⏱️ 45 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">10 cm</p>
+      <p>Längen werden mit <span class="k">k</span> multipliziert: 4 cm · 2,5 = 10 cm. Rudolf leuchtet jetzt bis zum Nordpol. 🔦</p>
+    </div>
+  </section>
+
+  <!-- Frage 2 -->
+  <section class="slide">
+    <div class="emoji">⭐</div>
+    <span class="tag">Frage 2</span>
+    <h2>Der geschrumpfte Stern</h2>
+    <p>Der Christbaumstern hatte eine Fläche von <span class="big">36 cm²</span>.<br>
+      Der Kopierer hat ihn mit <span class="k">k</span> = <span class="big">0,5</span> gestreckt.</p>
+    <p class="big">Wie gross ist die Fläche jetzt?</p>
+    <div class="timer" data-seconds="45">⏱️ 45 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">9 cm²</p>
+      <p>Flächen werden mit <span class="k">k</span>² multipliziert: 36 cm² · 0,5² = 36 cm² · 0,25 = 9 cm².</p>
+      <p>⚠️ Wer 18 cm² hat, ist in die Wichtelfalle getappt!</p>
+    </div>
+  </section>
+
+  <!-- Frage 3 -->
+  <section class="slide">
+    <div class="emoji">🎁</div>
+    <span class="tag">Frage 3</span>
+    <h2>Geschenkpapier-Krise</h2>
+    <p>Ein würfelförmiges Paket wird mit <span class="k">k</span> = <span class="big">3</span> gestreckt.</p>
+    <p class="big">Wie viel Mal mehr Geschenkpapier braucht es?</p>
+    <p>⭐ Bonuspunkt: Wie viel Mal mehr Guetzli passen hinein?</p>
+    <div class="timer" data-seconds="45">⏱️ 45 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">9-mal mehr Papier · 27-mal mehr Guetzli</p>
+      <p>Papier ist eine Fläche, also gilt <span class="k">k</span>² = 3² = 9.<br>
+        Guetzli füllen ein Volumen, also gilt <span class="k">k</span>³ = 3³ = 27. 🍪</p>
+    </div>
+  </section>
+
+  <!-- Frage 4 -->
+  <section class="slide">
+    <div class="emoji"><span class="upside" id="rudolf">🦌</span></div>
+    <span class="tag">Frage 4</span>
+    <h2>Rentier im Kopfstand</h2>
+    <p>Jetzt streckt der Kopierer Rudolf mit <span class="k">k</span> = <span class="big">−1</span>.</p>
+    <p class="big">Was passiert mit Rudolf?</p>
+    <div class="timer" data-seconds="45">⏱️ 45 s</div>
+    <button class="reveal" data-flip="rudolf">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">Er steht Kopf! 🙃</p>
+      <p>Bei <span class="k">k</span> = −1 entsteht eine <span class="big">Punktspiegelung</span> am Streckzentrum.
+        Die Grösse bleibt gleich, aber Rudolf landet auf der anderen Seite des Zentrums und ist um 180° gedreht.</p>
+    </div>
+  </section>
+
+  <!-- Frage 5 -->
+  <section class="slide">
+    <div class="emoji">🎅➡️🚪</div>
+    <span class="tag">Finale</span>
+    <h2>Samichlaus im Adventskalender</h2>
+    <p>Der Samichlaus ist <span class="big">1,80 m</span> gross.<br>
+      Die Wichtel wollen ihn so strecken, dass er genau ins <span class="big">3 cm</span> hohe Türchen eines Adventskalenders passt.</p>
+    <p class="big">Welchen Streckfaktor <span class="k">k</span> brauchen sie?</p>
+    <div class="timer" data-seconds="45">⏱️ 45 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result"><span class="k">k</span> = 1/60 ≈ 0,017</p>
+      <p><span class="k">k</span> = Bildlänge : Originallänge = 3 cm : 180 cm = 1/60.<br>
+        Achtung: Zuerst müssen beide Längen in dieselbe Einheit umgerechnet werden!</p>
+      <p>Bei Gleichstand gewinnt das Team, das zuerst richtig geantwortet hat.</p>
+    </div>
+  </section>
+
+  <!-- Ende -->
+  <section class="slide">
+    <div class="emoji">🎄🏆🍫</div>
+    <h1>Kopierer repariert!</h1>
+    <p>Danke, liebe Reparatur-Crew!</p>
+    <ul class="rules">
+      <li>📏 Längen werden mit <span class="k">k</span> multipliziert</li>
+      <li>⬛ Flächen werden mit <span class="k">k</span>² multipliziert</li>
+      <li>🧊 Volumen werden mit <span class="k">k</span>³ multipliziert</li>
+      <li>🔄 Ein negatives <span class="k">k</span> heisst: Das Bild liegt auf der anderen Seite des Zentrums</li>
+    </ul>
+    <p class="big">Frohe Weihnachten! 🎅</p>
+  </section>
+
+</main>
+
+<nav>
+  <button id="prev" aria-label="Zurück">◀</button>
+  <span id="counter"></span>
+  <button id="next" aria-label="Weiter">▶</button>
+</nav>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let current = 0;
+  let timerId = null;
+
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  function startTimer(slide) {
+    stopTimer();
+    const el = slide.querySelector('.timer');
+    if (!el) return;
+    let s = Number(el.dataset.seconds);
+    el.classList.remove('done');
+    el.textContent = '⏱️ ' + s + ' s';
+    timerId = setInterval(() => {
+      s--;
+      el.textContent = s > 0 ? '⏱️ ' + s + ' s' : '⏰ Stifte weg!';
+      if (s <= 0) { el.classList.add('done'); stopTimer(); }
+    }, 1000);
+  }
+
+  function show(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('active', n === current));
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+    startTimer(slides[current]);
+  }
+
+  function reveal(slide) {
+    const btn = slide.querySelector('.reveal');
+    const ans = slide.querySelector('.answer');
+    if (!btn || !ans || ans.classList.contains('shown')) return false;
+    ans.classList.add('shown');
+    btn.style.display = 'none';
+    stopTimer();
+    if (btn.dataset.flip) document.getElementById(btn.dataset.flip).classList.add('flip');
+    return true;
+  }
+
+  document.querySelectorAll('.reveal').forEach(b =>
+    b.addEventListener('click', () => reveal(b.closest('.slide'))));
+  document.getElementById('prev').onclick = () => show(current - 1);
+  document.getElementById('next').onclick = () => show(current + 1);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(current + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(current - 1);
+    else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (!reveal(slides[current])) show(current + 1);
+    }
+  });
+
+  show(0);
+
+  // Schneefall
+  const c = document.getElementById('snow');
+  const ctx = c.getContext('2d');
+  let flakes = [];
+  function resize() {
+    c.width = innerWidth; c.height = innerHeight;
+    flakes = Array.from({ length: Math.round(innerWidth / 12) }, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      r: 1 + Math.random() * 3, v: .4 + Math.random() * 1.2, d: Math.random() * 2 * Math.PI
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      f.y += f.v; f.d += .01; f.x += Math.sin(f.d) * .5;
+      if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 2 * Math.PI); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', resize);
+  resize(); tick();
+</script>
+</body>
+</html>

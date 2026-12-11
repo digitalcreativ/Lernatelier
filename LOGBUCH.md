@@ -1,5 +1,12 @@
 # Logbuch Lernatelier
 
+## 11.12.2026
+
+### Tools für Lehrpersonen · Weihnachtsquiz Streckung
+- Eigenes Tool **«Weihnachtsquiz Streckung»** bei den **Tools für Lehrpersonen** ergänzt (nach Wordwall), als «Eigenes Tool» markiert. Seite unter `projekte/weihnachtsquiz-streckung.html`.
+- Inhalt: Beamer-Quiz «Der Streck-Kopierer spinnt!» für Mathematik 3. Oberstufe, ca. 5 Minuten. Startfolie mit Geschichte und Regeln, 5 Fragen (Länge mit k, Fläche mit k², Fläche und Volumen mit k² und k³, k = −1 als Punktspiegelung, k aus zwei Längen bestimmen), Schlussfolie mit den Regeln. Jede Frage hat einen 45-Sekunden-Timer und eine Lösung zum Aufdecken. Leichter Schneefall im Hintergrund.
+- Bedienung: Pfeiltasten blättern, Leertaste deckt die Lösung auf und geht danach zur nächsten Frage.
+
 ## 20.11.2026
 
 ### Werkzeug · Gliederpuppe

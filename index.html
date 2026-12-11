@@ -702,7 +702,8 @@ const DIVERSE = { id: "diverse", name: "Diverse Fächer", werkzeuge: [
 const LEHRPERSONEN = { id: "lehrpersonen", name: "Tools für Lehrpersonen", werkzeuge: [
   { name: "Wortwolken", info: "Aus Text eine gestaltete Wortwolke erstellen, Form und Farben wählen · Download als PNG, JPG oder SVG · kostenlos, ohne Anmeldung", url: "https://www.wortwolken.com/" },
   { name: "Kahoot! erstellen", info: "Eigene Quiz für die ganze Klasse erstellen und starten · Kahoot-Konto nötig, Gratisplan für Lehrpersonen", url: "https://create.kahoot.it/" },
-  { name: "Wordwall", info: "Quiz, Zuordnungen und Lernspiele erstellen · Klasse spielt über Link, auch als Arbeitsblatt druckbar", url: "https://wordwall.net/de" }
+  { name: "Wordwall", info: "Quiz, Zuordnungen und Lernspiele erstellen · Klasse spielt über Link, auch als Arbeitsblatt druckbar", url: "https://wordwall.net/de" },
+  { name: "Weihnachtsquiz Streckung", eigen: true, info: "Mathematik 3. Oberstufe · «Der Streck-Kopierer spinnt!» · 5 Fragen für den Beamer, ca. 5 Minuten, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-streckung.html" }
 ]};
 
 // Fächer, die später dazukommen: { kurz: "..", name: "...", stufe: "..." }
@@ -726,7 +727,14 @@ const VORBEREITUNG_TITEL = "Projekte in Vorbereitung";
 // Sobald ein Projekt bereit ist, erscheint es mit status: "aktiv" an seinem ursprünglichen Ort.
 const sichtbareModule = module => module.filter(m => m.status !== "geplant");
 const LP_VIEW = "lehrpersonen";
-const VIEWS = ["uebersicht", VORBEREITUNG, LP_VIEW].concat(FAECHER.map(f => f.id));
+const FAECHERPROJEKTE_VIEW = "faecheruebergreifende-projekte";
+const FAECHERPROJEKTE_TITEL = "Fächerübergreifend";
+const FAECHERPROJEKTE_REITER = [
+  ["projekte", "Projekte"],
+  ["quiz", "Rätsel & Quiz"],
+  ["dies-und-das", "Dies und das"]
+];
+const VIEWS = ["uebersicht", VORBEREITUNG, LP_VIEW, FAECHERPROJEKTE_VIEW].concat(FAECHER.map(f => f.id));
 const state = { tab: null, pendingScroll: null, showLater: false };
 const wide = () => window.matchMedia("(min-width: 900px)").matches;
 
@@ -838,6 +846,13 @@ function buildSide() {
       h("a", { class: "item", href: "#" + f.id, "data-view": f.id, "data-tab": "werkzeuge", onclick: go(f.id, { tab: "werkzeuge" }) }, "Werkzeuge")
     ));
   });
+  items.push(h("details", { "data-fach": "start", open: "" },
+    h("summary", {}, h("span", { class: "chev", "aria-hidden": "true" }, "›"),
+      h("span", { class: "dot", "aria-hidden": "true" }), FAECHERPROJEKTE_TITEL),
+    FAECHERPROJEKTE_REITER.map(([id, label]) =>
+      h("a", { class: "item", href: "#" + FAECHERPROJEKTE_VIEW, "data-view": FAECHERPROJEKTE_VIEW,
+        "data-tab": id, onclick: go(FAECHERPROJEKTE_VIEW, { tab: id }) }, label))
+  ));
   const later = h("details", { "data-fach": "later" },
     h("summary", {}, h("span", { class: "chev", "aria-hidden": "true" }, "›"), "Weitere Fächer"),
     SPAETER.map(s => h("span", { class: "off" }, s.name + " · folgt"))
@@ -944,24 +959,30 @@ function render() {
   const fach = FAECHER.find(f => f.id === view);
   const istVorbereitung = view === VORBEREITUNG;
   const istLP = view === LP_VIEW;
-  const tabs = istVorbereitung || istLP ? [] : fach
+  const istFaecherprojekt = view === FAECHERPROJEKTE_VIEW;
+  const tabs = istVorbereitung || istLP ? [] : istFaecherprojekt ? FAECHERPROJEKTE_REITER : fach
     ? fach.stufen.map((s, i) => ["st" + i, s.name]).concat(fach.ohneProjekte ? [] : [["projekte", "Projekte"]], [["werkzeuge", "Werkzeuge"]])
     : [["faecher", "Fächer"], ["werkzeuge", "Alle Werkzeuge"]];
   if (!tabs.some(t => t[0] === state.tab)) state.tab = tabs[0]?.[0] ?? "liste";
 
   // Kopfnavigation
   document.getElementById("topnav").replaceChildren(
-    ...[["uebersicht", "Übersicht"]].concat(FAECHER.map(f => [f.id, f.kurz === "INF" ? "Informatik" : f.kurz]))
+    ...[["uebersicht", "Übersicht"]].concat(
+      FAECHER.map(f => [f.id, f.kurz === "INF" ? "Informatik" : f.kurz]),
+      [[FAECHERPROJEKTE_VIEW, FAECHERPROJEKTE_TITEL]]
+    )
       .map(([id, label]) => h("a", { href: "#" + id, "aria-current": id === view ? "true" : "false" }, label))
   );
 
   // Banner
   const hero = document.getElementById("hero");
   hero.setAttribute("data-fach", fach ? fach.id : istVorbereitung ? "later" : istLP ? "lehrpersonen" : "start");
-  document.getElementById("hero-title").textContent = fach ? fach.name : istVorbereitung ? VORBEREITUNG_TITEL : istLP ? LEHRPERSONEN.name : "Lernatelier Zyklus 3";
+  const seitentitel = fach ? fach.name : istVorbereitung ? VORBEREITUNG_TITEL
+    : istLP ? LEHRPERSONEN.name : istFaecherprojekt ? FAECHERPROJEKTE_TITEL : null;
+  document.getElementById("hero-title").textContent = seitentitel ?? "Lernatelier Zyklus 3";
   const crumbs = [h("a", { href: "#uebersicht" }, "Startseite")];
-  if (fach) crumbs.push(h("span", { class: "sep", "aria-hidden": "true" }, "/"), h("span", {}, "Fächer"), h("span", { class: "sep", "aria-hidden": "true" }, "/"), h("span", {}, fach.kurz));
-  else crumbs.push(h("span", { class: "sep", "aria-hidden": "true" }, "/"), h("span", {}, istVorbereitung ? VORBEREITUNG_TITEL : istLP ? LEHRPERSONEN.name : "Übersicht"));
+  if (fach || istFaecherprojekt) crumbs.push(h("span", { class: "sep", "aria-hidden": "true" }, "/"), h("span", {}, "Fächer"), h("span", { class: "sep", "aria-hidden": "true" }, "/"), h("span", {}, fach?.kurz ?? FAECHERPROJEKTE_TITEL));
+  else crumbs.push(h("span", { class: "sep", "aria-hidden": "true" }, "/"), h("span", {}, seitentitel ?? "Übersicht"));
   document.getElementById("crumbs").replaceChildren(...crumbs);
 
   // Reiter
@@ -972,7 +993,13 @@ function render() {
   // Inhalt
   const panel = document.getElementById("panel");
   let out = [];
-  if (istLP) {
+  if (istFaecherprojekt) {
+    out.push(h("p", { class: "lp" }, {
+      projekte: "Hier erscheinen fächerübergreifende Projekte.",
+      quiz: "Hier erscheinen fächerübergreifende Rätsel und Quiz.",
+      "dies-und-das": "Hier erscheinen weitere fächerübergreifende Materialien und Ideen."
+    }[state.tab]));
+  } else if (istLP) {
     out.push(h("section", { "data-fach": "lehrpersonen" },
       h("p", { class: "lp" }, "Werkzeuge zum Vorbereiten und Gestalten des Unterrichts. Sie erscheinen nicht bei den Werkzeugen der Schülerinnen und Schüler."),
       toolGrid(LEHRPERSONEN)
@@ -1032,7 +1059,16 @@ function render() {
             return h("li", {}, h("span", {}, s.name), h("span", {}, anzahl + (anzahl === 1 ? " Projekt" : " Projekte")));
           }), f.ohneProjekte ? null : h("li", {}, h("span", {}, "Projekte"), h("span", {}, sichtbareModule(f.projekte).length + (sichtbareModule(f.projekte).length === 1 ? " Projekt" : " Projekte")))),
           h("span", { class: "go" }, "Zum Fach →")
-        ))))
+        ))),
+        h("a", { class: "fcard", href: "#" + FAECHERPROJEKTE_VIEW, "data-fach": "start" },
+          h("div", { class: "band" }),
+          h("div", { class: "body" },
+            h("h3", {}, FAECHERPROJEKTE_TITEL),
+            h("ul", {}, FAECHERPROJEKTE_REITER.map(([, label]) => h("li", {}, label))),
+            h("span", { class: "go" }, "Zur Kartei →")
+          )
+        )
+      )
     ));
     if (state.showLater) out.push(h("section", { "data-fach": "later", id: "later-section" },
       h("p", { class: "label" }, "Kommen später dazu"),
