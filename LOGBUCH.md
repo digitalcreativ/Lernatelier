@@ -6,6 +6,7 @@
 - **«Weihnachtsquiz Jogginghose»** als Kachel im Reiter **Fächerübergreifend → Rätsel & Quiz** ergänzt (nach dem Weihnachtsquiz Handlettering), als «Eigenes Tool» markiert. Seite unter `projekte/weihnachtsquiz-jogginghose.html`.
 - Inhalt: Beamer-Quiz «Die Nähwichtel» für Textiles Gestalten 1. Oberstufe (Real) zum Thema «ein Kleidungsstück nähen und verschenken», ca. 8 Minuten. Startfolie mit Geschichte und Regeln, 10 Fragen mit Antworten A, B und C: Baumwolle (Herkunft, läuft ein), Planen (Masse), Reihenfolge (nach dem Aufstecken), Nahtzugabe, provisorisch nähen, Jersey und Geradstich, Zickzackstich erkennen (Zeichnung), Overlockstich, Finale mit vier Schritten in die richtige Reihenfolge. Schlussfolie mit den wichtigsten Regeln.
 - Pro Frage 30 Sekunden (Finale 45 Sekunden). Beim Aufdecken wird die richtige Antwort grün markiert, die anderen werden blass. Bedienung wie beim Weihnachtsquiz Streckung.
+- Button **«⛶ Vollbild»** unten in der Leiste ergänzt (auch mit Taste F), gleich wie bei den anderen Weihnachtsquiz.
 
 ## 11.12.2026
 
