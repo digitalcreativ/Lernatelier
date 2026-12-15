@@ -1,6 +1,24 @@
 # Logbuch Lernatelier
 
+## 15.12.2026
+
+### Fächerübergreifend / Informatik · Weihnachtsrätsel Scratch-Santa überarbeitet
+- Neu **«Operation Ugly Santa»**, ca. 12 Minuten (vorher 10 Rätsel, ca. 8 Minuten). Geschichte: Ugly Santa hat die Geschenke geklaut, die Hacker-Wichtel knacken seinen Code. Jedes aufgedeckte Rätsel füllt einen Buchstaben des Geheimcodes **WEIHNACHTEN!** in der Leiste unten.
+- Startfolie mit laufendem Santa: Die sechs echten Kostüme laufen genau wie im Skript über eine kleine Bühne (8er Schritt, nächstes Kostüm, warte 0.1, pralle vom Rand ab, links-rechts). Die Bilder liegen in `projekte/scratch-santa/santa_1.png` bis `santa_6.png` (Kopien aus `03_Medien_Informatik/SCRATCH/Ugly_Santa`).
+- 12 Rätsel in drei Runden plus Finale, Inhalte ergänzt aus der Anleitung «Scratch: Avatar steuern»:
+  - **Runde 1 · Santa auf der Flucht:** Folie mit dem ganzen Skript, dann Koordinaten, Richtung −90, Drehtyp (Lösung mit Santa auf dem Kopf), Schritte pro Sekunde, Fehlersuche «gehe-Block ausserhalb der Schleife».
+  - **Runde 2 · Steuerung übernehmen:** richtige Blöcke für Pfeil nach links, Fehlersuche «falls ineinander», Operator «oder».
+  - **Runde 3 · Kostüme:** Dauer eines Laufzyklus (6 · 0.1 s), Detektiv-Rätsel «Stern auf dem Pullover» (nur Kostüm 1 und 2 haben einen Stern, Hinweis zu KI-Bildern), Fehlersuche «Santa bleibt im Laufkostüm» (fehlendes «sonst»).
+  - **Finale:** «falls Weihnachtsbaum berührt, dann» (Antwort C).
+- Weggefallen: doppeltes Tempo, «wiederhole 10 mal», ohne warte-Block. Die richtigen Antworten sind auf A, B und C verteilt.
+
 ## 14.12.2026
+
+### Fächerübergreifend / Informatik · Weihnachtsrätsel Scratch-Santa
+- **«Weihnachtsrätsel Scratch-Santa»** als Kachel im Reiter **Fächerübergreifend → Rätsel & Quiz** ergänzt (nach dem Weihnachtsquiz Jogginghose), als «Eigenes Tool» markiert. Seite unter `projekte/weihnachtsquiz-scratch-santa.html`. Zusätzlich als Button **«Rätsel Scratch-Santa»** im Informatik-Projekt «Scratch: Avatar steuern».
+- Inhalt: Beamer-Rätsel «Ugly Santa auf der Flucht» für das Wahlfach Informatik, ca. 8 Minuten. Grundlage ist das Laufskript der Figur Ugly Santa (Startposition x 180 / y −25, Drehtyp links-rechts, Schleife mit 8er Schritt, Kostümwechsel, warte 0.1, pralle vom Rand ab). Die Scratch-Blöcke sind in den Originalfarben nachgebaut, wie in `scratch-avatar.html`.
+- 10 Rätsel mit A, B, C: Koordinaten, Richtung −90, Drehtyp weglassen, Schritte pro Sekunde, doppeltes Tempo, letztes Kostüm, Fehlersuche «gehe-Block ausserhalb der Schleife», Fehlersuche «wiederhole 10 mal», ohne warte-Block, Finale «falls Weihnachtsbaum berührt, dann». Bei der Fehlersuche wird der fehlerhafte Block beim Aufdecken pink umrandet. Schlussfolie mit Merksätzen und Challenge zum Nachbauen.
+- 30 Sekunden pro Rätsel, 45 Sekunden bei Rechnen, Fehlersuche und Finale. Vollbild-Button (Taste F) wie bei den anderen Weihnachtsquiz.
 
 ### Fächerübergreifend / TTG · Weihnachtsquiz Jogginghose
 - **«Weihnachtsquiz Jogginghose»** als Kachel im Reiter **Fächerübergreifend → Rätsel & Quiz** ergänzt (nach dem Weihnachtsquiz Handlettering), als «Eigenes Tool» markiert. Seite unter `projekte/weihnachtsquiz-jogginghose.html`.

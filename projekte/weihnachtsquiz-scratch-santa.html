@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsrätsel: Operation Ugly Santa</title>
+<style>
+  :root {
+    --bg: #0f2a1d;
+    --card: #fffaf0;
+    --ink: #1d1d1d;
+    --red: #c0392b;
+    --gold: #e0a526;
+    --green: #1e6b45;
+    --purple: #855cd6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1d4a33, var(--bg) 70%);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; }
+  main {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem 2rem 5.2rem;
+  }
+  .slide {
+    display: none;
+    width: min(1150px, 100%);
+    max-height: 100%;
+    overflow: auto;
+    background: var(--card);
+    border-radius: 24px;
+    border: 6px solid var(--purple);
+    box-shadow: 0 0 0 6px var(--gold), 0 20px 60px rgba(0,0,0,.5);
+    padding: clamp(1.1rem, 2.8vw, 2.4rem);
+    text-align: center;
+  }
+  .slide.active { display: block; animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+  .tag {
+    display: inline-block;
+    background: var(--purple);
+    color: #fff;
+    border-radius: 999px;
+    padding: .3em 1em;
+    font-weight: 700;
+    letter-spacing: .05em;
+    margin: .2rem 0 .3rem;
+  }
+  .tag.r2 { background: #4c97ff; }
+  .tag.r3 { background: #9966ff; }
+  .tag.fin { background: var(--red); }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: .3rem 0; color: var(--red); }
+  h2 { font-size: clamp(1.35rem, 2.9vw, 2rem); margin: .3rem 0 .8rem; color: var(--green); }
+  p { font-size: clamp(1.1rem, 2.2vw, 1.5rem); line-height: 1.45; margin: .5rem 0; }
+  .big { font-weight: 700; }
+
+  .qgrid { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: center; text-align: left; }
+  @media (max-width: 800px) { .qgrid { grid-template-columns: 1fr; } }
+
+  .options {
+    list-style: none;
+    padding: 0;
+    margin: 1rem auto 0;
+    display: grid;
+    gap: .6rem;
+    max-width: 840px;
+    text-align: left;
+  }
+  .qgrid .options { margin: 0; }
+  .options li {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    font-size: clamp(1.05rem, 2.1vw, 1.45rem);
+    background: #fff;
+    border: 3px solid #e3dccb;
+    border-radius: 14px;
+    padding: .5em .9em;
+    transition: opacity .4s, border-color .4s, background .4s;
+  }
+  .options .letter {
+    flex: none;
+    width: 2.1em; height: 2.1em;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--purple);
+    color: #fff;
+    font-weight: 800;
+  }
+  .slide.revealed .options li { opacity: .35; }
+  .slide.revealed .options li.correct { opacity: 1; border-color: var(--green); background: #e9f6ee; }
+  .slide.revealed .options li.correct .letter { background: var(--green); }
+
+  button {
+    font: inherit;
+    font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    padding: .65em 1.3em;
+    margin-top: 1rem;
+    cursor: pointer;
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 4px 0 #7f1f15;
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #7f1f15; }
+  .answer {
+    display: none;
+    margin: 1rem auto 0;
+    max-width: 920px;
+    padding: .8rem 1.2rem;
+    background: #e9f6ee;
+    border-left: 8px solid var(--green);
+    border-radius: 12px;
+    text-align: left;
+  }
+  .slide.revealed .answer { display: block; animation: pop .3s ease-out; }
+  .slide.revealed .reveal { display: none; }
+  .answer .result { font-size: clamp(1.3rem, 2.9vw, 1.85rem); font-weight: 800; color: var(--green); margin: 0; }
+  .answer p { font-size: clamp(1rem, 1.95vw, 1.28rem); }
+  .answer .code-letter {
+    float: right;
+    margin-left: 1rem;
+    background: var(--gold);
+    color: #3a2a00;
+    border-radius: 10px;
+    padding: .2em .55em;
+    font-weight: 900;
+    font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+  }
+  .timer {
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+    font-weight: 800;
+    color: var(--red);
+    margin-top: .7rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.done { animation: blink .6s 4; }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  nav {
+    position: fixed;
+    bottom: .9rem;
+    left: 0; right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem;
+    align-items: center;
+    color: #fff;
+    font-weight: 700;
+  }
+  nav button { margin: 0; background: var(--gold); color: #3a2a00; box-shadow: 0 4px 0 #8a6510; padding: .5em 1.1em; }
+  #code {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    background: rgba(0,0,0,.35);
+    border-radius: 12px;
+    padding: .35em .7em;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  #code .lbl { font-family: "Segoe UI", system-ui, sans-serif; font-size: .85rem; margin-right: .4rem; opacity: .85; }
+  #code span.ch {
+    width: 1.35em; height: 1.6em;
+    display: grid; place-items: center;
+    border-bottom: 3px solid rgba(255,255,255,.5);
+    font-size: 1.15rem;
+  }
+  #code span.ch.got { color: var(--gold); border-color: var(--gold); animation: pop .4s ease-out; }
+
+  .rules { text-align: left; display: inline-block; margin: .6rem 0 0; }
+  .rules li { font-size: clamp(1.02rem, 2.1vw, 1.38rem); margin: .3rem 0; }
+
+  /* Bühne mit laufendem Santa */
+  .stage {
+    position: relative;
+    width: min(720px, 100%);
+    height: clamp(120px, 20vh, 180px);
+    margin: .6rem auto;
+    background: linear-gradient(#dbeefe, #f4fbff 70%, #fff 70%, #e8eef3);
+    border: 3px solid #cfd8e3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .stage img { position: absolute; bottom: 4%; height: 92%; }
+  .stage .tree { position: absolute; bottom: 4%; left: 3%; font-size: clamp(3rem, 8vh, 5rem); line-height: 1; }
+
+  /* Kostüm-Streifen */
+  .strip { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+  .strip figure { margin: 0; background: #fff; border: 3px solid #e3dccb; border-radius: 12px; padding: .2rem .2rem .1rem; transition: border-color .4s, background .4s; }
+  .strip img { display: block; width: clamp(70px, 11vw, 128px); height: auto; }
+  .strip figcaption { font-weight: 800; color: var(--purple); font-size: clamp(.9rem, 1.6vw, 1.1rem); }
+  .strip .arrow { font-size: 1.4rem; color: #999; }
+  .slide.revealed .strip figure.hit { border-color: var(--red); background: #fdecea; }
+  .zoom-star { display: none; }
+  .slide.revealed .zoom-star { display: inline; }
+
+  .santa-pic { width: clamp(110px, 16vw, 170px); height: auto; }
+  .kopf { transform: rotate(180deg); }
+
+  /* ---------- Scratch-Blöcke (Farben wie in scratch-avatar.html) ---------- */
+  .code {
+    background: #f9f9f9;
+    background-image: radial-gradient(#dde 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 14px;
+    overflow-x: auto;
+    text-align: left;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .stack { display: inline-flex; flex-direction: column; align-items: flex-start; font: 700 clamp(12px, 1.45vw, 17px)/1 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; min-width: max-content; }
+  .b { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 5px; white-space: nowrap; margin-top: -1px; border: 1px solid rgba(0,0,0,.18); }
+  .hat { border-radius: 18px 18px 5px 5px; padding-top: 14px; }
+  .ev { background: #ffbf00; border-color: #cc9900; }
+  .mo { background: #4c97ff; border-color: #3373cc; }
+  .lo { background: #9966ff; border-color: #774dcb; }
+  .co { background: #ffab19; border-color: #cf8b17; }
+  .se { background: #5cb1d6; border-color: #2e8eb8; }
+  .op { background: #59c059; border-color: #389438; }
+  .v { background: #fff; color: #575e75; border-radius: 999px; padding: 3px 9px; font-weight: 600; }
+  .dd { background: rgba(0,0,0,.14); border-radius: 4px; padding: 3px 7px; font-weight: 600; }
+  .dd::after { content: " ▾"; font-size: 10px; }
+  .bool { border-radius: 999px; padding: 5px 9px; border: 1px solid rgba(0,0,0,.2); }
+  .c { display: inline-flex; flex-direction: column; align-items: flex-start; margin-top: -1px; }
+  .c > .b { border-radius: 5px 5px 0 0; }
+  .c > .in { display: flex; flex-direction: column; align-items: flex-start; padding: 2px 0 2px 16px; border-left: 16px solid; min-height: 18px; }
+  .c > .end { height: 16px; width: 120px; border-radius: 0 0 5px 5px; border: 1px solid rgba(0,0,0,.18); border-top: 0; }
+  .c.co > .in { border-color: #ffab19; }
+  .c.co > .end { background: #ffab19; }
+  .bug { outline: 4px dashed transparent; outline-offset: 3px; transition: outline-color .4s; }
+  .slide.revealed .bug { outline-color: #ff4fa3; }
+  .missing { display: none; border: 3px dashed #ff4fa3; border-radius: 6px; padding: 4px; margin: 2px 0; }
+  .slide.revealed .missing { display: flex; flex-direction: column; align-items: flex-start; }
+  .options .stack { font-size: clamp(11px, 1.3vw, 15px); }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+
+  <!-- Start -->
+  <section class="slide active">
+    <h1>Operation Ugly Santa 🎁🚨</h1>
+    <p>Ugly Santa ist dieses Jahr ein richtiger Weihnachtsmuffel. Er hat alle Geschenke geklaut und rennt davon!
+      Nur ihr, die <span class="big">Hacker-Wichtel</span>, könnt seinen Scratch-Code knacken.</p>
+    <div class="stage" aria-label="Ugly Santa läuft über die Bühne">
+      <span class="tree">🎄</span>
+      <img id="runner" src="scratch-santa/santa_1.png" alt="Ugly Santa läuft">
+    </div>
+    <ul class="rules">
+      <li>👥 Zweierteams schreiben pro Rätsel A, B oder C auf</li>
+      <li>🔐 Jedes gelöste Rätsel bringt einen Buchstaben des Geheimcodes (unten)</li>
+      <li>⏱️ 30 oder 45 Sekunden pro Rätsel · 3 Runden plus Finale</li>
+      <li>🍫 Pro richtige Antwort gibt es einen Punkt, das Siegerteam bekommt Schoggi</li>
+    </ul>
+  </section>
+
+  <!-- Santas Skript -->
+  <section class="slide">
+    <span class="tag">Runde 1 · Santa auf der Flucht</span>
+    <h2>Das ist Santas Flucht-Skript. Schaut es euch gut an!</h2>
+    <div class="qgrid">
+      <div class="code"><div class="stack">
+        <div class="b ev hat">Wenn 🏳️ angeklickt wird</div>
+        <div class="b mo">setze Drehtyp auf <span class="dd">links-rechts</span></div>
+        <div class="b mo">gehe zu x: <span class="v">180</span> y: <span class="v">-25</span></div>
+        <div class="b lo">wechsle zu Kostüm <span class="dd">Ugly_Santa_2</span></div>
+        <div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in">
+          <div class="b mo">gehe <span class="v">8</span> er Schritt</div>
+          <div class="b lo">wechsle zum nächsten Kostüm</div>
+          <div class="b co">warte <span class="v">0.1</span> Sekunden</div>
+          <div class="b mo">pralle vom Rand ab</div>
+        </div><div class="end"></div></div>
+      </div></div>
+      <div>
+        <p>Santa hat <span class="big">6 Kostüme</span> und im Figurenfenster steht <span class="big">Richtung −90</span>.</p>
+        <p>Die nächsten fünf Rätsel drehen sich um dieses Skript.</p>
+        <p>🧠 Tipp: Die Bühne geht von x −240 bis 240 und von y −180 bis 180.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="slide" data-letter="W">
+    <span class="tag">Runde 1 · Rätsel 1 · Koordinaten</span>
+    <h2>Wo steht Santa, wenn das Spiel startet?</h2>
+    <div class="qgrid">
+      <div class="code"><div class="stack">
+        <div class="b mo">gehe zu x: <span class="v">180</span> y: <span class="v">-25</span></div>
+      </div></div>
+      <ul class="options">
+        <li><span class="letter">A</span>Links oben</li>
+        <li class="correct"><span class="letter">B</span>Rechts, etwas unterhalb der Mitte</li>
+        <li><span class="letter">C</span>Genau in der Mitte</li>
+      </ul>
+    </div>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">W</span>
+      <p class="result">B · rechts, etwas unterhalb der Mitte</p>
+      <p>Die Mitte der Bühne ist x 0 / y 0. x 180 liegt weit rechts, y −25 knapp unter der Mitte.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-letter="E">
+    <span class="tag">Runde 1 · Rätsel 2 · Richtung</span>
+    <h2>Santa hat Richtung −90. In welche Richtung rennt er los?</h2>
+    <ul class="options">
+      <li class="correct"><span class="letter">A</span>Nach links</li>
+      <li><span class="letter">B</span>Nach rechts</li>
+      <li><span class="letter">C</span>Nach unten</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">E</span>
+      <p class="result">A · nach links</p>
+      <p>In Scratch heisst 90 nach rechts, −90 nach links, 0 nach oben und 180 nach unten. «gehe 8er Schritt» läuft immer in die aktuelle Richtung.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-letter="I">
+    <span class="tag">Runde 1 · Rätsel 3 · Drehtyp</span>
+    <h2>Was passiert, wenn wir diesen Block weglassen?</h2>
+    <div class="qgrid">
+      <div class="code"><div class="stack">
+        <div class="b mo">setze Drehtyp auf <span class="dd">links-rechts</span></div>
+      </div></div>
+      <ul class="options">
+        <li><span class="letter">A</span>Nichts, der Block ist nur Dekoration</li>
+        <li><span class="letter">B</span>Santa bleibt am Rand kleben</li>
+        <li class="correct"><span class="letter">C</span>Santa rennt auf dem Kopf davon</li>
+      </ul>
+    </div>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">I</span>
+      <img class="santa-pic kopf" src="scratch-santa/santa_4.png" alt="Santa auf dem Kopf" style="float:left; margin-right:1rem">
+      <p class="result">C · Santa steht Kopf 🙃</p>
+      <p>Ohne den Block gilt der Drehtyp «rundherum». Bei Richtung −90 dreht Scratch die Figur ganz um, und Santa steht auf dem Kopf.</p>
+      <p>Mit «links-rechts» wird er nur gespiegelt und schaut immer in die Laufrichtung. Bei einer Figur, die von vorne gezeichnet ist, nimmt man «nicht drehen».</p>
+      <div style="clear:both"></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-letter="H">
+    <span class="tag">Runde 1 · Rätsel 4 · Rechnen</span>
+    <h2>Wie viele Schritte rennt Santa ungefähr in einer Sekunde?</h2>
+    <div class="qgrid">
+      <div class="code"><div class="stack">
+        <div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in">
+          <div class="b mo">gehe <span class="v">8</span> er Schritt</div>
+          <div class="b lo">wechsle zum nächsten Kostüm</div>
+          <div class="b co">warte <span class="v">0.1</span> Sekunden</div>
+          <div class="b mo">pralle vom Rand ab</div>
+        </div><div class="end"></div></div>
+      </div></div>
+      <ul class="options">
+        <li><span class="letter">A</span>8 Schritte</li>
+        <li class="correct"><span class="letter">B</span>80 Schritte</li>
+        <li><span class="letter">C</span>800 Schritte</li>
+      </ul>
+    </div>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">H</span>
+      <p class="result">B · etwa 80 Schritte</p>
+      <p>Ein Durchgang dauert etwa 0,1 Sekunden, also gibt es etwa 10 Durchgänge pro Sekunde. 10 · 8 = 80 Schritte. Für die ganze Bühne (480 Schritte) braucht Santa etwa 6 Sekunden.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-letter="N">
+    <span class="tag">Runde 1 · Rätsel 5 · Fehlersuche</span>
+    <h2>Ein Wichtel hat am Code herumgebastelt. Jetzt strampelt Santa, kommt aber nicht vom Fleck. Warum?</h2>
+    <div class="qgrid">
+      <div class="code"><div class="stack">
+        <div class="b ev hat">Wenn 🏳️ angeklickt wird</div>
+        <div class="b mo">setze Drehtyp auf <span class="dd">links-rechts</span></div>
+        <div class="b mo bug">gehe <span class="v">8</span> er Schritt</div>
+        <div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in">
+          <div class="b lo">wechsle zum nächsten Kostüm</div>
+          <div class="b co">warte <span class="v">0.1</span> Sekunden</div>
+          <div class="b mo">pralle vom Rand ab</div>
+        </div><div class="end"></div></div>
+      </div></div>
+      <ul class="options">
+        <li class="correct"><span class="letter">A</span>«gehe 8er Schritt» liegt ausserhalb der Schleife</li>
+        <li><span class="letter">B</span>Das Kostüm ist falsch gewählt</li>
+        <li><span class="letter">C</span>Der Drehtyp ist falsch</li>
+      </ul>
+    </div>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">N</span>
+      <p class="result">A · der gehe-Block ist ausserhalb</p>
+      <p>Alles vor der Schleife läuft nur <span class="big">ein einziges Mal</span>. Santa macht also genau einen Schritt und wechselt danach nur noch die Kostüme. Merksatz: Nur was <span class="big">in</span> der Schleife steht, wird wiederholt.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-letter="A">
+    <span class="tag r2">Runde 2 · Rätsel 6 · Steuerung übernehmen</span>
+    <h2>Ihr übernehmt Santas Steuerung! Was gehört in den Block, damit Santa mit ← nach links läuft?</h2>
+    <div class="qgrid">
+      <div class="code"><div class="stack">
+        <div class="c co"><div class="b co">falls <span class="b se bool">Taste <span class="dd">Pfeil nach links</span> gedrückt?</span> dann</div><div class="in">
+          <div class="b" style="background:#eee;color:#888;border:2px dashed #bbb">? ? ?</div>
+        </div><div class="end"></div></div>
+      </div></div>
+      <ul class="options">
+        <li><span class="letter">A</span><div class="stack"><div class="b mo">setze Richtung auf <span class="v">90</span> Grad</div><div class="b mo">ändere x um <span class="v">5</span></div></div></li>
+        <li><span class="letter">B</span><div class="stack"><div class="b mo">ändere y um <span class="v">-5</span></div></div></li>
+        <li class="correct"><span class="letter">C</span><div class="stack"><div class="b mo">setze Richtung auf <span class="v">-90</span> Grad</div><div class="b mo">ändere x um <span class="v">-5</span></div></div></li>
+      </ul>
+    </div>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">A</span>
+      <p class="result">C · Richtung −90 und x um −5</p>
+      <p>Nach links wird x kleiner, darum braucht es das Minus. Die Richtung −90 sorgt dafür, dass Santa nach links schaut. A lässt ihn nach rechts laufen, B nach unten.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-letter="C">
+    <span class="tag r2">Runde 2 · Rätsel 7 · Fehlersuche</span>
+    <h2>Mit → läuft Santa nach rechts. Doch ← funktioniert nur, wenn man gleichzeitig → drückt. Wo ist der Fehler?</h2>
+    <div class="qgrid">
+      <div class="code"><div class="stack">
+        <div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in">
+          <div class="c co"><div class="b co">falls <span class="b se bool">Taste <span class="dd">Pfeil nach rechts</span> gedrückt?</span> dann</div><div class="in">
+            <div class="b mo">ändere x um <span class="v">5</span></div>
+            <div class="c co bug"><div class="b co">falls <span class="b se bool">Taste <span class="dd">Pfeil nach links</span> gedrückt?</span> dann</div><div class="in">
+              <div class="b mo">ändere x um <span class="v">-5</span></div>
+            </div><div class="end"></div></div>
+          </div><div class="end"></div></div>
+        </div><div class="end"></div></div>
+      </div></div>
+      <ul class="options">
+        <li class="correct"><span class="letter">A</span>Die «falls»-Blöcke stecken ineinander statt untereinander</li>
+        <li><span class="letter">B</span>Bei «ändere x um −5» fehlt das Minus</li>
+        <li><span class="letter">C</span>Die Schleife müsste «wiederhole 10 mal» heissen</li>
+      </ul>
+    </div>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">C</span>
+      <p class="result">A · «falls» ineinander</p>
+      <p>Das innere «falls» wird nur geprüft, wenn das äussere wahr ist, also wenn → gedrückt ist. Lösung: Alle «falls»-Blöcke <span class="big">untereinander</span> in die Schleife hängen.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-letter="H">
+    <span class="tag r2">Runde 2 · Rätsel 8 · Operatoren</span>
+    <h2>Wann ist diese Bedingung wahr?</h2>
+    <div class="code"><div class="stack">
+      <div class="b op bool"><span class="b se bool">Taste <span class="dd">Pfeil nach oben</span> gedrückt?</span> oder <span class="b se bool">Taste <span class="dd">Pfeil nach rechts</span> gedrückt?</span></div>
+    </div></div>
+    <ul class="options">
+      <li><span class="letter">A</span>Nur wenn beide Tasten gleichzeitig gedrückt sind</li>
+      <li class="correct"><span class="letter">B</span>Sobald mindestens eine der beiden Tasten gedrückt ist</li>
+      <li><span class="letter">C</span>Wenn keine der beiden Tasten gedrückt ist</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">H</span>
+      <p class="result">B · mindestens eine Taste</p>
+      <p>«oder» ist wahr, sobald eine Seite wahr ist (oder beide). Für «beide gleichzeitig» bräuchte es den Block «und». Darum steht im Animations-Skript «oder»: Santa bewegt die Beine bei jeder Pfeiltaste.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" data-letter="T">
+    <span class="tag r3">Runde 3 · Rätsel 9 · Kostüme</span>
+    <h2>Das sind Santas 6 Kostüme. Er wechselt alle 0.1 Sekunden zum nächsten. Wie lange dauert ein ganzer Laufzyklus?</h2>
+    <div class="strip">
+      <figure><img src="scratch-santa/santa_1.png" alt="Kostüm 1"><figcaption>1</figcaption></figure><span class="arrow">→</span>
+      <figure><img src="scratch-santa/santa_2.png" alt="Kostüm 2"><figcaption>2</figcaption></figure><span class="arrow">→</span>
+      <figure><img src="scratch-santa/santa_3.png" alt="Kostüm 3"><figcaption>3</figcaption></figure><span class="arrow">→</span>
+      <figure><img src="scratch-santa/santa_4.png" alt="Kostüm 4"><figcaption>4</figcaption></figure><span class="arrow">→</span>
+      <figure><img src="scratch-santa/santa_5.png" alt="Kostüm 5"><figcaption>5</figcaption></figure><span class="arrow">→</span>
+      <figure><img src="scratch-santa/santa_6.png" alt="Kostüm 6"><figcaption>6</figcaption></figure><span class="arrow">↺</span>
+    </div>
+    <ul class="options">
+      <li><span class="letter">A</span>0.1 Sekunden</li>
+      <li><span class="letter">B</span>6 Sekunden</li>
+      <li class="correct"><span class="letter">C</span>0.6 Sekunden</li>
+    </ul>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">T</span>
+      <p class="result">C · 0.6 Sekunden</p>
+      <p>6 Kostüme · 0.1 Sekunden = 0.6 Sekunden. Nach Kostüm 6 springt «wechsle zum nächsten Kostüm» wieder zu Kostüm 1, und der Zyklus beginnt von vorne (↺). Santa macht also knapp zwei Laufzyklen pro Sekunde.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" data-letter="E">
+    <span class="tag r3">Runde 3 · Rätsel 10 · Detektiv-Blick 🔍</span>
+    <h2>Beim Laufen blinkt auf Santas Pullover plötzlich etwas auf. Welche Kostüme sind schuld?</h2>
+    <div class="strip">
+      <figure class="hit"><img src="scratch-santa/santa_1.png" alt="Kostüm 1"><figcaption>1 <span class="zoom-star">⭐</span></figcaption></figure>
+      <figure class="hit"><img src="scratch-santa/santa_2.png" alt="Kostüm 2"><figcaption>2 <span class="zoom-star">⭐</span></figcaption></figure>
+      <figure><img src="scratch-santa/santa_3.png" alt="Kostüm 3"><figcaption>3</figcaption></figure>
+      <figure><img src="scratch-santa/santa_4.png" alt="Kostüm 4"><figcaption>4</figcaption></figure>
+      <figure><img src="scratch-santa/santa_5.png" alt="Kostüm 5"><figcaption>5</figcaption></figure>
+      <figure><img src="scratch-santa/santa_6.png" alt="Kostüm 6"><figcaption>6</figcaption></figure>
+    </div>
+    <ul class="options">
+      <li class="correct"><span class="letter">A</span>Kostüm 1 und 2</li>
+      <li><span class="letter">B</span>Kostüm 3 und 6</li>
+      <li><span class="letter">C</span>Kostüm 4 und 5</li>
+    </ul>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">E</span>
+      <p class="result">A · der gelbe Stern auf Kostüm 1 und 2 ⭐</p>
+      <p>Die Kostüme wurden mit KI erstellt, und die KI zeichnet nicht jedes Bild gleich. In der Animation blinkt der Stern dann auf. Lösung: den Stern im Kostüm-Editor übermalen oder die Bilder neu erstellen. Merke: KI-Bilder immer genau kontrollieren!</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide" data-letter="N">
+    <span class="tag r3">Runde 3 · Rätsel 11 · Fehlersuche</span>
+    <h2>Lässt man die Pfeiltaste los, bleibt Santa mitten im Schritt stehen. Was fehlt im Skript?</h2>
+    <div class="qgrid">
+      <div class="code"><div class="stack">
+        <div class="b ev hat">Wenn 🏳️ angeklickt wird</div>
+        <div class="b lo">wechsle zu Kostüm <span class="dd">Ugly_Santa_01</span></div>
+        <div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in">
+          <div class="c co"><div class="b co">falls <span class="b op bool">… oder …</span> dann</div><div class="in">
+            <div class="b lo">wechsle zum nächsten Kostüm</div>
+            <div class="b co">warte <span class="v">0.08</span> Sekunden</div>
+          </div>
+          <div class="missing">
+            <div class="b co" style="border-radius:0">sonst</div>
+            <div class="b lo">wechsle zu Kostüm <span class="dd">Ugly_Santa_01</span></div>
+          </div>
+          <div class="end"></div></div>
+        </div><div class="end"></div></div>
+      </div></div>
+      <div>
+        <img class="santa-pic" src="scratch-santa/santa_6.png" alt="Santa mitten im Schritt" style="display:block;margin:0 auto .5rem">
+        <ul class="options">
+          <li><span class="letter">A</span>Ein zweiter «warte»-Block</li>
+          <li class="correct"><span class="letter">B</span>Ein «sonst» mit «wechsle zu Kostüm Ugly_Santa_01»</li>
+          <li><span class="letter">C</span>Der Block «pralle vom Rand ab»</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">N</span>
+      <p class="result">B · «falls … dann … sonst» mit dem Grundkostüm</p>
+      <p>Ohne «sonst» passiert nichts, wenn keine Taste gedrückt ist, also bleibt das letzte Laufkostüm stehen. Mit «sonst» springt Santa im Stand zurück ins Grundkostüm (pink markiert).</p>
+    </div>
+  </section>
+
+  <!-- 12 Finale -->
+  <section class="slide" data-letter="!">
+    <span class="tag fin">Finale · Rätsel 12 · Santa stoppen</span>
+    <h2>Santa soll beim Weihnachtsbaum anhalten, «Ho ho ho!» rufen und die Geschenke zurückgeben. Welcher Baustein gehört in seine Schleife?</h2>
+    <ul class="options">
+      <li><span class="letter">A</span>
+        <div class="stack">
+          <div class="b ev hat">Wenn 🏳️ angeklickt wird</div>
+          <div class="b lo">sage <span class="v">Ho ho ho!</span> für <span class="v">2</span> Sekunden</div>
+        </div>
+      </li>
+      <li><span class="letter">B</span>
+        <div class="stack">
+          <div class="b co">warte bis <span class="b se bool">Taste <span class="dd">Leertaste</span> gedrückt?</span></div>
+          <div class="b lo">sage <span class="v">Ho ho ho!</span></div>
+        </div>
+      </li>
+      <li class="correct"><span class="letter">C</span>
+        <div class="stack">
+          <div class="c co"><div class="b co">falls <span class="b se bool">wird <span class="dd">Weihnachtsbaum</span> berührt?</span> dann</div><div class="in">
+            <div class="b lo">sage <span class="v">Ho ho ho!</span> für <span class="v">2</span> Sekunden</div>
+            <div class="b co">stoppe <span class="dd">alles</span></div>
+          </div><div class="end"></div></div>
+        </div>
+      </li>
+    </ul>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <span class="code-letter">!</span>
+      <p class="result">C · «falls … berührt?, dann»</p>
+      <p>Die Schleife prüft bei jedem Durchgang, ob Santa den Baum berührt. Erst dann ruft er und das Programm stoppt. A ist ein Startblock und gehört nicht in eine Schleife. B wartet auf die Leertaste statt auf den Baum.</p>
+      <p>Bei Gleichstand gewinnt das Team, das zuerst richtig geantwortet hat.</p>
+    </div>
+  </section>
+
+  <!-- Ende -->
+  <section class="slide">
+    <h1>Code geknackt: WEIHNACHTEN! 🔓</h1>
+    <p>Santa ist am Weihnachtsbaum gestoppt und gibt alle Geschenke zurück. Ein bisschen grimmig schaut er trotzdem.</p>
+    <div class="stage">
+      <span class="tree" style="left:auto;right:6%">🎄🎁🎁</span>
+      <img src="scratch-santa/santa_6.png" alt="Ugly Santa beim Weihnachtsbaum" style="right:46%">
+    </div>
+    <ul class="rules">
+      <li>🔁 Nur was <span class="big">in</span> der Schleife steht, wird wiederholt</li>
+      <li>🧭 Richtung 90 = rechts, −90 = links · Drehtyp «links-rechts» gegen Kopfstand</li>
+      <li>🔀 «falls» untereinander, nicht ineinander · «oder» = mindestens eine Taste</li>
+      <li>🖼️ Kostüme laufen im Kreis · KI-Bilder genau kontrollieren</li>
+    </ul>
+    <p class="big">🛠️ Challenge: Baut das Finale in euer Projekt ein! Zeichnet einen Weihnachtsbaum als neue Figur und lasst Santa dort anhalten.</p>
+  </section>
+
+</main>
+
+<nav>
+  <button id="prev" aria-label="Zurück">◀</button>
+  <span id="counter"></span>
+  <button id="next" aria-label="Weiter">▶</button>
+  <div id="code" aria-label="Geheimcode"><span class="lbl">🔐 Code</span></div>
+  <button id="fullscreen" title="Vollbild (Taste F)">⛶ Vollbild</button>
+</nav>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let current = 0;
+  let timerId = null;
+
+  // Geheimcode: ein Feld pro Rätsel, gefüllt beim Aufdecken
+  const codeBox = document.getElementById('code');
+  const letterSlides = slides.filter(s => s.dataset.letter);
+  const cells = letterSlides.map(() => {
+    const c = document.createElement('span');
+    c.className = 'ch';
+    codeBox.append(c);
+    return c;
+  });
+  function fillLetter(slide) {
+    const i = letterSlides.indexOf(slide);
+    if (i < 0) return;
+    cells[i].textContent = slide.dataset.letter;
+    cells[i].classList.add('got');
+  }
+
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  function startTimer(slide) {
+    stopTimer();
+    const el = slide.querySelector('.timer');
+    if (!el || slide.classList.contains('revealed')) return;
+    let s = Number(el.dataset.seconds);
+    el.classList.remove('done');
+    el.textContent = '⏱️ ' + s + ' s';
+    timerId = setInterval(() => {
+      s--;
+      el.textContent = s > 0 ? '⏱️ ' + s + ' s' : '⏰ Stifte weg!';
+      if (s <= 0) { el.classList.add('done'); stopTimer(); }
+    }, 1000);
+  }
+
+  function show(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('active', n === current));
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+    if (current === slides.length - 1) letterSlides.forEach(fillLetter);  // Schlussfolie: ganzer Code
+    startTimer(slides[current]);
+  }
+
+  function reveal(slide) {
+    if (!slide.querySelector('.answer') || slide.classList.contains('revealed')) return false;
+    slide.classList.add('revealed');
+    stopTimer();
+    fillLetter(slide);
+    return true;
+  }
+
+  document.querySelectorAll('.reveal').forEach(b =>
+    b.addEventListener('click', () => reveal(b.closest('.slide'))));
+  document.getElementById('prev').onclick = () => show(current - 1);
+  document.getElementById('next').onclick = () => show(current + 1);
+
+  // Vollbild
+  const fsBtn = document.getElementById('fullscreen');
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  }
+  fsBtn.onclick = () => { toggleFullscreen(); fsBtn.blur(); };
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '✕ Vollbild beenden' : '⛶ Vollbild';
+  });
+  if (!document.fullscreenEnabled) fsBtn.style.display = 'none';
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown') show(current + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(current - 1);
+    else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (!reveal(slides[current])) show(current + 1);
+    }
+  });
+
+  show(0);
+
+  // Santa läuft auf der Startfolie: genau wie sein Skript (8er Schritt, nächstes Kostüm, warte 0.1, pralle vom Rand ab)
+  const runner = document.getElementById('runner');
+  const stage = runner.parentElement;
+  const frames = [1, 2, 3, 4, 5, 6].map(n => 'scratch-santa/santa_' + n + '.png');
+  frames.forEach(src => { const i = new Image(); i.src = src; });
+  let costume = 1, dir = -1, x = null;
+  setInterval(() => {
+    const w = stage.clientWidth, sw = runner.clientWidth || 100;
+    if (x === null) x = w * 0.8 - sw / 2;
+    x += dir * w / 60;                      // 8 von 480 Schritten
+    if (x < 0) { x = 0; dir = 1; }           // pralle vom Rand ab
+    if (x > w - sw) { x = w - sw; dir = -1; }
+    costume = costume % 6 + 1;               // wechsle zum nächsten Kostüm
+    runner.src = frames[costume - 1];
+    runner.style.left = x + 'px';
+    runner.style.transform = dir < 0 ? 'scaleX(-1)' : 'none';  // Drehtyp links-rechts
+  }, 100);                                   // warte 0.1 Sekunden
+
+  // Schneefall
+  const c = document.getElementById('snow');
+  const ctx = c.getContext('2d');
+  let flakes = [];
+  function resize() {
+    c.width = innerWidth; c.height = innerHeight;
+    flakes = Array.from({ length: Math.round(innerWidth / 12) }, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      r: 1 + Math.random() * 3, v: .4 + Math.random() * 1.2, d: Math.random() * 2 * Math.PI
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      f.y += f.v; f.d += .01; f.x += Math.sin(f.d) * .5;
+      if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 2 * Math.PI); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', resize);
+  resize(); tick();
+</script>
+</body>
+</html>
