@@ -2,6 +2,12 @@
 
 ## 15.12.2026
 
+### Fächerübergreifend / BG · Weihnachtsquiz Handlettering anspruchsvoller
+- «Lettering-Detektive» hat jetzt **12 Fragen** à 30 Sekunden (vorher 7), ca. 10 Minuten. Die Speed-Lettering-Challenge ist gestrichen. Bei Gleichstand wird die Schokolade geteilt.
+- Die bisherigen 7 Fehler sind subtiler dargestellt (schwächere Schräglage, kleinere Unterschiede bei Abständen, Grössen und Neigung, Schatten nur bei S und N falsch). Die falschen Antworten nennen jetzt andere echte Lettering-Fehler, damit genaues Hinschauen nötig ist.
+- Neu dazu: fehlender Wortabstand (MERRYCHRISTMAS) sowie vier Fragen mit dem Etikett «knifflig»: Zeilenabstand zu eng (Unterlänge stösst an), Schreibschrift nur in Grossbuchstaben, Buchstabenpaar T–A wirkt zu weit (optischer Abstand), Faux Calligraphy («runter dick, rauf dünn»).
+- Richtige Antworten gleichmässig auf a, b und c verteilt (je 4). Schlussfolie mit 12 Regeln in zwei Spalten. Kacheltext in `index.html` angepasst.
+
 ### Fächerübergreifend / Informatik · Weihnachtsrätsel Scratch-Santa überarbeitet
 - Neu **«Operation Ugly Santa»**, ca. 12 Minuten (vorher 10 Rätsel, ca. 8 Minuten). Geschichte: Ugly Santa hat die Geschenke geklaut, die Hacker-Wichtel knacken seinen Code. Jedes aufgedeckte Rätsel füllt einen Buchstaben des Geheimcodes **WEIHNACHTEN!** in der Leiste unten.
 - Startfolie mit laufendem Santa: Die sechs echten Kostüme laufen genau wie im Skript über eine kleine Bühne (8er Schritt, nächstes Kostüm, warte 0.1, pralle vom Rand ab, links-rechts). Die Bilder liegen in `projekte/scratch-santa/santa_1.png` bis `santa_6.png` (Kopien aus `03_Medien_Informatik/SCRATCH/Ugly_Santa`).

@@ -64,6 +64,7 @@
     letter-spacing: .05em;
     margin: .2rem 0 .4rem;
   }
+  .tag.hard { background: var(--red); }
   h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: .4rem 0; color: var(--red); }
   h2 { font-size: clamp(1.4rem, 3.2vw, 2.1rem); margin: .3rem 0 .6rem; color: var(--green); line-height: 1.3; }
   p { font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.45; margin: .5rem 0; }
@@ -88,20 +89,18 @@
     white-space: nowrap;
   }
   .lettering.small { min-height: 7rem; font-size: clamp(2.2rem, 5.5vw, 3.8rem); }
-  .f-brush  { font-family: "Great Vibes", cursive; font-size: 1.25em; }
+  .lettering.two { flex-direction: column; }
   .f-serif  { font-family: "Playfair Display", serif; font-weight: 700; }
-  .f-bounce { font-family: "Pacifico", cursive; }
   .f-script { font-family: "Dancing Script", cursive; font-weight: 700; }
-  .f-mono   { font-family: "Dancing Script", cursive; font-weight: 500; color: #555; }
   .f-block  { font-family: "Bebas Neue", sans-serif; letter-spacing: .04em; }
   .lettering span.l { display: inline-block; }
   /* vergessene Bleistift-Hilfslinien */
   .lettering.guides {
     background:
-      linear-gradient(#a9a9a9, #a9a9a9) 0 34% / 100% 1px no-repeat,
-      linear-gradient(#a9a9a9, #a9a9a9) 0 52% / 100% 1px no-repeat,
-      linear-gradient(#a9a9a9, #a9a9a9) 0 70% / 100% 1px no-repeat,
-      repeating-linear-gradient(110deg, transparent 0 58px, rgba(150,150,150,.55) 58px 59px),
+      linear-gradient(#b4b4b4, #b4b4b4) 0 34% / 100% 1px no-repeat,
+      linear-gradient(#b4b4b4, #b4b4b4) 0 52% / 100% 1px no-repeat,
+      linear-gradient(#b4b4b4, #b4b4b4) 0 70% / 100% 1px no-repeat,
+      repeating-linear-gradient(110deg, transparent 0 58px, rgba(160,160,160,.45) 58px 59px),
       #fff;
   }
 
@@ -154,7 +153,6 @@
     box-shadow: 0 4px 0 var(--red-dark);
   }
   button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
-  button.secondary { background: var(--green); box-shadow: 0 4px 0 #3d4231; }
   .answer {
     display: none;
     margin-top: 1rem;
@@ -176,7 +174,7 @@
     margin-top: .6rem;
     font-variant-numeric: tabular-nums;
   }
-  .timer.done, .big-timer.done { animation: blink .6s 4; }
+  .timer.done { animation: blink .6s 4; }
   @keyframes blink { 50% { opacity: .2; } }
   nav {
     position: fixed;
@@ -192,16 +190,11 @@
   nav button { margin: 0; background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 var(--gold-ink); padding: .5em 1.1em; }
   .rules { text-align: left; display: inline-block; }
   .rules li { font-size: clamp(1.1rem, 2.3vw, 1.5rem); margin: .4rem 0; }
+  .rules.cols { columns: 2; column-gap: 2.5rem; }
+  .rules.cols li { font-size: clamp(1rem, 2vw, 1.3rem); break-inside: avoid; }
+  @media (max-width: 700px) { .rules.cols { columns: 1; } }
   .wobble { display: inline-block; animation: wobble 2.5s ease-in-out infinite; }
   @keyframes wobble { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.15); } }
-
-  /* Speed-Lettering */
-  .draw { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1rem 0 .4rem; }
-  .draw div { background: #fff; border: 3px solid var(--gold); border-radius: 14px; padding: .7rem .5rem; }
-  .draw small { display: block; font-weight: 700; color: var(--gold-ink); text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; }
-  .draw strong { display: block; font-size: clamp(1.2rem, 2.6vw, 1.8rem); color: var(--red-dark); margin-top: .2rem; min-height: 1.4em; }
-  .big-timer { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; margin-top: .4rem; }
-  @media (max-width: 640px) { .draw { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -212,11 +205,11 @@
   <section class="slide active">
     <div class="emoji"><span class="wobble">🕵️</span>🎄</div>
     <h1>Lettering-Detektive</h1>
-    <p>Bevor ihr eure Weihnachtskarten gestaltet: Jeder Schriftzug hat einen typischen Anfängerfehler. Findet ihn!</p>
+    <p>Bevor ihr eure Weihnachtskarten gestaltet: Jeder Schriftzug hat einen Fehler. Schaut genau hin, manche sind gut versteckt!</p>
     <ul class="rules">
       <li>👥 Arbeitet in Zweier- oder Dreierteams</li>
       <li>✏️ Schreibt pro Frage den richtigen Buchstaben (a, b oder c) auf einen Zettel</li>
-      <li>⏱️ 7 Fragen, je 30 Sekunden</li>
+      <li>⏱️ 12 Fragen, je 30 Sekunden, es wird immer kniffliger</li>
       <li>🍫 Das Team mit den meisten Punkten gewinnt Schokolade</li>
     </ul>
   </section>
@@ -224,19 +217,19 @@
   <section class="slide">
     <span class="tag">Frage 1</span>
     <h2>Was ist hier schiefgelaufen?</h2>
-    <div class="lettering"><span class="f-script" style="display:inline-block; transform: rotate(8deg);">Lebkuchen</span></div>
+    <div class="lettering"><span class="f-script" style="display:inline-block; transform: rotate(3.5deg);">Lebkuchen</span></div>
     <ul class="options">
-      <li class="correct"><b>a)</b>Der Schriftzug rutscht schräg nach unten</li>
-      <li><b>b)</b>Die Buchstaben sind zu dick</li>
-      <li><b>c)</b>Die Buchstaben sind zu weit auseinander</li>
+      <li><b>a)</b>Die Buchstaben sind unterschiedlich gross</li>
+      <li class="correct"><b>b)</b>Der Schriftzug fällt nach rechts ab</li>
+      <li><b>c)</b>Die Buchstaben sind unterschiedlich stark geneigt</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
     <div class="answer">
-      <p class="result">a) Der Schriftzug rutscht schräg nach unten</p>
+      <p class="result">b) Der Schriftzug fällt nach rechts ab</p>
       <p class="label">So ist es richtig:</p>
       <div class="lettering small"><span class="f-script">Lebkuchen</span></div>
-      <p>💡 Tipp: Zuerst mit Bleistift und Lineal eine feine Grundlinie ziehen und am Schluss wegradieren.</p>
+      <p>💡 Tipp: Zuerst mit Bleistift und Lineal eine feine Grundlinie ziehen. Schon wenige Grad Schräglage fallen auf einer Karte sofort auf.</p>
     </div>
   </section>
 
@@ -245,14 +238,14 @@
     <h2>Was ist hier schiefgelaufen?</h2>
     <div class="lettering"><span class="f-block" id="spacing-wrong">SCHNEEFLOCKE</span></div>
     <ul class="options">
-      <li><b>a)</b>Die Buchstaben sind zu klein</li>
-      <li class="correct"><b>b)</b>Die Abstände zwischen den Buchstaben sind ungleich</li>
-      <li><b>c)</b>Die Grundlinie ist schief</li>
+      <li><b>a)</b>Die Buchstaben sind unterschiedlich breit</li>
+      <li><b>b)</b>Die Grundlinie ist nicht gerade</li>
+      <li class="correct"><b>c)</b>Die Abstände zwischen den Buchstaben sind ungleich</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
     <div class="answer">
-      <p class="result">b) Ungleiche Abstände</p>
+      <p class="result">c) Ungleiche Abstände</p>
       <p class="label">So ist es richtig:</p>
       <div class="lettering small"><span class="f-block" style="letter-spacing:.12em">SCHNEEFLOCKE</span></div>
       <p>💡 Tipp: Das Wort zuerst mit Bleistift vorskizzieren. Die Lücken zwischen den Buchstaben sollen etwa gleich gross wirken.</p>
@@ -264,17 +257,17 @@
     <h2>Was ist hier schiefgelaufen?</h2>
     <div class="lettering"><span class="f-block" id="size-wrong">TANNENBAUM</span></div>
     <ul class="options">
-      <li><b>a)</b>Die Buchstaben sind zu eng</li>
-      <li><b>b)</b>Es fehlt ein Schatten</li>
-      <li class="correct"><b>c)</b>Die Buchstaben sind unterschiedlich gross</li>
+      <li class="correct"><b>a)</b>Die Buchstaben sind unterschiedlich hoch</li>
+      <li><b>b)</b>Die Abstände zwischen den Buchstaben sind ungleich</li>
+      <li><b>c)</b>Die Buchstaben sind zu schmal für diese Schrift</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
     <div class="answer">
-      <p class="result">c) Unterschiedlich grosse Buchstaben</p>
+      <p class="result">a) Unterschiedlich hohe Buchstaben</p>
       <p class="label">So ist es richtig:</p>
       <div class="lettering small"><span class="f-block" style="letter-spacing:.08em">TANNENBAUM</span></div>
-      <p>💡 Tipp: Mit Bleistift zwei Linien vorzeichnen, eine unten und eine oben. Alle Buchstaben reichen genau von Linie zu Linie.</p>
+      <p>💡 Tipp: Mit Bleistift zwei Linien vorzeichnen, eine unten und eine oben. Alle Grossbuchstaben reichen genau von Linie zu Linie.</p>
     </div>
   </section>
 
@@ -283,14 +276,14 @@
     <h2>Was ist bei dieser Karte schiefgelaufen?</h2>
     <div class="card-a6" id="card-wrong"></div>
     <ul class="options">
-      <li><b>a)</b>Es wurden zu viele Farben verwendet</li>
-      <li class="correct"><b>b)</b>Der Platz wurde nicht eingeteilt, das Wort passt nicht auf die Karte</li>
-      <li><b>c)</b>Die Schrift ist zu schräg</li>
+      <li><b>a)</b>Die Schrift hat keine einheitliche Neigung</li>
+      <li><b>b)</b>Der Schriftzug steht zu tief auf der Karte</li>
+      <li class="correct"><b>c)</b>Der Platz wurde nicht eingeteilt, das Wort passt nicht auf die Karte</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
     <div class="answer">
-      <p class="result">b) Platz nicht eingeteilt</p>
+      <p class="result">c) Platz nicht eingeteilt</p>
       <p class="label">So ist es richtig:</p>
       <div class="card-a6 ok" style="font-size:2.3rem"><span>Frohe</span><span>Weihnachten</span></div>
       <p>💡 Tipp: Zuerst die Karte einteilen und das längste Wort mit Bleistift skizzieren. Lange Texte auf zwei Zeilen verteilen.</p>
@@ -300,11 +293,30 @@
   <section class="slide">
     <span class="tag">Frage 5</span>
     <h2>Was ist hier schiefgelaufen?</h2>
+    <div class="lettering"><span class="f-block" style="letter-spacing:.14em">MERRYCHRISTMAS</span></div>
+    <ul class="options">
+      <li><b>a)</b>Die Buchstaben sind zu weit auseinander</li>
+      <li class="correct"><b>b)</b>Der Abstand zwischen den beiden Wörtern fehlt</li>
+      <li><b>c)</b>Die Buchstaben sind unterschiedlich hoch</li>
+    </ul>
+    <div class="timer" data-seconds="30">⏱️ 30 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) Wortabstand fehlt</p>
+      <p class="label">So ist es richtig:</p>
+      <div class="lettering small"><span class="f-block" style="letter-spacing:.14em">MERRY<span style="display:inline-block; width:.9em"></span>CHRISTMAS</span></div>
+      <p>💡 Tipp: Faustregel für den Wortabstand: etwa so breit wie ein «O». Je weiter die Buchstaben gesperrt sind, desto grösser muss auch der Wortabstand sein.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Frage 6</span>
+    <h2>Was ist hier schiefgelaufen?</h2>
     <div class="lettering"><span class="f-serif" id="slant-wrong">Kerzenlicht</span></div>
     <ul class="options">
-      <li class="correct"><b>a)</b>Die Buchstaben sind unterschiedlich schräg geneigt</li>
+      <li class="correct"><b>a)</b>Die Buchstaben sind unterschiedlich stark geneigt</li>
       <li><b>b)</b>Die Buchstaben sind zu weit auseinander</li>
-      <li><b>c)</b>Der Schriftzug rutscht nach unten</li>
+      <li><b>c)</b>Der Schriftzug fällt nach rechts ab</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
@@ -317,18 +329,18 @@
   </section>
 
   <section class="slide">
-    <span class="tag">Frage 6</span>
+    <span class="tag">Frage 7</span>
     <h2>Was ist hier schiefgelaufen?</h2>
     <div class="lettering"><span class="f-block" id="shadow-wrong">GESCHENK</span></div>
     <ul class="options">
-      <li><b>a)</b>Die Buchstaben sind zu dick</li>
-      <li><b>b)</b>Die Buchstaben sind unterschiedlich gross</li>
-      <li class="correct"><b>c)</b>Der Schatten liegt auf verschiedenen Seiten</li>
+      <li><b>a)</b>Der Schatten ist zu breit</li>
+      <li><b>b)</b>Die Buchstaben sind unterschiedlich hoch</li>
+      <li class="correct"><b>c)</b>Bei einzelnen Buchstaben liegt der Schatten auf der falschen Seite</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
     <div class="answer">
-      <p class="result">c) Schatten auf verschiedenen Seiten</p>
+      <p class="result">c) Schatten auf der falschen Seite (beim S und beim N)</p>
       <p class="label">So ist es richtig:</p>
       <div class="lettering small"><span class="f-block" style="letter-spacing:.08em; text-shadow: 5px 5px 0 var(--red-soft)">GESCHENK</span></div>
       <p>💡 Tipp: Zuerst entscheiden, woher das Licht kommt. Der Schatten liegt dann bei allen Buchstaben auf derselben Seite, zum Beispiel immer rechts unten.</p>
@@ -336,13 +348,13 @@
   </section>
 
   <section class="slide">
-    <span class="tag">Frage 7</span>
+    <span class="tag">Frage 8</span>
     <h2>Die Karte ist fertig. Was wurde vergessen?</h2>
     <div class="lettering guides"><span class="f-script">Winterzauber</span></div>
     <ul class="options">
-      <li><b>a)</b>Die Buchstaben ausmalen</li>
+      <li><b>a)</b>Die Buchstaben mit Farbe ausfüllen</li>
       <li class="correct"><b>b)</b>Die Bleistift-Hilfslinien wegradieren</li>
-      <li><b>c)</b>Einen Schatten zeichnen</li>
+      <li><b>c)</b>Die Abstriche verdicken</li>
     </ul>
     <div class="timer" data-seconds="30">⏱️ 30 s</div>
     <button class="reveal">Lösung zeigen</button>
@@ -354,29 +366,89 @@
     </div>
   </section>
 
+  <section class="slide">
+    <span class="tag hard">Frage 9 · knifflig</span>
+    <h2>Was ist hier schiefgelaufen?</h2>
+    <div class="lettering two"><span class="f-script" style="line-height:.62">Happy<br>Holidays</span></div>
+    <ul class="options">
+      <li class="correct"><b>a)</b>Der Zeilenabstand ist zu eng, das «y» stösst an die nächste Zeile</li>
+      <li><b>b)</b>Die zweite Zeile ist grösser als die erste</li>
+      <li><b>c)</b>Die beiden Zeilen sind nicht gleich ausgerichtet</li>
+    </ul>
+    <div class="timer" data-seconds="30">⏱️ 30 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">a) Zeilenabstand zu eng</p>
+      <p class="label">So ist es richtig:</p>
+      <div class="lettering small two"><span class="f-script" style="line-height:1.15">Happy<br>Holidays</span></div>
+      <p>💡 Tipp: Bei Schreibschrift reichen Buchstaben wie y, g oder p unter die Grundlinie (Unterlänge), H, l oder d darüber (Oberlänge). Zwischen zwei Zeilen braucht es Platz für beides.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag hard">Frage 10 · knifflig</span>
+    <h2>Was ist hier schiefgelaufen?</h2>
+    <div class="lettering"><span class="f-script">FROHES FEST</span></div>
+    <ul class="options">
+      <li><b>a)</b>Die Buchstaben sind zu eng aneinander</li>
+      <li><b>b)</b>Die Schrift ist zu wenig geneigt</li>
+      <li class="correct"><b>c)</b>Schreibschrift nur in Grossbuchstaben ist schwer lesbar</li>
+    </ul>
+    <div class="timer" data-seconds="30">⏱️ 30 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">c) Schreibschrift nur in Grossbuchstaben</p>
+      <p class="label">So ist es richtig:</p>
+      <div class="lettering small"><span class="f-script">Frohes Fest</span></div>
+      <p>💡 Tipp: Verschnörkelte Grossbuchstaben sind nur als Anfangsbuchstaben schön. Wer alles in Grossbuchstaben schreiben will, wählt Blockbuchstaben.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag hard">Frage 11 · knifflig</span>
+    <h2>Ein Buchstabenpaar wirkt zu weit auseinander. Welches?</h2>
+    <div class="lettering"><span class="f-block" id="kern-wrong">TANNE</span></div>
+    <ul class="options">
+      <li class="correct"><b>a)</b>T und A</li>
+      <li><b>b)</b>N und N</li>
+      <li><b>c)</b>N und E</li>
+    </ul>
+    <div class="timer" data-seconds="30">⏱️ 30 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">a) T und A</p>
+      <p class="label">So ist es richtig:</p>
+      <div class="lettering small"><span class="f-block" style="letter-spacing:.16em; font-kerning:none"><span class="l" style="margin-right:-.1em">T</span>ANNE</span></div>
+      <p>💡 Tipp: Unter dem Dach des T und neben der Schräge des A entsteht viel weisse Fläche. Solche Paare (T, A, V, W, Y) dürfen enger zusammenrücken. Es zählt, was das Auge sieht, nicht was das Lineal misst.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag hard">Frage 12 · knifflig</span>
+    <h2>Faux Calligraphy: Welche Striche zeichnet man doppelt und malt sie aus?</h2>
+    <div class="lettering small"><span class="f-script" style="font-weight:500">Noel</span></div>
+    <ul class="options">
+      <li><b>a)</b>Die Aufstriche (von unten nach oben)</li>
+      <li class="correct"><b>b)</b>Die Abstriche (von oben nach unten)</li>
+      <li><b>c)</b>Alle waagrechten Striche</li>
+    </ul>
+    <div class="timer" data-seconds="30">⏱️ 30 s</div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) Die Abstriche</p>
+      <p class="label">So sieht es aus:</p>
+      <div class="lettering small"><span class="f-script" style="font-weight:700">Noel</span></div>
+      <p>💡 Merksatz: «Runter dick, rauf dünn.» Mit einer Feder oder einem Brushpen drückt man beim Abwärtsziehen stärker, deshalb werden diese Striche dicker.</p>
+    </div>
+  </section>
+
   <!-- Auswertung -->
   <section class="slide">
     <div class="emoji">✏️🔢</div>
     <h1>Punkte zählen!</h1>
-    <p>Jede richtige Antwort gibt <span class="big">1 Punkt</span>. Maximal sind <span class="big">7 Punkte</span> möglich.</p>
+    <p>Jede richtige Antwort gibt <span class="big">1 Punkt</span>. Maximal sind <span class="big">12 Punkte</span> möglich.</p>
     <p>Welches Team hat am meisten Punkte? 🍫</p>
-    <p class="big">Bei Gleichstand entscheidet die Speed-Lettering-Challenge!</p>
-  </section>
-
-  <!-- Bonus: Speed-Lettering -->
-  <section class="slide" id="speed">
-    <div class="emoji">⚡✒️</div>
-    <span class="tag">Bonus</span>
-    <h2>Speed-Lettering-Challenge</h2>
-    <p>Alle lettern die gezogene Aufgabe in <span class="big">3 Minuten</span> auf ein Übungsblatt. Danach stimmt die Klasse ab!</p>
-    <div class="draw">
-      <div><small>Wort</small><strong id="d-wort">?</strong></div>
-      <div><small>Stil</small><strong id="d-stil">?</strong></div>
-      <div><small>Deko</small><strong id="d-deko">?</strong></div>
-    </div>
-    <button id="drawBtn">🎲 Aufgabe ziehen</button>
-    <button id="speedBtn" class="secondary">⏱️ 3 Minuten starten</button>
-    <div class="big-timer" id="speedTimer">3:00</div>
+    <p class="big">Bei Gleichstand wird die Schokolade geteilt!</p>
   </section>
 
   <!-- Ende -->
@@ -384,14 +456,19 @@
     <div class="emoji">🎄🏆🍫</div>
     <h1>Fall gelöst!</h1>
     <p>Jetzt seid ihr bereit für eure Weihnachtskarten:</p>
-    <ul class="rules">
-      <li>🗺️ Platz auf der Karte zuerst einteilen</li>
-      <li>📏 Hilfslinien fein mit Bleistift vorzeichnen</li>
-      <li>🔠 Alle Buchstaben gleich gross</li>
+    <ul class="rules cols">
+      <li>🗺️ Platz zuerst einteilen</li>
+      <li>📏 Hilfslinien fein vorzeichnen</li>
+      <li>🔠 Alle Buchstaben gleich hoch</li>
       <li>↔️ Gleichmässige Abstände</li>
+      <li>␣ Wortabstand etwa ein «O»</li>
       <li>📐 Einheitliche Neigung</li>
       <li>🌗 Schatten immer auf derselben Seite</li>
-      <li>🧽 Am Schluss die Hilfslinien wegradieren</li>
+      <li>↕️ Platz für Ober- und Unterlängen</li>
+      <li>✍️ Schreibschrift nicht nur in Grossbuchstaben</li>
+      <li>👁️ T, A, V, W, Y enger zusammenrücken</li>
+      <li>🖊️ Runter dick, rauf dünn</li>
+      <li>🧽 Am Schluss Hilfslinien wegradieren</li>
     </ul>
     <p class="big">Frohe Weihnachten! 🎅</p>
   </section>
@@ -411,14 +488,19 @@
     el.innerHTML = [...el.textContent].map((ch, i) =>
       ch === ' ' ? '<span class="l">&nbsp;</span>' : `<span class="l" style="${styler(i)}">${ch}</span>`).join('');
   }
-  const sizes = [1, .72, 1.18, .86, 1.1, .66, 1, 1.24, .8, 1.06];
+  // subtiler als in der Anfängerversion
+  const sizes = [1, .86, 1.1, .92, 1.07, .84, 1, 1.12, .9, 1.04];
   letters('size-wrong', i => `font-size: ${sizes[i]}em; margin: 0 .03em`);
-  const shadows = ['5px 5px', '-5px 5px', '5px -5px', '5px 5px', '-5px -5px', '-5px 5px', '5px 5px', '5px -5px'];
+  const shadows = ['5px 5px', '5px 5px', '-5px 5px', '5px 5px', '5px 5px', '5px 5px', '-5px 5px', '5px 5px'];
   letters('shadow-wrong', i => `text-shadow: ${shadows[i]} 0 var(--red-soft); margin: 0 .05em`);
-  const gaps = [2, 26, 0, 6, 34, 0, 4, 20, 0, 38, 2, 0];
+  const gaps = [2, 16, 0, 4, 22, 0, 2, 12, 0, 24, 2, 0];
   letters('spacing-wrong', i => `margin-right: ${gaps[i]}px`);
-  const skew = [-16, 12, -2, 18, -14, 6, -12, 16, -4, 14, -14];
-  letters('slant-wrong', i => `transform: skewX(${skew[i % skew.length]}deg); margin: 0 .05em`);
+  const skew = [-14, -4, -12, 2, -15, -6, -13, 0, -11, -3, -14];
+  letters('slant-wrong', i => `transform: skewX(${skew[i]}deg); margin: 0 .05em`);
+  // T steht zu weit vom A weg
+  const kern = document.getElementById('kern-wrong');
+  kern.style.cssText = 'letter-spacing:.16em; font-kerning:none';
+  letters('kern-wrong', i => i === 0 ? 'margin-right: .08em' : '');
 
   // Karte: Wort wird am Rand immer kleiner
   const card = document.getElementById('card-wrong');
@@ -469,30 +551,6 @@
     b.addEventListener('click', () => reveal(b.closest('.slide'))));
   document.getElementById('prev').onclick = () => show(current - 1);
   document.getElementById('next').onclick = () => show(current + 1);
-
-  // Speed-Lettering
-  const WOERTER = ["Schneeflocke", "Zimtstern", "Advent", "Lebkuchen", "Merry Christmas", "Frohe Weihnachten",
-                   "Kerzenlicht", "Joy", "Winterzauber", "Guetzli", "Samichlaus", "Noel", "Tannenbaum", "Let it snow"];
-  const STILE = ["Blockbuchstaben", "Schreibschrift", "Blockbuchstaben mit Schatten", "nur Umriss (Outline)", "hüpfende Buchstaben", "dick-dünn (Abstriche verdoppeln)"];
-  const DEKO = ["mit Schneeflocken", "mit Sternen", "mit Tannenzweig", "mit Banner", "mit Lichterkette", "mit Geschenkschleife", "mit Mistelzweig"];
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  let speedId = null;
-  document.getElementById('drawBtn').onclick = e => {
-    document.getElementById('d-wort').textContent = pick(WOERTER);
-    document.getElementById('d-stil').textContent = pick(STILE);
-    document.getElementById('d-deko').textContent = pick(DEKO);
-    e.currentTarget.blur();
-  };
-  document.getElementById('speedBtn').onclick = e => {
-    e.currentTarget.blur();
-    clearInterval(speedId);
-    const el = document.getElementById('speedTimer');
-    let s = 180;
-    el.classList.remove('done');
-    const draw = () => { el.textContent = s > 0 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : '⏰ Stifte weg!'; };
-    draw();
-    speedId = setInterval(() => { s--; draw(); if (s <= 0) { clearInterval(speedId); el.classList.add('done'); } }, 1000);
-  };
 
   // Vollbild
   const fsBtn = document.getElementById('fullscreen');
