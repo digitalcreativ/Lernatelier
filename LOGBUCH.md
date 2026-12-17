@@ -1,5 +1,13 @@
 # Logbuch Lernatelier
 
+## 17.12.2026
+
+### Fächerübergreifend / GZ · Weihnachtsquiz Sterne
+- **«Weihnachtsquiz Sterne»** als Kachel im Reiter **Fächerübergreifend → Rätsel & Quiz** ergänzt (nach dem Weihnachtsrätsel Scratch-Santa), als «Eigenes Tool» markiert. Seite unter `projekte/weihnachtsquiz-sterne.html`. Zusätzlich als Button **«Quiz Sternstunde»** im GZ-Modul «Sterne konstruieren».
+- Inhalt: Beamer-Quiz «Sternstunde» für das Wahlfach Geometrisches Zeichnen, ca. 12 Minuten, gleicher Aufbau und gleiche Farben wie die anderen Weihnachtsquiz, mit Vollbild-Knopf. Grundlage: Dossier «Sterne» (Tipps-Seite, Sechszack, Fünfzack, Stern im Würfel) und Anleitung «Sternkarten» (Karten A–C).
+- 15 Fragen mit a, b, c in drei Schwierigkeitsstufen: ★ leicht (1 Punkt), ★★ mittel (2 Punkte), ★★★ knifflig (3 Punkte, 45 Sekunden), maximal 31 Punkte. Themen: Hilfslinien, Tuschestift-Stärken, Pentagramm/Pentagon, Kreis mit dem Radius sechsteilen, Pentagramm im Apfel, Sechszack aus zwei Dreiecken, Fünfzack und Achtzack {8/3}, Rahmenabstand auf A5, Achtteilung mit Fadenkreuz und Winkelhalbierenden, 60° beim Schneekristall, Fünfeck-Konstruktion (Einstich in D mit DE), Tannenbaum 84 : 12, Reihenfolge Tusche–Radieren–Kolorieren, 45° in der Schrägansicht.
+- Alle Zeichnungen als SVG direkt im Quiz erzeugt (keine Bilder). Die richtigen Antworten sind gleichmässig auf a, b und c verteilt (je 5). Folie «Punkte zählen» rechnet die Punkte pro Stufe automatisch aus.
+
 ## 15.12.2026
 
 ### Fächerübergreifend / BG · Weihnachtsquiz Handlettering anspruchsvoller

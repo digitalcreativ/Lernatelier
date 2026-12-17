@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsquiz: Sternstunde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+<style>
+  /* Farben aus dem Lernatelier-Layout: Salbei, Altrosa, Senf */
+  :root {
+    --bg: #2a2c25;
+    --bg-glow: #4a4f3c;
+    --card: #f7f7f4;
+    --ink: #2a2c25;
+    --red: #94544e;
+    --red-dark: #6e3d38;
+    --red-soft: #e2c1be;
+    --gold: #e3d6b4;
+    --gold-ink: #7a6431;
+    --green: #5b6149;
+    --green-soft: #e6e7e0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Open Sans", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 0%, var(--bg-glow), var(--bg) 70%);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; }
+  main {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 2rem 5rem;
+  }
+  .slide {
+    display: none;
+    width: min(1000px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 24px;
+    border: 6px solid var(--red);
+    box-shadow: 0 0 0 6px var(--gold), 0 20px 60px rgba(0,0,0,.5);
+    padding: clamp(1.5rem, 3.5vw, 2.8rem);
+    text-align: center;
+  }
+  .slide.active { display: block; animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+  .emoji { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; }
+  .tag {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    border-radius: 999px;
+    padding: .3em 1em;
+    font-weight: 700;
+    letter-spacing: .05em;
+    margin: .2rem 0 .4rem;
+  }
+  .tag .stars { color: var(--gold); margin-left: .4em; letter-spacing: .1em; }
+  .tag.s3 { background: var(--red); }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: .4rem 0; color: var(--red); }
+  h2 { font-size: clamp(1.4rem, 3.2vw, 2.1rem); margin: .3rem 0 .6rem; color: var(--green); line-height: 1.3; }
+  p { font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.45; margin: .5rem 0; }
+  .big { font-weight: 700; }
+
+  .fig {
+    background: #fff;
+    border-radius: 16px;
+    border: 2px solid var(--green-soft);
+    margin: .4rem auto;
+    width: min(230px, 60%, 30vh);
+    padding: .4rem;
+  }
+  .fig.wide { width: min(420px, 90%, 50vh); }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .answer .fig { width: min(240px, 60%); }
+  .answer .fig.wide { width: min(380px, 80%); }
+
+  .options { list-style: none; padding: 0; margin: .8rem auto 0; display: grid; gap: .5rem; max-width: 760px; text-align: left; }
+  .options li {
+    font-size: clamp(1.1rem, 2.3vw, 1.5rem);
+    background: #fff;
+    border: 3px solid var(--green-soft);
+    border-radius: 14px;
+    padding: .45em .9em;
+    transition: background .3s, border-color .3s, opacity .3s;
+  }
+  .options li b { color: var(--red); margin-right: .4em; }
+  .slide.revealed .options li { opacity: .45; }
+  .slide.revealed .options li.correct { opacity: 1; background: var(--green-soft); border-color: var(--green); font-weight: 700; }
+  .slide.revealed .options li.correct::after { content: "  ✓"; color: var(--green); }
+  button {
+    font: inherit;
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    padding: .7em 1.4em;
+    margin-top: 1rem;
+    cursor: pointer;
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--red-dark);
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
+  .answer {
+    display: none;
+    margin-top: 1rem;
+    padding: .8rem 1.4rem;
+    background: var(--green-soft);
+    border-left: 8px solid var(--green);
+    border-radius: 12px;
+    text-align: left;
+  }
+  .answer.shown { display: block; animation: pop .3s ease-out; }
+  .answer .result { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: var(--green); margin: 0; }
+  .answer p { font-size: clamp(1.05rem, 2.1vw, 1.3rem); }
+  .timer {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 800;
+    color: var(--red);
+    margin-top: .6rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer.done { animation: blink .6s 4; }
+  @keyframes blink { 50% { opacity: .2; } }
+  nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+    color: #fff;
+    font-weight: 700;
+  }
+  nav button { margin: 0; background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 var(--gold-ink); padding: .5em 1.1em; }
+  .rules { text-align: left; display: inline-block; }
+  .rules li { font-size: clamp(1.1rem, 2.3vw, 1.5rem); margin: .4rem 0; }
+  .rules.cols { columns: 2; column-gap: 2.5rem; }
+  .rules.cols li { font-size: clamp(1rem, 2vw, 1.3rem); break-inside: avoid; }
+  @media (max-width: 700px) { .rules.cols { columns: 1; } }
+  .levels { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: .8rem 0; }
+  .levels span { background: #fff; border: 3px solid var(--gold); border-radius: 14px; padding: .4em .9em; font-weight: 700; font-size: clamp(1rem, 2vw, 1.3rem); }
+  .levels span i { font-style: normal; color: var(--gold-ink); }
+  .spin { display: inline-block; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main id="slides">
+
+  <!-- Start -->
+  <section class="slide active">
+    <div class="emoji"><span class="spin">⭐</span>📐</div>
+    <h1>Sternstunde</h1>
+    <p>Weihnachtszeit ist Sternenzeit! Wie gut kennt ihr Zirkel, Geodreieck und eure Sterne?</p>
+    <ul class="rules">
+      <li>👥 Arbeitet in Zweier- oder Dreierteams</li>
+      <li>✏️ Schreibt pro Frage den richtigen Buchstaben (a, b oder c) auf einen Zettel</li>
+      <li>⏱️ 15 Fragen, 30 Sekunden (knifflige Fragen 45 Sekunden)</li>
+      <li>🍫 Das Team mit den meisten Punkten gewinnt Schokolade</li>
+    </ul>
+    <div class="levels">
+      <span><i>★</i> leicht = 1 Punkt</span>
+      <span><i>★★</i> mittel = 2 Punkte</span>
+      <span><i>★★★</i> knifflig = 3 Punkte</span>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="slide" data-stars="1">
+    <h2>Wie zeichnet man Hilfslinien?</h2>
+    <ul class="options">
+      <li><b>a)</b>Kräftig, damit man sie später gut sieht</li>
+      <li class="correct"><b>b)</b>Fein mit Bleistift und wenig Druck</li>
+      <li><b>c)</b>Mit dem dünnsten Tuschestift 0.35</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) Fein mit Bleistift und wenig Druck</p>
+      <p>💡 Hilfslinien müssen am Schluss spurlos wegradiert werden können. Kräftige Linien hinterlassen Rillen im Papier.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-stars="1">
+    <h2>Mit welchem Tuschestift zieht man den Rahmen der Sternkarte nach?</h2>
+    <ul class="options">
+      <li><b>a)</b>0.35</li>
+      <li><b>b)</b>0.5</li>
+      <li class="correct"><b>c)</b>0.7</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">c) 0.7</p>
+      <p>💡 Rahmen 0.7, Umrisse 0.7 oder 0.5, feine Linien 0.35. Dicke Linien für das Wichtige, dünne für die Details.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-stars="1">
+    <h2>Wie heisst diese Figur?</h2>
+    <div class="fig" data-fig="pentagram"></div>
+    <ul class="options">
+      <li class="correct"><b>a)</b>Pentagramm</li>
+      <li><b>b)</b>Pentagon</li>
+      <li><b>c)</b>Hexagramm</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">a) Pentagramm</p>
+      <p>💡 Pentagon = Fünfeck, Pentagramm = Fünfzack. Verbindet man im Fünfeck alle Ecken über Kreuz, entsteht das Pentagramm. Hexagramm heisst der Sechszack.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-stars="2">
+    <h2>Wie teilt man einen Kreis ohne Messen in 6 gleiche Teile?</h2>
+    <div class="fig" data-fig="sixq"></div>
+    <ul class="options">
+      <li><b>a)</b>Den Durchmesser 6-mal auf der Kreislinie abtragen</li>
+      <li class="correct"><b>b)</b>Den Radius 6-mal auf der Kreislinie abtragen</li>
+      <li><b>c)</b>Mit dem Geodreieck alle 30° einen Punkt setzen</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) Den Radius 6-mal abtragen</p>
+      <div class="fig" data-fig="sixa"></div>
+      <p>💡 Zirkelöffnung nicht verändern und bei «12 Uhr» beginnen. Der Radius passt genau 6-mal auf die Kreislinie.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-stars="1">
+    <h2>Wo versteckt sich in der Natur ein Pentagramm?</h2>
+    <ul class="options">
+      <li><b>a)</b>In einer quer aufgeschnittenen Orange</li>
+      <li><b>b)</b>In einer längs aufgeschnittenen Banane</li>
+      <li class="correct"><b>c)</b>In einem quer aufgeschnittenen Apfel</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">c) Im Apfel</p>
+      <p>💡 Die fünf Kerngehäuse bilden einen Stern. Auch Seesterne, Okraschoten und viele Blüten zeigen die Fünferform.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-stars="2">
+    <h2>Aus welchen Formen besteht dieser Sechszack?</h2>
+    <div class="fig" data-fig="hexq"></div>
+    <ul class="options">
+      <li class="correct"><b>a)</b>Aus zwei grossen Dreiecken</li>
+      <li><b>b)</b>Aus drei Rhomben</li>
+      <li><b>c)</b>Aus sechs Quadraten</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">a) Aus zwei grossen Dreiecken</p>
+      <div class="fig" data-fig="hexa"></div>
+      <p>💡 Im 6-teiligen Kreis jeden zweiten Punkt verbinden: So entstehen zwei gleichseitige Dreiecke, eines zeigt nach oben, eines nach unten.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-stars="2">
+    <h2>5 Punkte auf dem Kreis. Wie entsteht der Fünfzack?</h2>
+    <div class="fig" data-fig="five"></div>
+    <ul class="options">
+      <li><b>a)</b>Benachbarte Punkte verbinden</li>
+      <li><b>b)</b>Jeden Punkt mit der Mitte verbinden</li>
+      <li class="correct"><b>c)</b>Jeden zweiten Punkt verbinden</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">c) Jeden zweiten Punkt verbinden</p>
+      <div class="fig" data-fig="fivea"></div>
+      <p>💡 Benachbarte Punkte ergeben das Fünfeck (Pentagon). Erst wenn man einen Punkt überspringt, entsteht der Stern.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-stars="3">
+    <h2>8 Punkte auf dem Kreis. Welche Verbindung ergibt diesen Achtzack?</h2>
+    <div class="fig" data-fig="eighta"></div>
+    <ul class="options">
+      <li><b>a)</b>Jeden zweiten Punkt verbinden</li>
+      <li class="correct"><b>b)</b>Jeden dritten Punkt verbinden</li>
+      <li><b>c)</b>Jeden vierten Punkt verbinden</li>
+    </ul>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) Jeden dritten Punkt</p>
+      <div class="fig wide" data-fig="eightcmp"></div>
+      <p>💡 Jeden zweiten Punkt verbinden ergibt zwei Quadrate (links). Jeden vierten ergibt nur Linien durch die Mitte (rechts). Darum heisst dieser Stern {8/3}.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" data-stars="2">
+    <h2>Der Rahmen (140 × 200 mm) liegt genau in der Mitte des A5-Blatts (148 × 210 mm). Wie gross ist der Abstand links?</h2>
+    <div class="fig" data-fig="a5"></div>
+    <ul class="options">
+      <li class="correct"><b>a)</b>4 mm</li>
+      <li><b>b)</b>5 mm</li>
+      <li><b>c)</b>8 mm</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">a) 4 mm</p>
+      <p>💡 148 − 140 = 8 mm, verteilt auf links und rechts: 8 : 2 = 4 mm. Oben und unten: (210 − 200) : 2 = 5 mm. Wer 8 mm gewählt hat, hat das Halbieren vergessen.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" data-stars="3">
+    <h2>Wie teilt man den Kreis für den Achtzack in 8 gleiche Teile?</h2>
+    <ul class="options">
+      <li><b>a)</b>Den Radius 8-mal auf der Kreislinie abtragen</li>
+      <li><b>b)</b>Mit dem Geodreieck alle 40° einen Punkt setzen</li>
+      <li class="correct"><b>c)</b>Fadenkreuz zeichnen und die rechten Winkel halbieren</li>
+    </ul>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">c) Fadenkreuz und Winkelhalbierende</p>
+      <div class="fig" data-fig="eightdiv"></div>
+      <p>💡 Das Fadenkreuz teilt den Kreis in 4 Teile zu 90°. Die Winkelhalbierenden teilen jeden Teil nochmals: 8 Teile zu 45°. Der Radius passt nur 6-mal, und 8 · 40° = 320°, nicht 360°.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide" data-stars="2">
+    <h2>Schneekristall (Karte C): Welcher Winkel liegt zwischen zwei benachbarten Achsen?</h2>
+    <div class="fig" data-fig="snow"></div>
+    <ul class="options">
+      <li><b>a)</b>45°</li>
+      <li class="correct"><b>b)</b>60°</li>
+      <li><b>c)</b>90°</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) 60°</p>
+      <p>💡 Der Kreis wird in 6 Teile geteilt: 360° : 6 = 60°. Darum zeichnet man die Äste parallel zu den Nachbarachsen, also auch im 60°-Winkel. Echte Schneekristalle haben immer sechs Arme!</p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide" data-stars="3">
+    <h2>Fünfeck konstruieren (Stern II): D ist die Mitte von AM. Wo sticht man ein, um Punkt F zu finden?</h2>
+    <div class="fig" data-fig="pentq"></div>
+    <ul class="options">
+      <li class="correct"><b>a)</b>In D, mit der Zirkelöffnung DE</li>
+      <li><b>b)</b>In M, mit der Zirkelöffnung ME</li>
+      <li><b>c)</b>In E, mit der Zirkelöffnung ED</li>
+    </ul>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">a) In D, mit der Zirkelöffnung DE</p>
+      <div class="fig" data-fig="penta"></div>
+      <p>💡 Der Bogen um D schneidet das Fadenkreuz in F. Die Strecke EF ist genau eine Seite des Fünfecks. Diese Länge trägt man von E aus 5-mal auf dem Kreis ab.</p>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide" data-stars="3">
+    <h2>Tannenbaum (Karte B): Die Grundlinie des mittleren Dreiecks ist 84 mm lang und wird in 12 gleiche Teile geteilt. Wie breit ist ein Teil?</h2>
+    <div class="fig wide" data-fig="tree"></div>
+    <ul class="options">
+      <li><b>a)</b>6 mm</li>
+      <li><b>b)</b>8 mm</li>
+      <li class="correct"><b>c)</b>7 mm</li>
+    </ul>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">c) 7 mm</p>
+      <p>💡 84 : 12 = 7. Die anderen Dreiecke: oben 60 mm = 10 × 6 mm, unten 108 mm = 12 × 9 mm. Alle Teilpunkte werden mit der eigenen Dreiecksspitze verbunden.</p>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide" data-stars="2">
+    <h2>Die Konstruktion ist fertig. In welcher Reihenfolge geht es weiter?</h2>
+    <ul class="options">
+      <li><b>a)</b>Kolorieren → mit Tusche nachziehen → Hilfslinien radieren</li>
+      <li class="correct"><b>b)</b>Mit Tusche nachziehen → trocknen lassen → radieren → kolorieren</li>
+      <li><b>c)</b>Hilfslinien radieren → mit Tusche nachziehen → kolorieren</li>
+    </ul>
+    <div class="timer" data-seconds="30"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">b) Nachziehen → trocknen → radieren → kolorieren</p>
+      <p>💡 Wer zuerst radiert, verliert die Konstruktion. Wer auf nasser Tusche radiert, verschmiert sie. Und über Bleistiftlinien kann man nicht sauber kolorieren.</p>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="slide" data-stars="3">
+    <h2>Stern im Würfel (Stern III): In welchem Winkel zeichnet man die Kanten, die nach hinten gehen?</h2>
+    <div class="fig" data-fig="cube"></div>
+    <ul class="options">
+      <li class="correct"><b>a)</b>45°</li>
+      <li><b>b)</b>30°</li>
+      <li><b>c)</b>60°</li>
+    </ul>
+    <div class="timer" data-seconds="45"></div>
+    <button class="reveal">Lösung zeigen</button>
+    <div class="answer">
+      <p class="result">a) 45°</p>
+      <p>💡 In der Schrägansicht laufen alle Kanten nach hinten im 45°-Winkel und sind zueinander parallel. Am Geodreieck lässt sich 45° direkt ablesen.</p>
+    </div>
+  </section>
+
+  <!-- Auswertung -->
+  <section class="slide">
+    <div class="emoji">✏️🔢</div>
+    <h1>Punkte zählen!</h1>
+    <p>Jeder Stern bei einer richtigen Antwort gibt <span class="big">1 Punkt</span>. Maximal sind <span class="big" id="maxPoints"></span> möglich.</p>
+    <div class="levels" id="pointList"></div>
+    <p>Welches Team hat am meisten Punkte? 🍫</p>
+    <p class="big">Bei Gleichstand wird die Schokolade geteilt!</p>
+  </section>
+
+  <!-- Ende -->
+  <section class="slide">
+    <div class="emoji">🌟🏆🍫</div>
+    <h1>Sternstunde geschafft!</h1>
+    <p>Das nehmt ihr mit an den Zeichentisch:</p>
+    <ul class="rules cols">
+      <li>✏️ Hilfslinien fein, mit wenig Druck</li>
+      <li>🖊️ Rahmen 0.7, Umrisse 0.5, Details 0.35</li>
+      <li>⭕ Radius passt 6-mal auf den Kreis</li>
+      <li>✚ 8 Teile: Fadenkreuz + Winkelhalbierende</li>
+      <li>⭐ Fünfzack: jeden 2. Punkt verbinden</li>
+      <li>✴️ Achtzack: jeden 3. Punkt verbinden</li>
+      <li>❄️ Schneekristall: 6 Achsen, je 60°</li>
+      <li>🧊 Schrägansicht: Kanten nach hinten 45°</li>
+      <li>⏳ Tusche trocknen lassen, dann radieren</li>
+      <li>🎨 Erst am Schluss kolorieren, 2–4 Farben</li>
+    </ul>
+    <p class="big">Frohe Weihnachten! 🎄</p>
+  </section>
+</main>
+
+<nav>
+  <button id="prev" aria-label="Zurück">◀</button>
+  <span id="counter"></span>
+  <button id="next" aria-label="Weiter">▶</button>
+  <button id="fullscreen" title="Vollbild (Taste F)">⛶ Vollbild</button>
+</nav>
+
+<script>
+  // ---------- Figuren (SVG) ----------
+  const INK = '#2a2c25', RED = '#94544e', GREEN = '#5b6149', GOLD = '#c9a94e', GREY = '#9a9a92';
+  const rad = d => d * Math.PI / 180;
+  // Punkt auf dem Kreis, 0° = «12 Uhr», im Uhrzeigersinn
+  const pt = (cx, cy, r, deg) => [cx + r * Math.sin(rad(deg)), cy - r * Math.cos(rad(deg))];
+  const f = n => n.toFixed(1);
+  const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  const circle = (cx, cy, r, col = GREY, sw = 1.2, dash = '4 4') => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" stroke="${col}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+  const line = (a, b, col = INK, sw = 2, dash = '') => `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+  const dot = (p, col = RED, r = 4.5) => `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${r}" fill="${col}" stroke="none"/>`;
+  const text = (p, t, col = INK, size = 14, anchor = 'middle') => `<text x="${f(p[0])}" y="${f(p[1])}" fill="${col}" font-family="Open Sans, sans-serif" font-weight="700" font-size="${size}" text-anchor="${anchor}" dominant-baseline="middle">${t}</text>`;
+  const pts = (n, r = 80, cx = 100, cy = 100, off = 0) => Array.from({ length: n }, (_, i) => pt(cx, cy, r, off + i * 360 / n));
+  // Sternpolygon {n/k}: jeden k-ten Punkt verbinden
+  function starLines(n, k, col = RED, sw = 2.5, r = 80, cx = 100, cy = 100) {
+    const P = pts(n, r, cx, cy);
+    return P.map((p, i) => line(p, P[(i + k) % n], col, sw)).join('');
+  }
+  const dots = (n, r = 80, cx = 100, cy = 100) => pts(n, r, cx, cy).map(p => dot(p, INK, 4)).join('');
+
+  const FIG = {
+    pentagram: () => svg(200, 200, circle(100, 100, 80) + starLines(5, 2, RED, 3) + dots(5)),
+    sixq: () => svg(200, 200, circle(100, 100, 80, INK, 2, '') + dot([100, 100], INK, 3) + dot(pt(100, 100, 80, 0), RED, 5) + text([100, 8], '12 Uhr', GREY, 11)),
+    sixa: () => {
+      let b = circle(100, 100, 80, INK, 2, '') + dot([100, 100], INK, 3);
+      const P = pts(6);
+      // Zirkelbögen mit Radius 80 um jeden Punkt
+      P.forEach((p, i) => {
+        const a1 = pt(p[0], p[1], 80, i * 60 + 120 - 14), a2 = pt(p[0], p[1], 80, i * 60 + 120 + 14);
+        b += `<path d="M${f(a1[0])} ${f(a1[1])} A80 80 0 0 1 ${f(a2[0])} ${f(a2[1])}" stroke="${GREEN}" stroke-width="1.5"/>`;
+      });
+      b += line([100, 100], P[0], GREEN, 1.5, '4 3') + text([112, 60], 'r', GREEN, 14);
+      return svg(200, 200, b + P.map(p => dot(p, RED, 4.5)).join(''));
+    },
+    hexq: () => svg(200, 200, circle(100, 100, 80) + starLines(6, 2, INK, 2.5)),
+    hexa: () => {
+      const P = pts(6);
+      const tri = (i, col) => `<polygon points="${[P[i], P[i + 2], P[(i + 4) % 6]].map(p => p.map(f).join(',')).join(' ')}" stroke="${col}" stroke-width="3" fill="${col}" fill-opacity=".15"/>`;
+      return svg(200, 200, circle(100, 100, 80) + tri(0, RED) + tri(1, GREEN) + dots(6));
+    },
+    five: () => svg(200, 200, circle(100, 100, 80) + dots(5) + text([100, 8], '12 Uhr', GREY, 11)),
+    fivea: () => svg(200, 200, circle(100, 100, 80) + starLines(5, 2, RED, 3) + dots(5)),
+    eighta: () => svg(200, 200, circle(100, 100, 80) + starLines(8, 3, RED, 2.5) + dots(8)),
+    eightcmp: () => svg(420, 200,
+      circle(100, 100, 80) + starLines(8, 2, GREY, 2.2) + dots(8) + text([100, 196], 'jeder 2.', GREY, 13) +
+      circle(320, 100, 80) + starLines(8, 4, GREY, 2.2, 80, 320) + pts(8, 80, 320).map(p => dot(p, INK, 4)).join('') + text([320, 196], 'jeder 4.', GREY, 13)),
+    eightdiv: () => {
+      let b = circle(100, 100, 80, INK, 2, '');
+      b += line([10, 100], [190, 100], GREEN, 1.5) + line([100, 10], [100, 190], GREEN, 1.5);
+      b += line(pt(100, 100, 92, 45), pt(100, 100, 92, 225), RED, 1.5, '5 4') + line(pt(100, 100, 92, 135), pt(100, 100, 92, 315), RED, 1.5, '5 4');
+      return svg(200, 200, b + pts(8).map(p => dot(p, RED, 4.5)).join(''));
+    },
+    snow: () => {
+      let b = circle(100, 100, 82, GREY, 1, '');
+      pts(6, 82).forEach(p => { b += line([100, 100], p, INK, 2.5); });
+      // Winkelbogen zwischen 12 Uhr und 2 Uhr
+      const a1 = pt(100, 100, 34, 0), a2 = pt(100, 100, 34, 60);
+      b += `<path d="M${f(a1[0])} ${f(a1[1])} A34 34 0 0 1 ${f(a2[0])} ${f(a2[1])}" stroke="${RED}" stroke-width="3"/>`;
+      b += text(pt(100, 100, 50, 30), '?', RED, 22);
+      return svg(200, 200, b);
+    },
+    pentq: () => pentFig(false),
+    penta: () => pentFig(true),
+    a5: () => {
+      // 148 × 210 mm, Massstab 0.9
+      const s = 0.9, ox = 20, oy = 6;
+      let b = `<rect x="${ox}" y="${oy}" width="${148 * s}" height="${210 * s}" fill="#fff" stroke="${GREY}" stroke-width="1.5"/>`;
+      b += `<rect x="${ox + 4 * s}" y="${oy + 5 * s}" width="${140 * s}" height="${200 * s}" stroke="${INK}" stroke-width="2.5"/>`;
+      b += text([ox + 74 * s, oy + 105 * s - 10], 'Rahmen', INK, 12) + text([ox + 74 * s, oy + 105 * s + 8], '140 × 200', INK, 12);
+      b += text([ox - 8, oy + 105 * s], '?', RED, 18);
+      b += line([ox - 2, oy + 105 * s + 14], [ox + 4 * s + 2, oy + 105 * s + 14], RED, 1.5);
+      return svg(180, 200, b);
+    },
+    tree: () => {
+      // Dreieck: Spitze (210, 12), Grundlinie 84 mm (Massstab 3) bei y = 150
+      const top = [210, 12], L = [84, 150], R = [336, 150];
+      let b = `<polygon points="${top.join(',')} ${L.join(',')} ${R.join(',')}" stroke="${INK}" stroke-width="2.5"/>`;
+      for (let i = 1; i < 12; i++) {
+        const x = 84 + i * 21;
+        b += line([x, 145], [x, 155], RED, 2);
+        b += line(top, [x, 150], GREY, 1, '3 3');
+      }
+      b += line([84, 168], [336, 168], GREEN, 1.5) + line([84, 162], [84, 174], GREEN, 1.5) + line([336, 162], [336, 174], GREEN, 1.5);
+      b += text([210, 184], '84 mm, 12 Teile', GREEN, 14);
+      return svg(420, 196, b);
+    },
+    cube: () => {
+      // Schrägansicht: Vorderfläche 100 × 100, Tiefe 45°
+      const d = 45, k = Math.cos(rad(45));
+      const A = [40, 170], B = [140, 170], C = [140, 70], D = [40, 70];
+      const dx = d * k, dy = -d * k;
+      const sh = p => [p[0] + dx, p[1] + dy];
+      let b = '';
+      b += `<polygon points="${[D, C, sh(C), sh(D)].map(p => p.join(',')).join(' ')}" fill="#e6e7e0" stroke="${INK}" stroke-width="2"/>`;
+      b += `<polygon points="${[B, C, sh(C), sh(B)].map(p => p.join(',')).join(' ')}" fill="#d3cde0" stroke="${INK}" stroke-width="2"/>`;
+      b += `<polygon points="${[A, B, C, D].map(p => p.join(',')).join(' ')}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      b += line(A, sh(A), GREY, 1.2, '4 3') + line(sh(A), sh(B), GREY, 1.2, '4 3') + line(sh(A), sh(D), GREY, 1.2, '4 3');
+      // Winkel bei B
+      const r = 26, e = [B[0] + r, B[1]], g = [B[0] + r * k, B[1] - r * k];
+      b += line(B, [B[0] + 52, B[1]], GREEN, 1.5, '4 3');
+      b += `<path d="M${f(e[0])} ${f(e[1])} A${r} ${r} 0 0 0 ${f(g[0])} ${f(g[1])}" stroke="${RED}" stroke-width="3"/>`;
+      b += text([B[0] + 40, B[1] - 12], '?', RED, 20);
+      return svg(210, 190, b);
+    }
+  };
+
+  function pentFig(solution) {
+    const M = [100, 104], r = 80;
+    const A = [M[0] - r, M[1]], E = [M[0], M[1] - r], D = [M[0] - r / 2, M[1]];
+    const DE = Math.hypot(E[0] - D[0], E[1] - D[1]);
+    const F = [D[0] + DE, M[1]];
+    let b = circle(M[0], M[1], r, '#5a6fd0', 2, '');
+    b += line([8, M[1]], [192, M[1]], RED, 1.5) + line([M[0], 12], [M[0], 196], RED, 1.5);
+    b += line([D[0], 18], [D[0], 190], '#b04aa8', 1.5, '4 3');
+    b += dot(A, INK, 3.5) + dot(M, INK, 3.5) + dot(E, INK, 3.5) + dot(D, GREEN, 4);
+    b += text([A[0] + 2, M[1] - 12], 'A', RED, 14) + text([M[0] + 10, M[1] - 11], 'M', '#3d4fb0', 14) + text([E[0] + 12, E[1] - 8], 'E', RED, 14) + text([D[0] - 10, M[1] - 11], 'D', GREEN, 14);
+    if (!solution) {
+      b += text([F[0] + 2, M[1] - 14], '?', RED, 20);
+    } else {
+      // Bogen um D mit Radius DE von E bis F
+      b += line(D, E, GREEN, 1.5, '4 3');
+      b += `<path d="M${f(E[0])} ${f(E[1])} A${f(DE)} ${f(DE)} 0 0 1 ${f(F[0])} ${f(F[1])}" stroke="${GREEN}" stroke-width="2.5"/>`;
+      b += dot(F, GREEN, 4.5) + text([F[0] + 2, M[1] + 14], 'F', GREEN, 14);
+      b += line(E, F, GOLD, 3);
+      // Fünfeck
+      const P = pts(5, r, M[0], M[1]);
+      b += `<polygon points="${P.map(p => p.map(f).join(',')).join(' ')}" stroke="${INK}" stroke-width="2"/>`;
+    }
+    return svg(200, 200, b);
+  }
+
+  document.querySelectorAll('[data-fig]').forEach(el => { el.innerHTML = FIG[el.dataset.fig](); });
+
+  // ---------- Fragen nummerieren, Sterne und Timer ----------
+  const STARS = { 1: 'leicht', 2: 'mittel', 3: 'knifflig' };
+  let nr = 0, maxPoints = 0;
+  const count = { 1: 0, 2: 0, 3: 0 };
+  document.querySelectorAll('.slide[data-stars]').forEach(s => {
+    const st = Number(s.dataset.stars);
+    nr++; maxPoints += st; count[st]++;
+    const tag = document.createElement('span');
+    tag.className = 'tag s' + st;
+    tag.innerHTML = `Frage ${nr} · ${STARS[st]}<span class="stars">${'★'.repeat(st)}</span>`;
+    s.prepend(tag);
+    const t = s.querySelector('.timer');
+    t.textContent = '⏱️ ' + t.dataset.seconds + ' s';
+  });
+  document.getElementById('maxPoints').textContent = maxPoints + ' Punkte';
+  document.getElementById('pointList').innerHTML =
+    [1, 2, 3].map(st => `<span>${count[st]} × <i>${'★'.repeat(st)}</i> = ${count[st] * st}</span>`).join('');
+
+  // ---------- Folien ----------
+  const slides = [...document.querySelectorAll('.slide')];
+  let current = 0;
+  let timerId = null;
+
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  function startTimer(slide) {
+    stopTimer();
+    const el = slide.querySelector('.timer');
+    if (!el || slide.classList.contains('revealed')) return;
+    let s = Number(el.dataset.seconds);
+    el.classList.remove('done');
+    el.textContent = '⏱️ ' + s + ' s';
+    timerId = setInterval(() => {
+      s--;
+      el.textContent = s > 0 ? '⏱️ ' + s + ' s' : '⏰ Stifte weg!';
+      if (s <= 0) { el.classList.add('done'); stopTimer(); }
+    }, 1000);
+  }
+
+  function show(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('active', n === current));
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+    startTimer(slides[current]);
+  }
+
+  function reveal(slide) {
+    const btn = slide.querySelector('.reveal');
+    const ans = slide.querySelector('.answer');
+    if (!btn || !ans || ans.classList.contains('shown')) return false;
+    ans.classList.add('shown');
+    slide.classList.add('revealed');
+    btn.style.display = 'none';
+    stopTimer();
+    return true;
+  }
+
+  document.querySelectorAll('.reveal').forEach(b =>
+    b.addEventListener('click', () => reveal(b.closest('.slide'))));
+  document.getElementById('prev').onclick = () => show(current - 1);
+  document.getElementById('next').onclick = () => show(current + 1);
+
+  // Vollbild
+  const fsBtn = document.getElementById('fullscreen');
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  }
+  fsBtn.onclick = () => { toggleFullscreen(); fsBtn.blur(); };
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '✕ Vollbild beenden' : '⛶ Vollbild';
+  });
+  if (!document.fullscreenEnabled) fsBtn.style.display = 'none';
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown') show(current + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(current - 1);
+    else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (!reveal(slides[current])) show(current + 1);
+    }
+  });
+
+  show(0);
+
+  // ---------- Schneefall ----------
+  const c = document.getElementById('snow');
+  const ctx = c.getContext('2d');
+  let flakes = [];
+  function resize() {
+    c.width = innerWidth; c.height = innerHeight;
+    flakes = Array.from({ length: Math.round(innerWidth / 12) }, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      r: 1 + Math.random() * 3, v: .4 + Math.random() * 1.2, d: Math.random() * 2 * Math.PI
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const fl of flakes) {
+      fl.y += fl.v; fl.d += .01; fl.x += Math.sin(fl.d) * .5;
+      if (fl.y > c.height) { fl.y = -5; fl.x = Math.random() * c.width; }
+      ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, 2 * Math.PI); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', resize);
+  resize(); tick();
+</script>
+</body>
+</html>
