@@ -172,9 +172,9 @@
       <li>🍫 Das Team mit den meisten Punkten gewinnt Schokolade</li>
     </ul>
     <div class="levels">
-      <span><i>★</i> leicht = 1 Punkt</span>
-      <span><i>★★</i> mittel = 2 Punkte</span>
-      <span><i>★★★</i> knifflig = 3 Punkte</span>
+      <span><i>★</i> leicht</span>
+      <span><i>★★</i> mittel</span>
+      <span><i>★★★</i> knifflig</span>
     </div>
   </section>
 
@@ -438,29 +438,8 @@
   <section class="slide">
     <div class="emoji">✏️🔢</div>
     <h1>Punkte zählen!</h1>
-    <p>Jeder Stern bei einer richtigen Antwort gibt <span class="big">1 Punkt</span>. Maximal sind <span class="big" id="maxPoints"></span> möglich.</p>
-    <div class="levels" id="pointList"></div>
+    <p>Jede richtige Antwort gibt <span class="big">1 Punkt</span>. Maximal sind <span class="big">15 Punkte</span> möglich.</p>
     <p>Welches Team hat am meisten Punkte? 🍫</p>
-    <p class="big">Bei Gleichstand wird die Schokolade geteilt!</p>
-  </section>
-
-  <!-- Ende -->
-  <section class="slide">
-    <div class="emoji">🌟🏆🍫</div>
-    <h1>Sternstunde geschafft!</h1>
-    <p>Das nehmt ihr mit an den Zeichentisch:</p>
-    <ul class="rules cols">
-      <li>✏️ Hilfslinien fein, mit wenig Druck</li>
-      <li>🖊️ Rahmen 0.7, Umrisse 0.5, Details 0.35</li>
-      <li>⭕ Radius passt 6-mal auf den Kreis</li>
-      <li>✚ 8 Teile: Fadenkreuz + Winkelhalbierende</li>
-      <li>⭐ Fünfzack: jeden 2. Punkt verbinden</li>
-      <li>✴️ Achtzack: jeden 3. Punkt verbinden</li>
-      <li>❄️ Schneekristall: 6 Achsen, je 60°</li>
-      <li>🧊 Schrägansicht: Kanten nach hinten 45°</li>
-      <li>⏳ Tusche trocknen lassen, dann radieren</li>
-      <li>🎨 Erst am Schluss kolorieren, 2–4 Farben</li>
-    </ul>
     <p class="big">Frohe Weihnachten! 🎄</p>
   </section>
 </main>
@@ -607,11 +586,10 @@
 
   // ---------- Fragen nummerieren, Sterne und Timer ----------
   const STARS = { 1: 'leicht', 2: 'mittel', 3: 'knifflig' };
-  let nr = 0, maxPoints = 0;
-  const count = { 1: 0, 2: 0, 3: 0 };
+  let nr = 0;
   document.querySelectorAll('.slide[data-stars]').forEach(s => {
     const st = Number(s.dataset.stars);
-    nr++; maxPoints += st; count[st]++;
+    nr++;
     const tag = document.createElement('span');
     tag.className = 'tag s' + st;
     tag.innerHTML = `Frage ${nr} · ${STARS[st]}<span class="stars">${'★'.repeat(st)}</span>`;
@@ -619,9 +597,6 @@
     const t = s.querySelector('.timer');
     t.textContent = '⏱️ ' + t.dataset.seconds + ' s';
   });
-  document.getElementById('maxPoints').textContent = maxPoints + ' Punkte';
-  document.getElementById('pointList').innerHTML =
-    [1, 2, 3].map(st => `<span>${count[st]} × <i>${'★'.repeat(st)}</i> = ${count[st] * st}</span>`).join('');
 
   // ---------- Folien ----------
   const slides = [...document.querySelectorAll('.slide')];
