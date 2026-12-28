@@ -2,6 +2,10 @@
 
 ## 28.12.2026
 
+### Textiles Gestalten · Stufengänge Flexfolie
+- Zwei Plakate fürs Schulzimmer (A3 hoch, je 9 Schritte mit Bildern und wenig Text): **«Schriftzug aus Flexfolie»** (`projekte/pdf/Stufengang_Schriftzug_Flexfolie.pdf`) und **«Motiv aus Flexfolie»** (`projekte/pdf/Stufengang_Flexfolie.pdf`). Druckvorlagen: `projekte/flexfolie-schriftzug-stufengang-pdf.html` und `projekte/flexfolie-stufengang-pdf.html`.
+- Button **«Stufengang (A3)»** bei «Schriftzug mit Flexfolie» und «Grafik mit Flexfolie» ergänzt.
+
 ### Wahlfach Informatik · Eigenes Spiel mit Scratch verschoben
 - **«Eigenes Spiel mit Scratch»** von der 2. in die **3. Oberstufe** verschoben, direkt nach «Scratch: Avatar steuern». Inhalt und Anleitung (`projekte/scratch-spiel.html`) unverändert.
 
