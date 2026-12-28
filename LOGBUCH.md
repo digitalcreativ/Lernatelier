@@ -1,5 +1,10 @@
 # Logbuch Lernatelier
 
+## 28.12.2026
+
+### Wahlfach Informatik · Eigenes Spiel mit Scratch verschoben
+- **«Eigenes Spiel mit Scratch»** von der 2. in die **3. Oberstufe** verschoben, direkt nach «Scratch: Avatar steuern». Inhalt und Anleitung (`projekte/scratch-spiel.html`) unverändert.
+
 ## 27.12.2026
 
 ### Textiles Gestalten · Grafik mit Flexfolie
