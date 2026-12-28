@@ -4,7 +4,7 @@
 
 ### Weihnachtszeit · Rätsel und Aufträge ausgeblendet
 - Neuer Abschnitt **«Weihnachtszeit»** unten in der Seitenleiste. Er sammelt die fünf Weihnachtsquiz, die Kartenwerkstatt und «Wunder im Advent». An den normalen Orten sind sie ausgeblendet, ebenso die Buttons «Rätsel Scratch-Santa» und «Quiz Sternstunde».
-- Zwei Schalter oben im Abschnitt DATEN von `index.html`: `WEIHNACHTSZEIT = true` zeigt im Advent alles wieder am normalen Ort. `WEIHNACHTSABSCHNITT = false` versteckt auch den Abschnitt.
+- Zwei Schalter oben im Abschnitt DATEN von `index.html`: `WEIHNACHTEN_MODUS = "auto"` öffnet alles vom 1. bis 24. Dezember automatisch am normalen Ort, sonst ist es im Abschnitt sichtbar, aber gesperrt (nicht anklickbar). Mit `"offen"` oder `"gesperrt"` lässt es sich von Hand steuern. `WEIHNACHTSABSCHNITT = false` versteckt auch den Abschnitt.
 - Neues Weihnachtliches mit `weihnachten: true` markieren. Projekte mit `ausgeblendet: true` erscheinen nirgends. Die Seiten selbst sind unverändert und über direkte Links weiterhin erreichbar.
 
 ### Textiles Gestalten · Schriftzug mit Flexfolie an den Stufengang angepasst

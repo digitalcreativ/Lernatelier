@@ -320,9 +320,14 @@ const STOP_MOTION = { name: "Stop Motion Studio", info: "Figuren und Gegenständ
 const PHOTOPEA = { name: "Photopea", info: "Bilder bearbeiten im Browser", url: "https://www.photopea.com/" };
 const PIXLR = { name: "Pixlr Editor", info: "Fotos im Browser bearbeiten, freistellen und kombinieren", url: "https://pixlr.com/de/editor/" };
 
-// WEIHNACHTSZEIT: true = alles Weihnachtliche erscheint an seinem normalen Ort (im Advent),
-//                 false = es ist dort ausgeblendet und liegt gesammelt im Abschnitt «Weihnachtszeit».
-const WEIHNACHTSZEIT = false;
+// WEIHNACHTEN_MODUS: "auto" = vom 1. bis 24. Dezember offen, sonst gesperrt; "offen" = immer offen; "gesperrt" = immer gesperrt.
+// Offen: Weihnachtliches erscheint an seinem normalen Ort.
+// Gesperrt: Es liegt im Abschnitt «Weihnachtszeit» und lässt sich nicht anklicken.
+const WEIHNACHTEN_MODUS = "auto";
+const HEUTE = new Date();
+const WEIHNACHTSZEIT = WEIHNACHTEN_MODUS === "offen"
+  || (WEIHNACHTEN_MODUS === "auto" && HEUTE.getMonth() === 11 && HEUTE.getDate() <= 24);
+const GESPERRT_TEXT = "🔒 Wieder ab 1. Dezember";
 // Abschnitt «Weihnachtszeit» unten in der Seitenleiste: true = zeigen, false = ganz verstecken.
 const WEIHNACHTSABSCHNITT = true;
 // Neues Weihnachtliches mit weihnachten: true markieren (Projekt, Kachel oder Button).
@@ -804,6 +809,20 @@ function projektRessourcen(m) {
   ];
 }
 
+function gesperrteKarte(m) {
+  return h("article", { class: "card geplant" },
+    h("div", { class: "chips" }, h("span", { class: "chip" }, m.lp),
+      m.quer ? h("span", { class: "chip quer" }, m.quer) : null),
+    h("h3", {}, m.titel),
+    h("p", {}, m.text),
+    h("div", { class: "links" }, h("span", { class: "btn off" }, GESPERRT_TEXT)));
+}
+
+function gesperrteKachel(w) {
+  return h("div", { class: "tool", style: "border-style: dashed; background: transparent" },
+    h("span", { class: "txt" }, h("strong", {}, w.name), h("small", {}, w.info), h("small", {}, h("b", {}, GESPERRT_TEXT))));
+}
+
 function modulKarte(m) {
   const links = m.links.filter(sichtbar);
   const guideId = m.ideenId ?? "anleitung-" + m.anleitung;
@@ -1045,13 +1064,13 @@ function render() {
   const panel = document.getElementById("panel");
   let out = [];
   if (istWeihnachten) {
-    out.push(h("p", { class: "lp" }, "Rätsel und Aufträge zur Weihnachtszeit, gesammelt aus allen Fächern."));
+    out.push(h("p", { class: "lp" }, "Rätsel und Aufträge zur Weihnachtszeit, gesammelt aus allen Fächern. Sie sind gesperrt und öffnen sich wieder am 1. Dezember."));
     out.push(h("section", { "data-fach": "start" },
       h("h2", { class: "sec" }, h("span", { class: "dot", "aria-hidden": "true" }), "Rätsel & Quiz"),
-      toolGrid({ id: "start", werkzeuge: RAETSEL_QUIZ.werkzeuge.filter(w => w.weihnachten && !w.ausgeblendet) })));
+      h("div", { class: "tools" }, RAETSEL_QUIZ.werkzeuge.filter(w => w.weihnachten && !w.ausgeblendet).map(gesperrteKachel))));
     out.push(h("section", { "data-fach": "start" },
       h("h2", { class: "sec" }, h("span", { class: "dot", "aria-hidden": "true" }), "Aufträge"),
-      h("div", { class: "grid" }, weihnachtsProjekte().map(modulKarte))));
+      h("div", { class: "grid" }, weihnachtsProjekte().map(gesperrteKarte))));
   } else if (istFaecherprojekt) {
     const quizTools = RAETSEL_QUIZ.werkzeuge.filter(sichtbar);
     const quizProjekte = sichtbareModule(RAETSEL_QUIZ_PROJEKTE);
