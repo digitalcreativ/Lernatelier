@@ -1,5 +1,18 @@
 # Logbuch Lernatelier
 
+## 27.12.2026
+
+### Textiles Gestalten · Grafik mit Flexfolie
+- **«Grafik mit Flexfolie»** als aktives, stufenübergreifendes Projekt unter **Textiles Gestalten → Projekte** ergänzt (TTG.2, «mit Informatik»), direkt nach «Schriftzug mit Flexfolie». Anleitung unter `projekte/flexfolie-grafik.html`, gleicher Aufbau und Stil: Material, elf Schritte mit Zeichnungen, häufige Fehler.
+- Ablauf: einfarbiges Bild (.jpg) in Silhouette Studio laden → nachzeichnen (Schwellenwert) → Bild löschen und Linie prüfen → Grösse einstellen (12–15 cm, Teile ≥ 2 mm) → spiegeln → Folie einlegen → schneiden → entgittern → Position festlegen → aufpressen → Pflege.
+- Übungsbilder `Stern.jpg` und `Sternschnuppe.jpg` in `projekte/flexfolie-grafik/` (selbst erstellt, frei verwendbar). PDF: `projekte/pdf/Grafik_mit_Flexfolie.pdf` (4 Seiten A4). Wird die Anleitung geändert, muss das PDF neu erzeugt werden.
+
+## 25.12.2026
+
+### Wahlfach Informatik 2. Oberstufe · Eigenes Spiel mit Scratch
+- Neue Anleitung unter `projekte/scratch-spiel.html`: Hüpfspiel in 9 Schritten mit Laufen, Springen, Hindernis, drei Leben, Sternen und steigendem Tempo. Aufbau und Blöcke wie bei «Scratch: Avatar steuern», mit häufigen Fehlern, Bonus-Challenges und Selbstcheck.
+- Das Projekt ist jetzt **aktiv** (vorher «In Vorbereitung»).
+
 ## 17.12.2026
 
 ### Fächerübergreifend / GZ · Weihnachtsquiz Sterne

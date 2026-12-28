@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*,*::before,*::after{box-sizing:border-box} body{margin:0} img{max-width:100%}</style>
+<title>Eigenes Spiel mit Scratch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout wie im Lernatelier: Titel, Auftrag, Sprungknöpfe, Fortschritt, eine Karte pro Schritt.
+   Scratch-Blöcke als HTML nachgebaut, in den Originalfarben der Kategorien. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --fg:#141b26; --muted:#4f5a69; --line:#dde3ea;
+  --accent:#855cd6; --accent-ink:#6a3fc4; --accent-tint:#f1ecfb; --soft:#f2f4f7; --track:#e4e8ee;
+  --ok:#2e7d32; --warn:#c0482a;
+  --canvas:#f9f9fb; --canvas-line:#e3e6ee;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --f-block:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12161c; --surface:#1b2129; --fg:#e9edf3; --muted:#a7b1bf; --line:#313a46;
+  --accent:#a88bf0; --accent-ink:#c3adf7; --accent-tint:#2a2340; --soft:#222a34; --track:#2c3540;
+  --ok:#66bb6a; --warn:#e8805f; --canvas:#232a33; --canvas-line:#333c48; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#12161c; --surface:#1b2129; --fg:#e9edf3; --muted:#a7b1bf; --line:#313a46;
+  --accent:#a88bf0; --accent-ink:#c3adf7; --accent-tint:#2a2340; --soft:#222a34; --track:#2c3540;
+  --ok:#66bb6a; --warn:#e8805f; --canvas:#232a33; --canvas-line:#333c48; color-scheme:dark }
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5.5vw,42px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:700;color:var(--accent-ink)}
+h3{font-size:15px;font-weight:700}
+p{margin:0}
+.kicker{margin-top:8px;font-size:14px;color:var(--muted)}
+.kicker b{color:var(--fg)}
+.tag{display:inline-block;font:600 12px ui-monospace,Consolas,monospace;background:#c9d3e0;color:#1d2735;border-radius:5px;padding:1px 7px;margin-right:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--f-body);color:var(--accent-ink);background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:8px 12px;text-decoration:none}
+.btn.fill{background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-tint)} .btn.fill:hover{filter:brightness(1.08);background:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.bar{height:10px;background:var(--track);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progress small{color:var(--muted)}
+.goals{display:flex;flex-direction:column;gap:6px}
+.goals label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.goals input{width:16px;height:16px;margin-top:4px;accent-color:var(--accent);flex:none}
+.stephead{display:flex;align-items:center;gap:12px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font:700 15px var(--f-body);flex:none}
+ol.do{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+ol.do li::marker{font-weight:700;color:var(--accent-ink)}
+.tip{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px}
+.tip.warn{border-left-color:var(--warn)}
+.check{font-size:14px}
+.why{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:14px}
+.why b{color:var(--accent-ink)}
+
+/* ---------- Scratch-Blöcke ---------- */
+.code{background:var(--canvas);background-image:radial-gradient(var(--canvas-line) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto}
+.stack{display:inline-flex;flex-direction:column;align-items:flex-start;font:700 12.5px/1 var(--f-block);color:#fff;min-width:max-content}
+.b{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:5px;white-space:nowrap;margin-top:-1px;border:1px solid rgba(0,0,0,.18)}
+.hat{border-radius:18px 18px 5px 5px;padding-top:14px}
+.ev{background:#ffbf00;border-color:#cc9900}
+.mo{background:#4c97ff;border-color:#3373cc}
+.lo{background:#9966ff;border-color:#774dcb}
+.co{background:#ffab19;border-color:#cf8b17}
+.se{background:#5cb1d6;border-color:#2e8eb8}
+.op{background:#59c059;border-color:#389438}
+.v{background:#fff;color:#575e75;border-radius:999px;padding:3px 9px;font-weight:600}
+.dd{background:rgba(0,0,0,.14);border-radius:4px;padding:3px 7px;font-weight:600}
+.dd::after{content:" ▾";font-size:10px}
+.bool{border-radius:999px;padding:5px 10px;border:1px solid rgba(0,0,0,.2)}
+.c{display:inline-flex;flex-direction:column;align-items:flex-start;margin-top:-1px}
+.c > .b{border-radius:5px 5px 0 0}
+.c > .in{display:flex;flex-direction:column;align-items:flex-start;padding:2px 0 2px 16px;border-left:16px solid;margin-left:0;min-height:18px}
+.c > .end{height:16px;width:110px;border-radius:0 0 5px 5px;border:1px solid rgba(0,0,0,.18);border-top:0}
+.c > .mid{padding:6px 10px;border-radius:0}
+.c.co > .in{border-color:#ffab19} .c.co > .end,.c.co > .mid{background:#ffab19}
+.c > .b.co{border-color:#cf8b17}
+.va{background:#ff8c1a;border-color:#db6e00}
+.so{background:#cf63cf;border-color:#a63fa6}
+.who{font:600 13px var(--f-body);color:var(--muted);margin-bottom:8px}
+.codes{display:flex;flex-direction:column;gap:14px;min-width:0}
+.plan td:first-child{font-weight:600;width:24%}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.faq div{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:14px}
+.stage{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+td.r{position:relative}
+@media (max-width:720px){.stage{grid-template-columns:1fr}}
+.new{outline:3px solid #ff4fa3;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.stage > *{min-width:0}
+.stage{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.keys{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center}
+.keys span{display:grid;place-items:center;border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;background:var(--surface);font-size:18px}
+.keys .up{grid-column:2}
+.keys .left{grid-column:1;grid-row:2} .keys .down{grid-column:2;grid-row:2} .keys .right{grid-column:3;grid-row:2}
+
+.rubric{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+th.l1{color:#2e7d32} th.l2{color:#1565c0} th.l3{color:#e08a00} th.l4{color:#c62828}
+.l1,.l2,.l3,.l4{text-align:center}
+td.r{text-align:center;width:13%}
+td.r input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.sum{font-size:14px;font-weight:600}
+.sum span{font-weight:500;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:720px){ .card{padding:16px} .stage{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .bar i{transition:none} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <p><span class="tag">MI.2.2</span><span class="tag" style="background:transparent;border:1px solid var(--line);color:var(--muted)">Aktiv</span></p>
+    <h1 style="margin-top:10px">Eigenes Spiel mit Scratch</h1>
+    <p class="kicker"><b>Auftrag · 9 Schritte</b> · Wahlfach Informatik · Algorithmen</p>
+    <p style="margin-top:10px">Laufen, springen, sammeln: ein eigenes Hüpfspiel planen, programmieren und testen lassen.</p>
+  </header>
+
+  <section class="card">
+    <h2>Auftrag</h2>
+    <p>Du programmierst ein <b>Hüpfspiel</b> nach deiner eigenen Idee. Deine Figur läuft und springt über Hindernisse, sammelt Sterne und hat <b>drei Leben</b>. Mit der Zeit wird das Spiel schneller. Die Figuren und den Ort bestimmst du selbst.</p>
+    <p class="tip">Neu in Scratch? Mach zuerst den Auftrag <b>«Scratch: Avatar steuern»</b>.</p>
+    <div class="row">
+      <a class="btn fill" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch öffnen</a>
+      <a class="btn" href="scratch-avatar.html" target="_blank" rel="noopener">Scratch: Avatar steuern</a>
+    </div>
+    <div class="legend">
+      <span><i style="background:#ffbf00"></i>Ereignisse</span><span><i style="background:#4c97ff"></i>Bewegung</span><span><i style="background:#9966ff"></i>Aussehen</span><span><i style="background:#ffab19"></i>Steuerung</span><span><i style="background:#5cb1d6"></i>Fühlen</span><span><i style="background:#59c059"></i>Operatoren</span><span><i style="background:#ff8c1a"></i>Variablen</span>
+    </div>
+  </section>
+
+  <nav class="row" aria-label="Zu den Schritten springen"><a class="btn" href="#t1">1 · Idee</a><a class="btn" href="#t2">2 · Figuren</a><a class="btn" href="#t3">3 · Laufen</a><a class="btn" href="#t4">4 · Springen</a><a class="btn" href="#t5">5 · Hindernis</a><a class="btn" href="#t6">6 · Leben</a><a class="btn" href="#t7">7 · Sterne</a><a class="btn" href="#t8">8 · Tempo</a><a class="btn" href="#t9">9 · Testen</a></nav>
+
+  <div class="progress" aria-live="polite">
+    <span>Fortschritt · Schritte abhaken</span>
+    <div class="bar"><i id="barFill"></i></div>
+    <span><output id="doneCount">0</output> von <output id="allCount">0</output> Punkten abgehakt</span>
+    <small>Die Häkchen dienen deiner Übersicht und werden beim Neuladen zurückgesetzt.</small>
+  </div>
+
+  <section class="card" id="t1">
+    <div class="stephead"><span class="num">1</span><h2>Spielidee planen</h2></div>
+    <p>Überlege dir zuerst, wovon dein Spiel handelt. Notiere deine Ideen auf Papier.</p><div class="rubric"><table class="plan"><thead><tr><th>Was?</th><th>Frage</th><th>Beispiel</th></tr></thead><tbody><tr><td>Spielfigur</td><td>Wen steuerst du?</td><td>Avatar mit Rucksack</td></tr><tr><td>Hindernis</td><td>Worüber muss die Figur springen?</td><td>rollender Controller</td></tr><tr><td>Sammelding</td><td>Was gibt Punkte?</td><td>Sterne</td></tr><tr><td>Ort</td><td>Wo spielt das Spiel?</td><td>Weltraum, Schulhaus, Wald</td></tr></tbody></table></div><p class="tip">Schon einen Avatar aus «Avatar mit KI» oder «Scratch: Avatar steuern»? Den kannst du hier brauchen.</p>
+    <div class="goals"><label><input type="checkbox">Ich habe Spielfigur, Hindernis, Sammelding und Ort festgelegt.</label></div>
+  </section>
+  <section class="card" id="t2">
+    <div class="stephead"><span class="num">2</span><h2>Figuren und Bühne einrichten</h2></div>
+    <ol class="do"><li>Erstelle in Scratch ein <b>neues Projekt</b> und lösche die Katze.</li><li>Füge drei Figuren hinzu und benenne sie: <b>Avatar</b>, <b>Hindernis</b> und <b>Stern</b>.</li><li>Stelle die Grössen ein: Avatar ca. <b>50</b>, Hindernis und Stern ca. <b>40</b>. Bei grossen Bildern brauchst du kleinere Werte.</li><li>Wähle ein Bühnenbild mit Boden und nenne es <b>Spiel</b>.</li><li>Male ein zweites Bühnenbild mit dem Text «Game Over» und nenne es <b>Game Over</b>.</li><li>Erstelle unter <b>Variablen</b> vier Variablen «für alle Figuren»: <b>Leben</b>, <b>Sterne</b>, <b>Tempo</b> und <b>Sprung</b>. Bei Tempo und Sprung entfernst du das Häkchen, damit man sie auf der Bühne nicht sieht.</li></ol><p class="tip">Der Avatar soll auf der Bühne höchstens etwa ein Viertel der Bühnenhöhe einnehmen. Ist er zu gross, kommt er nicht über das Hindernis.</p>
+    <div class="goals"><label><input type="checkbox">Alle drei Figuren sind im Projekt und richtig benannt.</label><label><input type="checkbox">Es gibt die Bühnenbilder «Spiel» und «Game Over».</label></div>
+  </section>
+  <section class="card" id="t3">
+    <div class="stephead"><span class="num">3</span><h2>Startwerte und Laufen</h2></div>
+    <div class="stage"><div class="codes"><ol class="do"><li>Klicke unten rechts auf die <b>Bühne</b> und baue das erste Skript. Es setzt alles auf Anfang.</li><li>Klicke auf den <b>Avatar</b> und baue das zweite Skript.</li><li>Passe <b>y: -90</b> an, bis der Avatar auf deinem Boden steht.</li></ol><p class="why"><b>Warum Startwerte?</b> Eine Variable behält ihren Wert, bis du ihn änderst. Ohne dieses Skript beginnt das nächste Spiel mit den alten Werten.</p><p class="why"><b>Warum 160 und -200?</b> Die letzten zwei «falls»-Blöcke halten den Avatar auf der Bühne. Rechts ist die Grenze weiter innen, weil die Hindernisse von dort kommen und man Zeit zum Reagieren braucht.</p></div><div class="codes"><div><p class="who">Bühne</p><div class="code"><div class="stack"><div class="b ev hat">Wenn <span>🏁</span> angeklickt wird</div><div class="b lo">wechsle zu Bühnenbild <span class="dd">Spiel</span></div><div class="b va">setze <span class="dd">Leben</span> auf <span class="v">3</span></div><div class="b va">setze <span class="dd">Sterne</span> auf <span class="v">0</span></div><div class="b va">setze <span class="dd">Tempo</span> auf <span class="v">5</span></div></div></div></div><div><p class="who">Avatar</p><div class="code"><div class="stack"><div class="b ev hat">Wenn <span>🏁</span> angeklickt wird</div><div class="b mo">setze Drehtyp auf <span class="dd">links-rechts</span></div><div class="b mo">gehe zu x: <span class="v">-120</span> y: <span class="v">-90</span></div><div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in"><div class="c co"><div class="b co">falls <span class="b se bool">Taste <span class="dd">Pfeil nach rechts</span> gedrückt?</span> , dann</div><div class="in"><div class="b mo">setze Richtung auf <span class="v">90</span> Grad</div><div class="b mo">ändere x um <span class="v">5</span></div></div><div class="end"></div></div><div class="c co"><div class="b co">falls <span class="b se bool">Taste <span class="dd">Pfeil nach links</span> gedrückt?</span> , dann</div><div class="in"><div class="b mo">setze Richtung auf <span class="v">-90</span> Grad</div><div class="b mo">ändere x um <span class="v">-5</span></div></div><div class="end"></div></div><div class="c co"><div class="b co">falls <span class="b op bool"><span class="b mo bool">x-Position</span> &gt; <span class="v">160</span></span> , dann</div><div class="in"><div class="b mo">setze x auf <span class="v">160</span></div></div><div class="end"></div></div><div class="c co"><div class="b co">falls <span class="b op bool"><span class="b mo bool">x-Position</span> &lt; <span class="v">-200</span></span> , dann</div><div class="in"><div class="b mo">setze x auf <span class="v">-200</span></div></div><div class="end"></div></div></div><div class="end"></div></div></div></div></div></div></div>
+    <div class="goals"><label><input type="checkbox">Beim Start stehen Leben auf 3 und Sterne auf 0.</label><label><input type="checkbox">Mein Avatar läuft nach links und rechts und bleibt auf der Bühne.</label></div>
+  </section>
+  <section class="card" id="t4">
+    <div class="stephead"><span class="num">4</span><h2>Springen</h2></div>
+    <div class="stage"><div class="codes"><ol class="do"><li>Baue beim <b>Avatar</b> ein neues Skript mit <b>Wenn Taste Leertaste gedrückt wird</b>.</li><li>Setze <b>Sprung</b> auf 18. Das ist die Geschwindigkeit nach oben.</li><li>In der Schleife bewegt sich der Avatar um <b>Sprung</b> nach oben und ein Stück vorwärts. Danach wird Sprung um 2 kleiner.</li><li>Teste: Springt er auch beim Laufen?</li></ol><p class="why"><b>So entsteht der Bogen:</b> Zuerst geht es schnell hinauf (18, 16, 14 …), oben wird es langsamer. Unter 0 wird die Zahl negativ, und der Avatar fällt wieder.</p><p class="tip">Die Anzahl Wiederholungen ist immer <b>Startwert + 1</b>, also 18 und 19 oder 14 und 15. Sonst landet er nicht auf der gleichen Höhe. Der Startwert muss gerade sein.</p></div><div class="codes"><div><p class="who">Avatar</p><div class="code"><div class="stack"><div class="b ev hat">Wenn Taste <span class="dd">Leertaste</span> gedrückt wird</div><div class="b va">setze <span class="dd">Sprung</span> auf <span class="v">18</span></div><div class="c co"><div class="b co">wiederhole <span class="v">19</span> mal</div><div class="in"><div class="b mo">ändere y um <span class="b va bool">Sprung</span></div><div class="b mo">gehe <span class="v">6</span>er Schritt</div><div class="b va">ändere <span class="dd">Sprung</span> um <span class="v">-2</span></div></div><div class="end"></div></div></div></div></div></div></div>
+    <div class="goals"><label><input type="checkbox">Mein Avatar springt in einem Bogen und landet wieder auf dem Boden.</label></div>
+  </section>
+  <section class="card" id="t5">
+    <div class="stephead"><span class="num">5</span><h2>Das Hindernis kommt</h2></div>
+    <div class="stage"><div class="codes"><ol class="do"><li>Klicke auf die Figur <b>Hindernis</b> und baue dieses Skript.</li><li>Passe <b>y: -100</b> an, damit es auf dem Boden rollt.</li><li>Teste, ob du darüber springen kannst.</li></ol><p class="why"><b>Warum 0 − Tempo?</b> Nach links heisst: x wird kleiner. Bei Tempo 5 ändert sich x um -5. Machst du Tempo grösser, wird das Hindernis schneller.</p><p class="why"><b>Warum eine Zufallszahl?</b> So weiss man nie genau, wann das nächste Hindernis kommt.</p></div><div class="codes"><div><p class="who">Hindernis</p><div class="code"><div class="stack"><div class="b ev hat">Wenn <span>🏁</span> angeklickt wird</div><div class="b lo">verstecke dich</div><div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in"><div class="b co">warte <span class="b op bool">Zufallszahl von <span class="v">1</span> bis <span class="v">3</span></span> Sekunden</div><div class="b mo">gehe zu x: <span class="v">240</span> y: <span class="v">-100</span></div><div class="b lo">zeige dich</div><div class="c co"><div class="b co">wiederhole bis <span class="b op bool"><span class="b mo bool">x-Position</span> &lt; <span class="v">-230</span></span></div><div class="in"><div class="b mo">ändere x um <span class="b op bool"><span class="v">0</span> - <span class="b va bool">Tempo</span></span></div></div><div class="end"></div></div><div class="b lo">verstecke dich</div></div><div class="end"></div></div></div></div></div></div></div>
+    <div class="goals"><label><input type="checkbox">Das Hindernis rollt immer wieder von rechts nach links.</label></div>
+  </section>
+  <section class="card" id="t6">
+    <div class="stephead"><span class="num">6</span><h2>Treffer und Leben</h2></div>
+    <div class="stage"><div class="codes"><ol class="do"><li>Ergänze beim <b>Hindernis</b> den rosa markierten «falls»-Block. Erstelle bei «sende» die neue Nachricht <b>Treffer</b>.</li><li>Baue beim <b>Avatar</b> das Skript, das die Nachricht empfängt.</li><li>Lass dich dreimal treffen. Erscheint «Game Over»?</li></ol><p class="why"><b>Was ist eine Nachricht?</b> Damit sagt eine Figur einer anderen, dass etwas passiert ist. Das Hindernis meldet den Treffer, der Avatar reagiert darauf.</p><p class="tip">«setze x auf -235» schickt das Hindernis gleich weg. Ohne diesen Block verlierst du bei einer Berührung mehrere Leben.</p></div><div class="codes"><div><p class="who">Hindernis</p><div class="code"><div class="stack"><div class="b ev hat">Wenn <span>🏁</span> angeklickt wird</div><div class="b lo">verstecke dich</div><div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in"><div class="b co">warte <span class="b op bool">Zufallszahl von <span class="v">1</span> bis <span class="v">3</span></span> Sekunden</div><div class="b mo">gehe zu x: <span class="v">240</span> y: <span class="v">-100</span></div><div class="b lo">zeige dich</div><div class="c co"><div class="b co">wiederhole bis <span class="b op bool"><span class="b mo bool">x-Position</span> &lt; <span class="v">-230</span></span></div><div class="in"><div class="b mo">ändere x um <span class="b op bool"><span class="v">0</span> - <span class="b va bool">Tempo</span></span></div><div class="c co new"><div class="b co">falls <span class="b se bool">wird <span class="dd">Avatar</span> berührt?</span> , dann</div><div class="in"><div class="b ev">sende <span class="dd">Treffer</span> an alle</div><div class="b mo">setze x auf <span class="v">-235</span></div></div><div class="end"></div></div></div><div class="end"></div></div><div class="b lo">verstecke dich</div></div><div class="end"></div></div></div></div></div><div><p class="who">Avatar</p><div class="code"><div class="stack"><div class="b ev hat">Wenn ich <span class="dd">Treffer</span> empfange</div><div class="b va">ändere <span class="dd">Leben</span> um <span class="v">-1</span></div><div class="c co"><div class="b co">falls <span class="b op bool"><span class="b va bool">Leben</span> &lt; <span class="v">1</span></span> , dann</div><div class="in"><div class="b lo">wechsle zu Bühnenbild <span class="dd">Game Over</span></div><div class="b co">stoppe <span class="dd">alles</span></div></div><div class="end"></div></div><div class="b lo">sage <span class="v">Autsch!</span> für <span class="v">0.5</span> Sekunden</div></div></div></div></div></div>
+    <div class="goals"><label><input type="checkbox">Bei jeder Berührung verliere ich genau ein Leben.</label><label><input type="checkbox">Bei 0 Leben erscheint «Game Over» und das Spiel stoppt.</label></div>
+  </section>
+  <section class="card" id="t7">
+    <div class="stephead"><span class="num">7</span><h2>Sterne sammeln</h2></div>
+    <div class="stage"><div class="codes"><ol class="do"><li>Klicke auf die Figur <b>Stern</b> und baue dieses Skript.</li><li>Die Sterne fliegen in der Luft. Man muss springen, um sie zu erwischen.</li><li>Sind sie zu hoch oder zu tief, passe die beiden Zahlen bei <b>y</b> an.</li></ol><p class="why"><b>Kommt dir das bekannt vor?</b> Das Skript ist fast gleich wie beim Hindernis. Du kannst es auf die Figur Stern ziehen und dort anpassen.</p></div><div class="codes"><div><p class="who">Stern</p><div class="code"><div class="stack"><div class="b ev hat">Wenn <span>🏁</span> angeklickt wird</div><div class="b lo">verstecke dich</div><div class="c co"><div class="b co">wiederhole fortlaufend</div><div class="in"><div class="b co">warte <span class="b op bool">Zufallszahl von <span class="v">2</span> bis <span class="v">4</span></span> Sekunden</div><div class="b mo">gehe zu x: <span class="v">240</span> y: <span class="b op bool">Zufallszahl von <span class="v">-30</span> bis <span class="v">10</span></span></div><div class="b lo">zeige dich</div><div class="c co"><div class="b co">wiederhole bis <span class="b op bool"><span class="b mo bool">x-Position</span> &lt; <span class="v">-230</span></span></div><div class="in"><div class="b mo">ändere x um <span class="v">-4</span></div><div class="c co"><div class="b co">falls <span class="b se bool">wird <span class="dd">Avatar</span> berührt?</span> , dann</div><div class="in"><div class="b va">ändere <span class="dd">Sterne</span> um <span class="v">1</span></div><div class="b mo">setze x auf <span class="v">-235</span></div></div><div class="end"></div></div></div><div class="end"></div></div><div class="b lo">verstecke dich</div></div><div class="end"></div></div></div></div></div></div></div>
+    <div class="goals"><label><input type="checkbox">Für jeden Stern steigt die Anzeige um 1.</label></div>
+  </section>
+  <section class="card" id="t8">
+    <div class="stephead"><span class="num">8</span><h2>Das Spiel wird schneller</h2></div>
+    <div class="stage"><div class="codes"><ol class="do"><li>Gehe zurück zum Skript beim <b>Hindernis</b>.</li><li>Hänge die zwei neuen Blöcke ganz unten in <b>wiederhole fortlaufend</b> an, direkt nach dem letzten <b>verstecke dich</b>.</li><li>Teste, ab wann es zu schwierig wird, und passe die 12 an.</li></ol><p class="why"><b>Warum eine Grenze?</b> Ohne sie würde das Hindernis irgendwann so schnell, dass niemand mehr ausweichen kann.</p></div><div class="codes"><div><p class="who">Hindernis · am Schluss der Endlosschleife</p><div class="code"><div class="stack"><div class="b lo">verstecke dich</div><div class="b va new">ändere <span class="dd">Tempo</span> um <span class="v">0.5</span></div><div class="c co new"><div class="b co">falls <span class="b op bool"><span class="b va bool">Tempo</span> &gt; <span class="v">12</span></span> , dann</div><div class="in"><div class="b va">setze <span class="dd">Tempo</span> auf <span class="v">12</span></div></div><div class="end"></div></div></div></div></div></div></div>
+    <div class="goals"><label><input type="checkbox">Das Hindernis wird mit der Zeit schneller, aber nie unfair schnell.</label></div>
+  </section>
+  <section class="card" id="t9">
+    <div class="stephead"><span class="num">9</span><h2>Testen, speichern, abgeben</h2></div>
+    <ol class="do"><li>Lass jemanden dein Spiel spielen. <b>Erkläre nichts</b> und schau nur zu.</li><li>Frage danach: Was war unklar? Was war zu leicht oder zu schwierig?</li><li>Verbessere mindestens <b>einen</b> Punkt.</li><li>Speichere mit <b>Datei → Jetzt speichern</b>.</li><li>Schreibe auf der Projektseite bei <b>Anleitung</b>, wie man spielt, und gib den Link wie abgemacht ab.</li></ol>
+    <div class="goals"><label><input type="checkbox">Jemand hat mein Spiel getestet, und ich habe mindestens etwas verbessert.</label><label><input type="checkbox">Mein Projekt ist gespeichert, beschrieben und abgegeben.</label></div>
+  </section>
+
+  <section class="card">
+    <h2>Häufige Fehler</h2>
+    <div class="faq">
+      <div><h3>Der Avatar sinkt in den Boden</h3><p>Startwert und Wiederholungen beim Sprung passen nicht zusammen. Bei 18 sind es 19 Wiederholungen.</p></div>
+      <div><h3>Alle Leben sind sofort weg</h3><p>Beim Hindernis fehlt «setze x auf -235» direkt nach der Nachricht «Treffer».</p></div>
+      <div><h3>Das Hindernis bleibt links stehen</h3><p>Der Rand hält es auf, bevor x kleiner als -230 ist. Nimm bei «wiederhole bis» zum Beispiel -210.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Bonus-Challenges</h2>
+    <p>Fertig? Dann baue dein Spiel aus:</p>
+    <ol class="do">
+      <li><b>Klänge:</b> Spiele beim Springen, beim Sammeln und bei einem Treffer je einen Klang.</li>
+      <li><b>Startbildschirm:</b> Das Spiel beginnt erst, wenn man auf einen START-Knopf klickt. Tipp: Sende dafür eine Nachricht «Spielstart».</li>
+      <li><b>Zweites Hindernis:</b> Eine Rakete fliegt von unten nach oben und zurück.</li>
+      <li><b>Gewinnen:</b> Bei 10 Sternen erscheint ein Sieger-Bühnenbild.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Selbstcheck</h2>
+    <p>Schätze dein fertiges Spiel ein, bevor du es abgibst.</p>
+    <div class="rubric" id="rate">
+      <table>
+        <thead><tr><th>Kriterium</th><th class="l1">Übertroffen</th><th class="l2">Erreicht</th><th class="l3">Teilweise</th><th class="l4">Nicht erreicht</th></tr></thead>
+        <tbody id="rateBody"></tbody>
+      </table>
+    </div>
+    <p class="sum" aria-live="polite">Deine Einschätzung: <span id="rateSum">noch offen</span></p>
+  </section>
+
+  <section class="card">
+    <h2>Abschluss-Check</h2>
+    <p><b>Reflexion:</b> Erkläre jemandem in zwei Sätzen, wofür du in deinem Spiel eine <b>Variable</b> und wofür du eine <b>Nachricht</b> brauchst. Was würdest du als Nächstes einbauen?</p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll(".goals input");
+  document.getElementById("allCount").textContent=boxes.length;
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++;});document.getElementById("doneCount").textContent=n;document.getElementById("barFill").style.width=(n/boxes.length*100)+"%";}
+  boxes.forEach(function(b){b.addEventListener("change",upd);});upd();
+
+  var CRIT=["Mein Spiel hat eine klare Regel: Man versteht, was man tun und was man vermeiden muss.", "Laufen, Springen, Hindernis und Sammelding funktionieren ohne Fehler.", "Leben, Sterne und Tempo sind Variablen und werden beim Start zurückgesetzt.", "Figuren, Bühne und Idee sind selbst gewählt und passen zusammen."];
+  var LV=["Übertroffen","Erreicht","Teilweise","Nicht erreicht"];
+  var body=document.getElementById("rateBody"),h="";
+  CRIT.forEach(function(c,i){h+="<tr><td>"+c+"</td>";LV.forEach(function(l,j){var id="r"+i+"-"+j;h+='<td class="r"><input type="radio" id="'+id+'" name="k'+i+'" value="'+j+'"><label class="vh" for="'+id+'">'+l+": "+c+"</label></td>";});h+="</tr>";});
+  body.innerHTML=h;
+  document.getElementById("rate").addEventListener("change",function(){var cnt=[0,0,0,0],n=0;for(var i=0;i<CRIT.length;i++){var r=document.querySelector('input[name="k'+i+'"]:checked');if(r){cnt[+r.value]++;n++;}}
+    var parts=[];LV.forEach(function(l,j){if(cnt[j])parts.push(cnt[j]+"× "+l);});
+    document.getElementById("rateSum").textContent=n<CRIT.length?(parts.join(", ")||"noch offen")+" · "+(CRIT.length-n)+" Kriterium"+(CRIT.length-n>1?"en":"")+" offen":parts.join(", ");});
+})();
+</script>
+
+<script>
+if (window.parent !== window) {
+  const reportHeight = () => {
+    window.parent.postMessage({ projectGuideHeight: document.body.getBoundingClientRect().height }, "*");
+  };
+  new ResizeObserver(reportHeight).observe(document.body);
+}
+</script>
+
+</body>
+</html>
