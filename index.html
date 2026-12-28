@@ -320,6 +320,13 @@ const STOP_MOTION = { name: "Stop Motion Studio", info: "Figuren und Gegenständ
 const PHOTOPEA = { name: "Photopea", info: "Bilder bearbeiten im Browser", url: "https://www.photopea.com/" };
 const PIXLR = { name: "Pixlr Editor", info: "Fotos im Browser bearbeiten, freistellen und kombinieren", url: "https://pixlr.com/de/editor/" };
 
+// WEIHNACHTSZEIT: true = alles Weihnachtliche erscheint an seinem normalen Ort (im Advent),
+//                 false = es ist dort ausgeblendet und liegt gesammelt im Abschnitt «Weihnachtszeit».
+const WEIHNACHTSZEIT = false;
+// Abschnitt «Weihnachtszeit» unten in der Seitenleiste: true = zeigen, false = ganz verstecken.
+const WEIHNACHTSABSCHNITT = true;
+// Neues Weihnachtliches mit weihnachten: true markieren (Projekt, Kachel oder Button).
+// Ein Projekt mit ausgeblendet: true erscheint nirgends.
 const FAECHER = [
   {
     id: "bg", kurz: "BG", name: "Bildnerisches Gestalten",
@@ -339,7 +346,7 @@ const FAECHER = [
     // Stufenübergreifende Projekte haben den gleichen Aufbau wie die Projekte unter «stufen».
     // { titel: "...", lp: "BG.2", status: "aktiv", text: "...", links: [ { label: "Auftrag", url: "" } ] }
     projekte: [
-      { titel: "Kartenwerkstatt – Handlettering & Stempeldruck", lp: "BG.2", status: "aktiv",
+      { titel: "Kartenwerkstatt – Handlettering & Stempeldruck", lp: "BG.2", status: "aktiv", weihnachten: true,
         text: "Gestalte persönliche Weihnachtskarten: Entwickle eigene Stempel, übe Handlettering und kombiniere Schrift, Druck und Farbe auf A6-Karten. Für alle Klassen offen.",
         anleitung: "projekte/weihnachtskarten.html", anleitungLabel: "Auftrag & Anleitungen",
         links: [ { label: "Handlettering-Generator", url: "https://handletteringlernen.de/generator/" },
@@ -511,7 +518,7 @@ const FAECHER = [
           links: [ { label: "Anleitung als PDF", url: "projekte/pdf/Scratch_Avatar_steuern.pdf", download: true },
                    { label: "Beispiel ansehen", url: "https://scratch.mit.edu/projects/1427163241/" },
                    { label: "Scratch-Editor", url: "https://scratch.mit.edu/projects/editor/" },
-                   { label: "Rätsel Scratch-Santa", url: "projekte/weihnachtsquiz-scratch-santa.html" } ] },
+                   { label: "Rätsel Scratch-Santa", url: "projekte/weihnachtsquiz-scratch-santa.html", weihnachten: true } ] },
         { titel: "Eigenes Spiel mit Scratch", lp: "MI.2.2", status: "aktiv",
           text: "Ein eigenes Hüpfspiel planen und programmieren: Die Figur springt über Hindernisse, sammelt Sterne und hat drei Leben. Mit der Zeit wird das Spiel schneller.",
           anleitung: "projekte/scratch-spiel.html", anleitungLabel: "Auftrag & Anleitung",
@@ -691,7 +698,7 @@ const FAECHER = [
           text: "Dossier mit drei Sternen: Sechszack durch Kreisteilung, Fünfzack mit konstruiertem Fünfeck und Stern im Würfel in Schrägansicht. Als Zusatz ein Achtzack mit Fadengrafik.",
           anleitung: "projekte/sterne.html", anleitungLabel: "Auftrag & Sterne",
           links: [ { label: "Dossier als PDF", url: "projekte/pdf/Sterne_konstruieren.pdf", download: true },
-                   { label: "Quiz Sternstunde", url: "projekte/weihnachtsquiz-sterne.html" } ] }
+                   { label: "Quiz Sternstunde", url: "projekte/weihnachtsquiz-sterne.html", weihnachten: true } ] }
       ] }
     ]
   }
@@ -719,16 +726,16 @@ const LEHRPERSONEN = { id: "lehrpersonen", name: "Tools für Lehrpersonen", werk
 
 // Fächerübergreifend · Reiter «Rätsel & Quiz»: gleicher Aufbau wie die Werkzeuge
 const RAETSEL_QUIZ = { id: "start", name: "Rätsel & Quiz", werkzeuge: [
-  { name: "Weihnachtsquiz Streckung", eigen: true, info: "Mathematik 3. Oberstufe · «Der Streck-Kopierer spinnt!» · 5 Fragen für den Beamer, ca. 5 Minuten, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-streckung.html" },
-  { name: "Weihnachtsquiz Handlettering", eigen: true, info: "Bildnerisches Gestalten 1. Oberstufe · «Lettering-Detektive» zur Kartenwerkstatt · Finde den Fehler: 12 Fragen für den Beamer, ca. 10 Minuten, immer kniffliger, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-handlettering.html" },
-  { name: "Weihnachtsquiz Jogginghose", eigen: true, info: "Textiles Gestalten 1. Oberstufe · «Die Nähwichtel» · Ein Kleidungsstück nähen und verschenken: 10 Fragen mit A, B, C für den Beamer, ca. 8 Minuten, mit Timer und Lösungen · Baumwolle, Arbeitsschritte, Stiche für Jersey", url: "projekte/weihnachtsquiz-jogginghose.html" },
-  { name: "Weihnachtsrätsel Scratch-Santa", eigen: true, info: "Wahlfach Informatik · «Operation Ugly Santa» · 12 Rätsel in 3 Runden mit A, B, C für den Beamer, ca. 12 Minuten, mit Timer, Lösungen und Geheimcode · Santas Laufskript, Steuern mit Pfeiltasten, Kostüme und Fehlersuche", url: "projekte/weihnachtsquiz-scratch-santa.html" },
-  { name: "Weihnachtsquiz Sterne", eigen: true, info: "Wahlfach Geometrisches Zeichnen · «Sternstunde» · Zeichentechnik und Sterne konstruieren: 15 Fragen mit A, B, C für den Beamer, ca. 12 Minuten, mit Timer und Lösungen · Fragen leicht, mittel und knifflig", url: "projekte/weihnachtsquiz-sterne.html" }
+  { name: "Weihnachtsquiz Streckung", eigen: true, weihnachten: true, info: "Mathematik 3. Oberstufe · «Der Streck-Kopierer spinnt!» · 5 Fragen für den Beamer, ca. 5 Minuten, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-streckung.html" },
+  { name: "Weihnachtsquiz Handlettering", eigen: true, weihnachten: true, info: "Bildnerisches Gestalten 1. Oberstufe · «Lettering-Detektive» zur Kartenwerkstatt · Finde den Fehler: 12 Fragen für den Beamer, ca. 10 Minuten, immer kniffliger, mit Timer und Lösungen", url: "projekte/weihnachtsquiz-handlettering.html" },
+  { name: "Weihnachtsquiz Jogginghose", eigen: true, weihnachten: true, info: "Textiles Gestalten 1. Oberstufe · «Die Nähwichtel» · Ein Kleidungsstück nähen und verschenken: 10 Fragen mit A, B, C für den Beamer, ca. 8 Minuten, mit Timer und Lösungen · Baumwolle, Arbeitsschritte, Stiche für Jersey", url: "projekte/weihnachtsquiz-jogginghose.html" },
+  { name: "Weihnachtsrätsel Scratch-Santa", eigen: true, weihnachten: true, info: "Wahlfach Informatik · «Operation Ugly Santa» · 12 Rätsel in 3 Runden mit A, B, C für den Beamer, ca. 12 Minuten, mit Timer, Lösungen und Geheimcode · Santas Laufskript, Steuern mit Pfeiltasten, Kostüme und Fehlersuche", url: "projekte/weihnachtsquiz-scratch-santa.html" },
+  { name: "Weihnachtsquiz Sterne", eigen: true, weihnachten: true, info: "Wahlfach Geometrisches Zeichnen · «Sternstunde» · Zeichentechnik und Sterne konstruieren: 15 Fragen mit A, B, C für den Beamer, ca. 12 Minuten, mit Timer und Lösungen · Fragen leicht, mittel und knifflig", url: "projekte/weihnachtsquiz-sterne.html" }
 ]};
 
 // Fächerübergreifend · Reiter «Rätsel & Quiz»: Projektkarten (gleicher Aufbau wie die Projekte der Fächer), unter den Kacheln
 const RAETSEL_QUIZ_PROJEKTE = [
-  { titel: "Wunder im Advent", lp: "Weihnachten", status: "aktiv", quer: "Lesen & Quiz",
+  { titel: "Wunder im Advent", lp: "Weihnachten", status: "aktiv", weihnachten: true, quer: "Lesen & Quiz",
     text: "Weihnachtsgeschichte für 14-Jährige über Freundschaft, erste Liebe und ein Wunder im Advent, mit unserem Schulmotto «zäme starch». Rund 12 Minuten zum Vorlesen. Danach ein Beamer-Quiz mit 10 Fragen (ca. 5 Minuten): Teams schreiben ihre Antworten auf, das Siegerteam gewinnt Schokolade.",
     links: [ { label: "Geschichte als PDF", url: "projekte/pdf/Ein_Wunder_im_Advent.pdf", download: true },
              { label: "Quiz starten", url: "projekte/weihnachtsquiz-wunder-im-advent.html" } ] }
@@ -753,7 +760,11 @@ function h(tag, attrs, ...kids) {
 const VORBEREITUNG = "projekte-in-vorbereitung";
 const VORBEREITUNG_TITEL = "Projekte in Vorbereitung";
 // Sobald ein Projekt bereit ist, erscheint es mit status: "aktiv" an seinem ursprünglichen Ort.
-const sichtbareModule = module => module.filter(m => m.status !== "geplant");
+const sichtbar = x => !x.ausgeblendet && (WEIHNACHTSZEIT || !x.weihnachten);
+const sichtbareModule = module => module.filter(m => m.status !== "geplant" && sichtbar(m));
+const WEIHNACHTEN_VIEW = "weihnachtszeit";
+const WEIHNACHTEN_TITEL = "Weihnachtszeit";
+const zeigeWeihnachtsabschnitt = !WEIHNACHTSZEIT && WEIHNACHTSABSCHNITT;
 const LP_VIEW = "lehrpersonen";
 const FAECHERPROJEKTE_VIEW = "faecheruebergreifende-projekte";
 const FAECHERPROJEKTE_TITEL = "Fächerübergreifend";
@@ -762,7 +773,7 @@ const FAECHERPROJEKTE_REITER = [
   ["quiz", "Rätsel & Quiz"],
   ["dies-und-das", "Dies und das"]
 ];
-const VIEWS = ["uebersicht", VORBEREITUNG, LP_VIEW, FAECHERPROJEKTE_VIEW].concat(FAECHER.map(f => f.id));
+const VIEWS = ["uebersicht", VORBEREITUNG, LP_VIEW, FAECHERPROJEKTE_VIEW].concat(zeigeWeihnachtsabschnitt ? [WEIHNACHTEN_VIEW] : [], FAECHER.map(f => f.id));
 const state = { tab: null, pendingScroll: null, showLater: false };
 const wide = () => window.matchMedia("(min-width: 900px)").matches;
 
@@ -794,6 +805,7 @@ function projektRessourcen(m) {
 }
 
 function modulKarte(m) {
+  const links = m.links.filter(sichtbar);
   const guideId = m.ideenId ?? "anleitung-" + m.anleitung;
   const guide = m.ideen ? h("div", {
     id: guideId, class: "project-guide project-ideas", hidden: "", style: "--idea-accent: " + m.ideenFarbe
@@ -825,8 +837,8 @@ function modulKarte(m) {
     ),
     h("h3", {}, m.titel),
     h("p", {}, m.text),
-    guide || m.links.length ? h("div", { class: "links" }, guideToggle,
-      m.links.map((link, index) => linkBtn(link, guide ? index + 1 : index))) : null,
+    guide || links.length ? h("div", { class: "links" }, guideToggle,
+      links.map((link, index) => linkBtn(link, guide ? index + 1 : index))) : null,
     guide
   );
 }
@@ -908,6 +920,11 @@ function buildSide() {
     h("a", { class: "item", href: "#" + VORBEREITUNG, "data-view": VORBEREITUNG, "data-tab": "liste",
       onclick: go(VORBEREITUNG, { tab: "liste" }) }, "Übersicht öffnen")
   ));
+  if (zeigeWeihnachtsabschnitt) items.push(h("details", { "data-fach": "later", open: currentView() === WEIHNACHTEN_VIEW ? "" : null },
+    h("summary", {}, h("span", { class: "chev", "aria-hidden": "true" }, "›"), WEIHNACHTEN_TITEL),
+    h("a", { class: "item", href: "#" + WEIHNACHTEN_VIEW, "data-view": WEIHNACHTEN_VIEW, "data-tab": "liste",
+      onclick: go(WEIHNACHTEN_VIEW, { tab: "liste" }) }, "Rätsel und Aufträge")
+  ));
   tree.replaceChildren(...items);
 }
 
@@ -982,13 +999,19 @@ function vorbereitungsGruppen(fach) {
     .filter(gruppe => gruppe.module.length);
 }
 
+function weihnachtsProjekte() {
+  return FAECHER.flatMap(f => [...f.projekte, ...f.stufen.flatMap(s => s.module)])
+    .concat(RAETSEL_QUIZ_PROJEKTE).filter(m => m.weihnachten && !m.ausgeblendet);
+}
+
 function render() {
   const view = currentView();
   const fach = FAECHER.find(f => f.id === view);
   const istVorbereitung = view === VORBEREITUNG;
   const istLP = view === LP_VIEW;
+  const istWeihnachten = view === WEIHNACHTEN_VIEW;
   const istFaecherprojekt = view === FAECHERPROJEKTE_VIEW;
-  const tabs = istVorbereitung || istLP ? [] : istFaecherprojekt ? FAECHERPROJEKTE_REITER : fach
+  const tabs = istVorbereitung || istLP || istWeihnachten ? [] : istFaecherprojekt ? FAECHERPROJEKTE_REITER : fach
     ? fach.stufen.map((s, i) => ["st" + i, s.name]).concat(fach.ohneProjekte ? [] : [["projekte", "Projekte"]], [["werkzeuge", "Werkzeuge"]])
     : [["faecher", "Fächer"], ["werkzeuge", "Alle Werkzeuge"]];
   if (!tabs.some(t => t[0] === state.tab)) state.tab = tabs[0]?.[0] ?? "liste";
@@ -1004,8 +1027,8 @@ function render() {
 
   // Banner
   const hero = document.getElementById("hero");
-  hero.setAttribute("data-fach", fach ? fach.id : istVorbereitung ? "later" : istLP ? "lehrpersonen" : "start");
-  const seitentitel = fach ? fach.name : istVorbereitung ? VORBEREITUNG_TITEL
+  hero.setAttribute("data-fach", fach ? fach.id : istVorbereitung || istWeihnachten ? "later" : istLP ? "lehrpersonen" : "start");
+  const seitentitel = fach ? fach.name : istVorbereitung ? VORBEREITUNG_TITEL : istWeihnachten ? WEIHNACHTEN_TITEL
     : istLP ? LEHRPERSONEN.name : istFaecherprojekt ? FAECHERPROJEKTE_TITEL : null;
   document.getElementById("hero-title").textContent = seitentitel ?? "Lernatelier Zyklus 3";
   const crumbs = [h("a", { href: "#uebersicht" }, "Startseite")];
@@ -1021,14 +1044,23 @@ function render() {
   // Inhalt
   const panel = document.getElementById("panel");
   let out = [];
-  if (istFaecherprojekt) {
+  if (istWeihnachten) {
+    out.push(h("p", { class: "lp" }, "Rätsel und Aufträge zur Weihnachtszeit, gesammelt aus allen Fächern."));
+    out.push(h("section", { "data-fach": "start" },
+      h("h2", { class: "sec" }, h("span", { class: "dot", "aria-hidden": "true" }), "Rätsel & Quiz"),
+      toolGrid({ id: "start", werkzeuge: RAETSEL_QUIZ.werkzeuge.filter(w => w.weihnachten && !w.ausgeblendet) })));
+    out.push(h("section", { "data-fach": "start" },
+      h("h2", { class: "sec" }, h("span", { class: "dot", "aria-hidden": "true" }), "Aufträge"),
+      h("div", { class: "grid" }, weihnachtsProjekte().map(modulKarte))));
+  } else if (istFaecherprojekt) {
+    const quizTools = RAETSEL_QUIZ.werkzeuge.filter(sichtbar);
+    const quizProjekte = sichtbareModule(RAETSEL_QUIZ_PROJEKTE);
     out.push(h("p", { class: "lp" }, {
       projekte: "Hier erscheinen fächerübergreifende Projekte.",
-      quiz: RAETSEL_QUIZ.werkzeuge.length || RAETSEL_QUIZ_PROJEKTE.length ?"Rätsel und Quiz für die Klasse, zum Beispiel am Beamer." : "Hier erscheinen fächerübergreifende Rätsel und Quiz.",
+      quiz: quizTools.length || quizProjekte.length ? "Rätsel und Quiz für die Klasse, zum Beispiel am Beamer." : "Hier erscheinen fächerübergreifende Rätsel und Quiz.",
       "dies-und-das": "Hier erscheinen weitere fächerübergreifende Materialien und Ideen."
     }[state.tab]));
-    if (state.tab === "quiz" && RAETSEL_QUIZ.werkzeuge.length) out.push(toolGrid(RAETSEL_QUIZ));
-    const quizProjekte = sichtbareModule(RAETSEL_QUIZ_PROJEKTE);
+    if (state.tab === "quiz" && quizTools.length) out.push(toolGrid({ ...RAETSEL_QUIZ, werkzeuge: quizTools }));
     if (state.tab === "quiz" && quizProjekte.length) out.push(h("div", { class: "grid" }, quizProjekte.map(modulKarte)));
   } else if (istLP) {
     out.push(h("section", { "data-fach": "lehrpersonen" },

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*,*::before,*::after{box-sizing:border-box} body{margin:0} img{max-width:100%}</style>
+<title>Übungsauftrag Flexfolie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;500;600&family=Space+Grotesk:wght@500;700&family=Archivo+Black&display=swap">
+<style>
+/* Layout wie Schlüsselanhänger: jeder Schritt = Text links + Zeichnung rechts (gestapelt auf dem Handy) */
+:root{
+  --bg:#f5f6f2; --surface:#ffffff; --fg:#1f2219; --muted:#666b5c; --line:#dcdfd3;
+  --grid:#e5e8de; --accent:#6f7a55; --accent-dark:#4c5539;
+  --fabric:#3f4a63; --fabric-dark:#2c3446; --foil:#f3efe4; --carrier:rgba(150,185,205,.35); --carrier-line:#8fb0c3;
+  --paper:#efe4c8; --ok:#2c8657; --warn:#b4502c; --metal:#a3a9b3;
+  --f-display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141612; --surface:#1d201a; --fg:#eceee6; --muted:#a3a896; --line:#343829;
+  --grid:#262a20; --accent:#9aa67a; --accent-dark:#6b7650;
+  --fabric:#4a5674; --fabric-dark:#333c52; --foil:#f3efe4; --carrier:rgba(150,185,205,.25); --carrier-line:#6d8da0;
+  --paper:#8a7f63; --ok:#5cc08d; --warn:#e48a62; --metal:#7d838d; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141612; --surface:#1d201a; --fg:#eceee6; --muted:#a3a896; --line:#343829;
+  --grid:#262a20; --accent:#9aa67a; --accent-dark:#6b7650;
+  --fabric:#4a5674; --fabric-dark:#333c52; --foil:#f3efe4; --carrier:rgba(150,185,205,.25); --carrier-line:#6d8da0;
+  --paper:#8a7f63; --ok:#5cc08d; --warn:#e48a62; --metal:#7d838d; color-scheme:dark }
+
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,5vw,40px)}
+h2{font-size:21px}
+p{margin:0}
+.hero{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center}
+.hero .lead{color:var(--muted);margin-top:10px;max-width:42ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-dark);font-weight:600;margin-bottom:8px}
+:root:not([data-theme="light"]) .eyebrow{color:var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--muted);background:var(--surface)}
+
+.step{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.step.wide{grid-template-columns:1fr}
+.step > div{min-width:0}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--accent);color:#fff;font:700 15px var(--f-display);margin-bottom:10px}
+.step h2{margin-bottom:10px}
+ol.do,ul.mat{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+ol.do li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+b{font-weight:600}
+.tip{margin-top:12px;font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px}
+.warn{border-left-color:var(--warn)}
+figure{margin:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+figure svg{width:100%;height:auto;display:block;border-radius:8px;background:var(--bg)}
+figcaption{font-size:13px;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:12px 14px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.panel .k{color:var(--muted)}
+.panel .v{font-weight:600;font-variant-numeric:tabular-nums}
+.panel .head{grid-column:1/-1;font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}
+.panel .head:not(:first-child){margin-top:8px}
+
+.errors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.err h3{font-size:16px}
+.err p{font-size:14px;color:var(--muted)}
+.err .fix{color:var(--ok);font-weight:600;font-size:14px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h2{margin-bottom:12px}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ph{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:12px 14px}
+.ph h3{font-size:16px;margin-bottom:8px}
+.ph ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.ph li::marker{color:var(--c);font-weight:700}
+.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+.check li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}
+.check li::before{content:"";width:16px;height:16px;border:1.6px solid var(--accent);border-radius:3px;margin-top:3px}
+.refl{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+.refl p{font-weight:600}
+.refl div::after{content:"";display:block;height:56px;border-bottom:1px solid var(--muted);background:linear-gradient(var(--muted),var(--muted)) 0 27px/100% 1px no-repeat}
+.step a{color:inherit;font-weight:600;text-decoration-color:var(--accent)}
+
+/* SVG-Bausteine */
+.solid{fill:var(--accent)} .side{fill:var(--accent-dark)}
+.gl{stroke:var(--grid);fill:none}
+.dim{stroke:var(--muted);stroke-width:1.2;fill:none}
+.dash{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+.lbl{fill:var(--muted);font:500 12px var(--f-body)}
+.lblb{fill:var(--fg);font:600 13px var(--f-body)}
+.vt{font-family:"Archivo Black","Arial Black",Impact,sans-serif}
+.fab{fill:var(--fabric)} .fabd{fill:var(--fabric-dark)} .foil{fill:var(--foil)}
+.carrier{fill:var(--carrier);stroke:var(--carrier-line)}
+.metal{fill:var(--metal)}
+.okl{stroke:var(--ok);fill:none;stroke-width:2} .warnl{stroke:var(--warn);fill:none;stroke-width:2}
+.bed{fill:var(--surface);stroke:var(--line)}
+
+@media (max-width:720px){
+  .hero,.step,.drei,.check,.refl{grid-template-columns:1fr}
+  .step{padding:16px}
+}
+@page{ size:A4; margin:10mm }
+@media print{
+  html{zoom:.8}
+  body{padding:0;font-size:14px;line-height:1.45}
+  .wrap{max-width:none;gap:12px}
+  .hero{grid-template-columns:1fr 1.2fr;gap:18px}
+  .step{grid-template-columns:1fr 1fr;gap:18px;padding:14px 16px}
+  .step.wide{grid-template-columns:1fr}
+  .errors{grid-template-columns:repeat(3,1fr);gap:10px}
+  .err{padding:12px}
+  .card{padding:14px 16px} .drei{gap:10px}
+  .step,.card,.hero{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- Gemeinsame Formen -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" class="gl"/></pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+    <path id="star" d="M0.0 -50.0 L13.2 -18.2 L47.6 -15.5 L21.4 7.0 L29.4 40.5 L0.0 22.5 L-29.4 40.5 L-21.4 7.0 L-47.6 -15.5 L-13.2 -18.2 Z"/>
+    <path id="heart" d="M0 42 C-20 26 -48 6 -48 -16 C-48 -33 -35 -43 -22 -43 C-12 -43 -4 -37 0 -28 C4 -37 12 -43 22 -43 C35 -43 48 -33 48 -16 C48 6 20 26 0 42 Z"/>
+    <path id="smile" d="M0 -48 A48 48 0 1 0 0 48 A48 48 0 1 0 0 -48 Z M-17 -22 A6.5 9 0 1 1 -17 -4 A6.5 9 0 1 1 -17 -22 Z M17 -22 A6.5 9 0 1 1 17 -4 A6.5 9 0 1 1 17 -22 Z M-28 9 L28 9 A28 27 0 0 1 -28 9 Z" fill-rule="evenodd"/>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Übungsauftrag · Flexfolie</div>
+      <h1>Wort und Symbol auf Stoff</h1>
+      <p class="lead">Einen Namen oder ein kurzes Wort und ein Symbol aus Flexfolie plotten und auf ein Stoffstück aufbügeln. Eine Übung für alle, bevor das eigene Projekt startet.</p>
+      <div class="meta"><span class="chip">ca. 2 Lektionen</span><span class="chip">Stoff 25 × 25 cm</span><span class="chip">eine Folienfarbe</span></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 270" role="img" aria-label="Stoffstück 25 mal 25 Zentimeter mit einem Herz und dem Wort LOVE">
+        <rect width="400" height="270" fill="url(#grid)"/>
+        <rect x="70" y="14" width="220" height="220" rx="3" class="fab"/>
+        <rect x="76" y="20" width="208" height="208" rx="2" fill="none" stroke="var(--foil)" stroke-opacity=".45" stroke-dasharray="5 4"/>
+        <use href="#heart" transform="translate(180,86) scale(.72)" class="foil"/>
+        <text x="180" y="184" text-anchor="middle" class="vt foil" font-size="52" textLength="150" lengthAdjust="spacingAndGlyphs">LOVE</text>
+        <path d="M70 246 H290" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="180" y="263" text-anchor="middle" class="lblb">25 cm</text>
+        <path d="M302 14 V234" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="309" y="129" class="lblb">25 cm</text>
+        <text x="309" y="60" class="lbl">Symbol</text><path d="M306 56 L222 76" class="dim"/>
+        <text x="309" y="186" class="lbl">Wort</text><path d="M306 181 L262 172" class="dim"/>
+      </svg>
+    </figure>
+  </header>
+
+  <section class="step">
+    <div>
+      <h2>Auftrag</h2>
+      <ol class="do">
+        <li><b>Schriftzug:</b> den eigenen Namen oder ein kurzes Wort wählen, z. B. Love oder Happy.</li>
+        <li><b>Symbol:</b> ein einfaches, einfarbiges Bild wählen, z. B. <a href="flexfolie-grafik/Herz.jpg" download>Herz</a>, <a href="flexfolie-grafik/Stern.jpg" download>Stern</a> oder <a href="flexfolie-grafik/Smiley.jpg" download>Smiley</a>.</li>
+        <li>Beides in <b>einer Datei</b> gestalten, plotten und aufbügeln.</li>
+      </ol>
+      <svg viewBox="0 0 300 66" style="width:100%;max-width:300px;margin-top:12px;display:block" aria-hidden="true">
+        <use href="#heart" transform="translate(40,34) scale(.56)" class="solid"/><use href="#star" transform="translate(124,36) scale(.6)" class="solid"/><use href="#smile" transform="translate(208,33) scale(.56)" class="solid"/>
+      </svg>
+    </div>
+    <figure>
+      <div class="panel">
+        <div class="head">Vorgaben</div>
+        <span class="k">Stoff</span><span class="v">ca. 25 × 25 cm, Baumwolle, gebügelt</span>
+        <span class="k">Schriftzug</span><span class="v">15–18 cm breit</span>
+        <span class="k">Symbol</span><span class="v">6–8 cm breit</span>
+        <span class="k">Linien</span><span class="v">mindestens 2 mm dick</span>
+        <span class="k">Abstand zum Rand</span><span class="v">mindestens 3 cm</span>
+        <span class="k">Folie</span><span class="v">ca. 20 × 16 cm, gut sichtbar auf dem Stoff</span>
+      </div>
+      <figcaption>Wort und Symbol nahe zusammen auf die Folie legen. So bleibt weniger Rest übrig.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <h2>Ablauf</h2>
+    <div class="drei">
+      <div class="ph" style="--c:var(--accent)"><h3>Am Computer</h3><ol>
+        <li>Wort schreiben, kräftige Schrift wählen</li><li>Symbol laden und nachzeichnen, Bild löschen</li><li>Grössen einstellen und anordnen</li><li>Alles markieren und <b>spiegeln</b></li></ol></div>
+      <div class="ph" style="--c:var(--fabric)"><h3>Am Plotter</h3><ol start="5">
+        <li>Folie einlegen: glänzende Seite nach unten</li><li><b>Testschnitt</b>, dann schneiden</li><li>Entgittern, auch die Innenteile</li></ol></div>
+      <div class="ph" style="--c:var(--warn)"><h3>Am Stoff</h3><ol start="8">
+        <li>Stoff kurz vorpressen</li><li>Auflegen: Träger nach oben, Schrift lesbar</li><li>Backpapier darauf und aufpressen</li><li>Träger abziehen</li></ol></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Selbstkontrolle</h2>
+    <ul class="check">
+      <li>Wort und Symbol waren vor dem Schneiden gespiegelt.</li>
+      <li>Der Testschnitt war sauber.</li>
+      <li>Alle Reste und Innenteile sind entfernt.</li>
+      <li>Der Schriftzug ist lesbar und gerade.</li>
+      <li>Der Abstand zum Rand beträgt mindestens 3 cm.</li>
+      <li>Die Folie haftet überall, auch an den Ecken.</li>
+    </ul>
+    <div class="refl"><div><p>Das ist gut gelungen:</p></div><div><p>Darauf achte ich beim nächsten Mal:</p></div></div>
+  </section>
+
+</div>
+
+<script>
+if (window.parent !== window) {
+  const reportHeight = () => {
+    window.parent.postMessage({ projectGuideHeight: document.body.getBoundingClientRect().height }, "*");
+  };
+  new ResizeObserver(reportHeight).observe(document.body);
+}
+</script>
+</body>
+</html>
