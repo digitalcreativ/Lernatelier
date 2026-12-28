@@ -6,7 +6,7 @@
 <style>*,*::before,*::after{box-sizing:border-box} body{margin:0} img{max-width:100%}</style>
 <title>Schriftzug mit Flexfolie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Archivo+Black&family=Pacifico&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;500;600&family=Space+Grotesk:wght@500;700&family=Archivo+Black&display=swap">
 <style>
 /* Layout wie Schlüsselanhänger: jeder Schritt = Text links + Zeichnung rechts (gestapelt auf dem Handy) */
 :root{
@@ -77,7 +77,6 @@ figcaption{font-size:13px;color:var(--muted)}
 .lbl{fill:var(--muted);font:500 12px var(--f-body)}
 .lblb{fill:var(--fg);font:600 13px var(--f-body)}
 .vt{font-family:"Archivo Black","Arial Black",Impact,sans-serif}
-.sc{font-family:"Pacifico","Brush Script MT",cursive}
 .fab{fill:var(--fabric)} .fabd{fill:var(--fabric-dark)} .foil{fill:var(--foil)}
 .carrier{fill:var(--carrier);stroke:var(--carrier-line)}
 .metal{fill:var(--metal)}
@@ -190,25 +189,26 @@ figcaption{font-size:13px;color:var(--muted)}
   <section class="step">
     <div>
       <span class="num">2</span>
-      <h2>Den Schriftzug schreiben</h2>
+      <h2>Wort schreiben</h2>
       <ol class="do">
-        <li>Mit dem <b>Textwerkzeug</b> (T) auf die Arbeitsfläche klicken und das Wort tippen, z. B. «happy».</li>
-        <li>Eine <b>kräftige Schrift</b> wählen, z. B. Arial Black oder Impact.</li>
+        <li>Mit dem <b>Textwerkzeug</b> (T) auf die Arbeitsfläche klicken.</li>
+        <li>Das Wort tippen, z. B. «happy».</li>
         <li>Mit <b>Shift</b> an einer Ecke ziehen, bis der Schriftzug <b>20–25 cm breit</b> ist.</li>
         <li>Unten am Rand mit dem Lineal kontrollieren.</li>
       </ol>
-      <p class="tip warn">Jede Linie muss mindestens <b>2 mm dick</b> sein. Feinere Teile reissen beim Entgittern oder lösen sich in der Wäsche.</p>
     </div>
     <figure>
       <svg viewBox="0 0 340 180" role="img" aria-label="Schriftzug HAPPY mit Massangaben: 20 bis 25 Zentimeter breit, etwa 5 Zentimeter hoch">
         <rect width="340" height="180" fill="url(#grid)"/>
+        <rect x="24" y="20" width="28" height="28" rx="5" class="solid"/>
+        <text x="38" y="41" text-anchor="middle" class="vt" font-size="19" fill="#fff">T</text>
+        <text x="60" y="38" class="lbl">Textwerkzeug</text>
         <rect x="64" y="72" width="212" height="40" class="dash"/>
         <text x="170" y="108" text-anchor="middle" class="vt solid" font-size="44" textLength="200" lengthAdjust="spacingAndGlyphs">HAPPY</text>
         <path d="M64 134 H276" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
         <text x="170" y="154" text-anchor="middle" class="lblb">20–25 cm</text>
         <path d="M288 72 V112" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
         <text x="294" y="96" class="lbl">≈ 5 cm</text>
-        <text x="64" y="52" class="lbl">kräftige Schrift, Linien ≥ 2 mm</text>
       </svg>
       <figcaption>Für die Brust eines Hoodies passen 20–25 cm. Für Kindergrössen oder einen Ärmel entsprechend kleiner.</figcaption>
     </figure>
@@ -218,26 +218,25 @@ figcaption{font-size:13px;color:var(--muted)}
   <section class="step">
     <div>
       <span class="num">3</span>
-      <h2>Buchstaben verschweissen</h2>
+      <h2>Schrift wählen</h2>
       <ol class="do">
-        <li>Bei <b>Schreibschrift</b> oder Buchstaben, die sich berühren: den Text markieren.</li>
-        <li>Rechtsklick → <b>Schweissen</b>.</li>
-        <li>Jetzt ist der ganze Schriftzug <b>eine Kontur</b>. Die Linien im Inneren sind weg.</li>
+        <li>Den Text markieren und eine <b>kräftige Schrift</b> wählen, z. B. Arial Black oder Impact.</li>
+        <li>Prüfen: Jede Linie muss mindestens <b>2 mm dick</b> sein.</li>
+        <li>Die Breite nochmals kontrollieren. Sie ändert sich mit der Schrift.</li>
       </ol>
-      <p class="tip">Ohne Schweissen schneidet der Plotter auch die Linien, wo sich Buchstaben überlappen. Dann zerfällt das Wort in Stücke.</p>
+      <p class="tip warn">Feinere Teile reissen beim Entgittern oder lösen sich in der Wäsche.</p>
+      <p class="tip">Nur bei <b>Schreibschrift</b>: Berühren sich die Buchstaben, Rechtsklick → <b>Schweissen</b>.</p>
     </div>
     <figure>
-      <svg viewBox="0 0 340 180" role="img" aria-label="Vorher: Schreibschrift mit sich überschneidenden Linien. Nachher: verschweisst, nur eine Aussenkontur">
+      <svg viewBox="0 0 340 180" role="img" aria-label="Oben eine dünne Schrift mit rotem Kreuz, unten eine kräftige Schrift mit grünem Haken">
         <rect width="340" height="180" fill="url(#grid)"/>
-        <text x="80" y="100" text-anchor="middle" class="sc" font-size="32" textLength="100" lengthAdjust="spacingAndGlyphs" fill="none" stroke="var(--accent-dark)" stroke-width="1.3">happy</text>
-        <text x="85" y="150" text-anchor="middle" class="lbl">Linien überschneiden sich</text>
-        <path d="M152 50 H186" class="dim" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="169" y="36" text-anchor="middle" class="lbl">Schweissen</text>
-        <text x="260" y="100" text-anchor="middle" class="sc" font-size="32" textLength="100" lengthAdjust="spacingAndGlyphs" fill="none" stroke="var(--accent-dark)" stroke-width="3">happy</text>
-        <text x="260" y="100" text-anchor="middle" class="sc" font-size="32" textLength="100" lengthAdjust="spacingAndGlyphs" fill="var(--bg)">happy</text>
-        <text x="255" y="150" text-anchor="middle" class="lbl">eine Kontur</text>
+        <text x="142" y="66" text-anchor="middle" font-family="Inter,'Segoe UI',sans-serif" font-weight="100" font-size="44" textLength="190" lengthAdjust="spacing" fill="var(--fg)">HAPPY</text>
+        <circle cx="280" cy="50" r="13" fill="var(--warn)"/><path d="M275 45 L285 55 M285 45 L275 55" stroke="#fff" stroke-width="2.6"/>
+        <path d="M30 90 H310" stroke="var(--line)" stroke-width="1.2"/>
+        <text x="142" y="144" text-anchor="middle" class="vt solid" font-size="42" textLength="190" lengthAdjust="spacingAndGlyphs">HAPPY</text>
+        <circle cx="280" cy="128" r="13" fill="var(--ok)"/><path d="M274 128 L278.5 133 L286.5 123" stroke="#fff" stroke-width="2.6" fill="none"/>
       </svg>
-      <figcaption>Die Linie zeigt, wo das Messer schneidet.</figcaption>
+      <figcaption>Oben zu dünn, unten kräftig genug: Linien ≥ 2 mm.</figcaption>
     </figure>
   </section>
 

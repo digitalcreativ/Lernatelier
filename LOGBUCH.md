@@ -2,6 +2,9 @@
 
 ## 28.12.2026
 
+### Textiles Gestalten · Schriftzug mit Flexfolie an den Stufengang angepasst
+- Schritt 2 heisst jetzt **«Wort schreiben»**, Schritt 3 **«Schrift wählen»** (ersetzt «Buchstaben verschweissen»). Der Hinweis zum Schweissen bleibt als kurzer Tipp für Schreibschrift. PDF `projekte/pdf/Schriftzug_mit_Flexfolie.pdf` neu erzeugt (4 Seiten A4).
+
 ### Textiles Gestalten · Stufengänge Flexfolie
 - Zwei Plakate fürs Schulzimmer (A3 hoch, je 9 Schritte mit Bildern und wenig Text): **«Schriftzug aus Flexfolie»** (`projekte/pdf/Stufengang_Schriftzug_Flexfolie.pdf`) und **«Motiv aus Flexfolie»** (`projekte/pdf/Stufengang_Flexfolie.pdf`). Druckvorlagen: `projekte/flexfolie-schriftzug-stufengang-pdf.html` und `projekte/flexfolie-stufengang-pdf.html`.
 - Button **«Stufengang (A3)»** bei «Schriftzug mit Flexfolie» und «Grafik mit Flexfolie» ergänzt.
