@@ -1,5 +1,11 @@
 # Logbuch Lernatelier
 
+## 29.12.2026
+
+### Textiles Gestalten · Neue Zeichnungen bei den Flexfolie-Anleitungen
+- Bei **«Schriftzug mit Flexfolie»** und **«Grafik mit Flexfolie»** den Hoodie im Titelbild und das T-Shirt bei «Position festlegen» durch gezeichnete Kleidungsstücke ersetzt, passend zu den Arbeitsblättern und zum Plakat «Verzierung positionieren». Texte unverändert. Beide PDFs neu erzeugt (je 4 Seiten A4).
+- Ebenso auf den beiden **Stufengängen (A3)** bei den Schritten 7–9 (T-Shirt und heller Stoff), PDFs und Druckvorlagen neu erzeugt.
+
 ## 28.12.2026
 
 ### Weihnachtszeit · Rätsel und Aufträge ausgeblendet
