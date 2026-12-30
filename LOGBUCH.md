@@ -2,6 +2,9 @@
 
 ## 30.12.2026
 
+### Wahlfach Informatik · Office Academy · Excel
+- **«Office Academy · Excel»** (Kapitel 02) in der **2. Oberstufe** nach «Office Academy · Word» ergänzt. Der Knopf **«5 Challenges»** öffnet das eigenständige Tool https://digitalcreativ.github.io/Excel-Grundlagen/ in einem neuen Tab, damit der Fortschritt zuverlässig im Browser gespeichert bleibt. Dazu der Direktlink **«Easy4me · Excel»**.
+
 ### Textiles Gestalten · Flexfolie-Projekte mit dem neuen Tool verbunden
 - Bei den Projekten **«Schriftzug mit Flexfolie»** und **«Grafik mit Flexfolie»** öffnet der Knopf **«Interaktive Anleitung»** neu das Tool «Verzieren mit Flexfolie» in einem neuen Tab (`#wort` startet mit Schriftzug, `#grafik` mit Grafik). PDFs, Stufengänge und Übungsbild unverändert.
 - Es muss nur noch das eigenständige Tool gepflegt werden. Die früheren Anleitungsseiten `projekte/flexfolie-schriftzug.html` und `projekte/flexfolie-grafik.html` sind nicht mehr verlinkt, bleiben aber als Druckvorlagen für die PDFs erhalten.
