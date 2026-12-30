@@ -2,6 +2,9 @@
 
 ## 30.12.2026
 
+### Textiles Gestalten · Werkzeug «Verzieren mit Flexfolie»
+- Das eigenständige Tool **«Verzieren mit Flexfolie»** (https://digitalcreativ.github.io/verzieren-flexfolie/) als Kachel unter **Textiles Gestalten → Werkzeuge** ergänzt, nach der Gliederpuppe, als «Eigenes Tool» markiert. Es wird im Ordner `Verzieren_Flexfolie` mit eigenem Logbuch weiterentwickelt.
+
 ### Textiles Gestalten · Flexfolie interaktiv (Schriftzug und Grafik)
 - Die Anleitungen **«Schriftzug mit Flexfolie»** und **«Grafik mit Flexfolie»** zeigen neu einen Schritt nach dem anderen und nutzen dasselbe Werkzeug. Am Start wählen die Lernenden: Schriftzug oder Grafik (Stern, Herz, Smiley, Sternschnuppe), Kleidungsstück (Hoodie, Sweater, T-Shirt, Jogginghose mit Bündchen oder mit Saum, Shorts), Position sowie Folien- und Stofffarbe. Der Wechsel zwischen Schriftzug und Grafik behält Kleidungsstück und Farben.
 - Die **Positionen** entsprechen dem Plakat «Verzierung positionieren» (gleiche Nummern), dazu «Eigene Position» mit Vorder- und Rückseite. Grösse und Text bei «Position festlegen» passen sich an.
