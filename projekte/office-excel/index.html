@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Office Academy · Excel</title>
+<meta name="claude:search" content="Interaktives Lernkapitel zu Excel-Grundlagen auf Deutsch. In fünf Challenges lösen Schülerinnen und Schüler Aufgaben in einem nachgebauten Tabellenblatt und erhalten sofort Rückmeldung, dazu Quizfragen, Lernziele und Aufträge für das echte Excel. Helle Karten mit blauen, pinken und violetten Kanten. Auch: Excel-Übungen, Tabellenkalkulation, Spreadsheet-Trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Farben und Karten wie Office Academy · Word */
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#171924);--surface:light-dark(#fff,#212535);--ink:light-dark(#161c2d,#f1f4ff);--soft:light-dark(#525b70,#b6bed4);--line:light-dark(#d7deec,#41485d);--head:light-dark(#eaeef6,#2b3044);--blue:light-dark(#005b9f,#81ccff);--pink:light-dark(#a90054,#ff9bc8);--purple:light-dark(#6327af,#ceb0ff);--ok:light-dark(#0b7a43,#5fd498);--bad:light-dark(#b3261e,#ff9d94);--tip:light-dark(#eef3fb,#2b3148)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.embedded{overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:clamp(12px,4vw,32px);background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin-inline:auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0;line-height:1.1}h2{margin:0;font-size:clamp(1.2rem,3vw,1.5rem);line-height:1.25}h3{margin:0 0 .3rem;font-size:1.15rem;line-height:1.3}p{margin:.6rem 0;max-width:75ch}
+.mission{--accent:var(--blue);margin-top:1rem;padding:clamp(12px,3vw,24px);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:.65rem}
+.identity{--accent:var(--pink)}.profile{--accent:var(--purple)}
+.mission h2{color:var(--accent)}.mission a{color:var(--accent);font-weight:600}
+.btn,a.btn{display:inline-block;min-height:44px;padding:.6rem .8rem;border:1px solid var(--accent,var(--blue));border-radius:.45rem;background:none;color:var(--accent,var(--blue));text-decoration:none;font-weight:600}
+.box{margin-top:1.1rem;padding:.85rem;background:var(--bg);border:1px solid var(--line);border-radius:.5rem}
+code{font:600 .95em ui-monospace,Consolas,monospace;background:var(--head);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<header><h1>Office Academy · Excel</h1><p><strong>Kapitel 02 · Fünf Challenges und eigene Projekte</strong> · Wahlfach Informatik · 2. Oberstufe</p><p>Lerne Excel. Bring Zahlen in Ordnung. Werde zum Office-Profi.</p></header>
+<section class="mission"><h2>Auftrag</h2><p>Tabellen wurden verfälscht, Daten sind durcheinander. Repariere sie in fünf Challenges: von der ersten Zelle bis zu Formeln, die selber entscheiden. Du arbeitest direkt hier im Übungsblatt und bekommst sofort Rückmeldung. Danach planst du mit eigenen Zahlen: dein Budget, eine Gästeliste und den Einkauf für dein Fest.</p><p>Schätze dich zuerst mit dem Kompetenzplan ein: Was möchtest du üben, was kannst du mit Hilfe und was selbstständig?</p><p><a class="btn" href="Kompetenzplan/Office_Academy_Excel_Kompetenzplan.pdf" target="_blank" rel="noopener">Kompetenzplan öffnen (PDF)</a></p></section>
+<style>
+#chs,#tks{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}
+#chs button,#tks button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--blue);border-radius:.45rem;background:none;color:var(--blue)}
+#tks button{border-color:var(--line);color:var(--ink)}
+#chs [aria-current=true]{background:var(--blue);color:var(--bg);font-weight:600}#tks [aria-current=true]{border-color:var(--accent);color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--accent)}
+.d::after{content:" ✓";font-weight:700}
+.progress{padding:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:.5rem}.progress p{margin:.3rem 0 0}progress{width:100%;accent-color:var(--blue)}
+#qz summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:28px}#qz fieldset{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:.4rem;background:var(--surface)}#qz legend{font-weight:600}#qz label{display:block;padding:.4rem 0}#qz fieldset p{margin:.3rem 0 0;font-weight:600}.g{color:var(--ok)}.no{color:var(--bad)}
+</style>
+<nav id="chs" aria-label="Excel-Challenges"></nav>
+<div class="progress"><label for="pb">Fortschritt · Lernziele erreicht</label><progress id="pb" value="0"></progress><p id="prog" role="status"></p></div>
+<section class="mission" id="card"><h2 id="ct2"></h2><p id="cl2"></p>
+<details class="box" id="qz"><summary></summary><p>Wärme dein Wissen auf. Wähle pro Frage eine Antwort und prüfe danach deine Lösungen.</p><form id="qf"></form></details>
+<nav id="tks" aria-label="Aufgaben"></nav>
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;scroll-margin-top:1rem}
+@media(min-width:1080px){.work{grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:30px}}
+#intro{margin:0 0 10px}
+#steps{list-style:none;margin:0;padding:0}
+#steps li{border-top:1px solid var(--line);padding:10px 0 10px 34px;position:relative}
+#steps li::before{content:"";position:absolute;left:0;top:12px;width:22px;height:22px;border:2px solid var(--soft);border-radius:50%}
+#steps li.ok::before{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--bg);font-weight:800;font-size:15px;line-height:19px;text-align:center}
+#steps li.now{font-weight:600}#steps li.now .x{font-weight:400}
+.hb{border:0;background:none;color:var(--accent);text-decoration:underline;min-height:32px;padding:2px 14px 2px 0;font-size:15px;font-weight:600}
+.x{background:var(--tip);padding:8px 12px;border-radius:8px;margin-top:6px;font-size:15px}
+.why{color:var(--bad);font-size:15px;font-weight:600;margin-top:4px}
+#win{background:var(--ok);color:var(--bg);border-radius:.5rem;padding:14px 16px;margin-bottom:14px}
+#win b{font-size:20px;display:block}#win button{margin-top:8px;background:var(--bg);color:var(--ink);border:0}
+#tool{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}#tool div{display:flex;gap:2px}
+#tool button{min-width:40px;height:40px;padding:0 9px;border:1px solid var(--line);background:var(--surface);border-radius:6px;font-size:14px}
+#tool button:hover{background:var(--head)}
+#tool .sw::before{content:"";display:block;width:20px;height:20px;border-radius:4px;border:1px solid var(--line);background:var(--c)}
+#fx{display:flex;border:1px solid var(--line)}
+#nm{flex:0 0 84px;display:grid;place-items:center;border-right:1px solid var(--line);font-weight:600;font-size:15px}
+#fx span{padding:8px;font-style:italic;color:var(--soft)}
+#fb{flex:1;border:0;background:none;height:42px;font:16px ui-monospace,Consolas,monospace;padding:0 8px}
+#msg{min-height:30px;padding:4px 0;font-size:15px;color:var(--bad);font-weight:600}
+#gw{overflow-x:auto;border:1px solid var(--line)}
+#g{position:relative;width:max-content;min-width:100%;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+#g table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%}
+#g th{background:var(--head);font-weight:400;font-size:14px;height:28px;border:solid var(--line);border-width:0 1px 1px 0;padding:0;cursor:pointer}
+#g th.on{background:var(--blue);color:var(--surface);font-weight:600}
+#g td{height:28px;border:solid var(--line);border-width:0 1px 1px 0;padding:0 6px;white-space:nowrap;font-size:15px;line-height:20px;touch-action:none;cursor:cell}
+#g td.n{text-align:right;font-variant-numeric:tabular-nums}#g td.e{text-align:center;color:var(--bad)}
+#g td.y{background:light-dark(#ffe58a,#6b5600)}#g td.u{background:light-dark(#cfe0ff,#24407f)}#g td.o{background:light-dark(#ffd3bd,#7a3a1c)}
+#sb,#fl,#cl{position:absolute;pointer-events:none;border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent)}
+#fl{border-style:dashed;background:none}#cl{border:2px dashed var(--ink);background:none}
+#fh{position:absolute;width:12px;height:12px;background:var(--blue);border:2px solid var(--surface);cursor:crosshair;touch-action:none;margin:-6px 0 0 -6px}#fh::after{content:"";position:absolute;inset:-9px}
+#ce{position:absolute;border:2px solid var(--blue);background:var(--surface);padding:0 4px;font:16px ui-monospace,Consolas,monospace;z-index:3;outline:none}
+#chart{border:1px solid var(--line);margin-top:14px;padding:12px}
+#chart .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#ct{flex:1 1 200px;height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 10px;font-weight:600}
+#chart svg{display:block;width:100%;max-width:620px;margin:8px auto 0}#chart text{fill:var(--ink);font-size:13px}
+.lt{border:1px solid var(--line);background:none;border-radius:6px;min-height:44px;padding:0 14px}
+
+.checklist{list-style:none;padding:0;margin:.35rem 0 .8rem}.checklist li{padding:.2rem 0 .2rem 1.7rem;position:relative}.checklist li::before{content:"";position:absolute;left:0;top:.55rem;width:15px;height:15px;border:2px solid var(--soft);border-radius:3px}.checklist li.k::before{content:"✓";border-color:var(--ok);background:var(--ok);color:var(--bg);font-size:12px;line-height:11px;font-weight:800;text-align:center}
+</style>
+<div class="work" id="work"><section aria-label="Aufgabe">
+<div id="win" role="status" hidden><b></b><span></span><br><button class="btn" id="next">Nächste Aufgabe</button></div>
+<h3 id="tt"></h3><p id="intro"></p><ol id="steps"></ol></section>
+<section aria-label="Tabellenblatt">
+<div id="tool"></div>
+<div id="fx"><div id="nm"></div><span aria-hidden="true">fx</span><input id="fb" aria-label="Bearbeitungsleiste" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div id="msg" role="status"></div>
+<div id="gw"><div id="g" tabindex="0" role="application" aria-label="Tabellenblatt. Mit Pfeiltasten bewegen, tippen zum Schreiben."><table></table><div id="cl" hidden></div><div id="sb"></div><div id="fl" hidden></div><div id="fh" title="Ausfüllkästchen: ziehen zum Ausfüllen"></div><input id="ce" hidden aria-label="Zelle bearbeiten" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+<div id="chart" hidden><div class="r"><input id="ct" placeholder="Diagrammtitel eingeben" aria-label="Diagrammtitel"><button class="lt" id="cx">Diagramm löschen</button></div><div id="cs"></div></div>
+<p><button class="lt" id="reset">Blatt zurücksetzen</button></p>
+</section></div>
+<div class="box"><h3>Lernziele</h3><ul class="checklist" id="goals"></ul><p><strong>Zum Prüfen:</strong> <span id="zp"></span></p><p id="lzl"><a class="btn" target="_blank" rel="noopener"></a></p></div>
+<div class="box"><h3>Jetzt direkt in Excel ausprobieren</h3><p id="ext"></p></div>
+<div class="box" id="stb"><h3>Selbsttest</h3><p>Löse sechs Aufgaben im echten Excel. Die Datei zeigt dir, was schon stimmt.</p><p><a class="btn" download></a></p></div>
+</section>
+<style>#who{width:min(100%,320px);height:44px;border:1px solid var(--soft);border-radius:.4rem;background:none;padding:0 10px;display:block;margin:.3rem 0 .8rem}#res{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:.5rem;font:15px/1.5 system-ui,sans-serif;margin:0 0 .8rem;overflow-wrap:anywhere}</style>
+<section class="mission profile"><h2>Mein Ergebnis</h2><p>Kopiere dein Ergebnis und schicke es deiner Lehrperson.</p><label for="who">Dein Vorname</label><input id="who" autocomplete="off"><pre id="res"></pre><button class="btn" id="copy">Ergebnis kopieren</button>
+<p><strong>Reflexion:</strong> Welche Excel-Funktion hilft dir im Alltag besonders? Was möchtest du bei der nächsten Tabelle bewusst einsetzen?</p><p>Dein Fortschritt wird nur in diesem Browser gespeichert. Namen und Zahlen in den Aufgaben sind erfunden.</p></section>
+<section class="mission"><h2>Excel üben · Werkzeuge</h2><p><a class="btn" href="https://www.easy4me.info/microsoft-office/modul-4/" target="_blank" rel="noopener">Easy4me · Excel öffnen</a></p><p>Lernpfad, praktische Übungen und Quiz für Excel.</p></section>
+</div>
+<script id="engine">
+/* ---------- Rechenkern: Zellen, Formeln (deutsche Funktionsnamen), Zahlenformate ---------- */
+const COLS=7,ROWS=14;
+const key=(r,c)=>String.fromCharCode(65+c)+(r+1);
+const rc=k=>{const m=/([A-Z])\$?(\d+)/.exec(k);return[m[2]-1,m[1].charCodeAt(0)-65]};
+const span=s=>{const[a,b=a]=s.split(':').map(rc),o=[];for(let r=Math.min(a[0],b[0]);r<=Math.max(a[0],b[0]);r++)for(let c=Math.min(a[1],b[1]);c<=Math.max(a[1],b[1]);c++)o.push(key(r,c));return o};
+class XE extends Error{constructor(c){super(c);this.c=c}}
+const NUM=/^[-+]?(\d[\d'’]*)?(\.\d+|\d\.?)$/;
+function lit(s){s=(s??'').trim();if(s==='')return null;const p=s.endsWith('%'),t=(p?s.slice(0,-1):s).trim();if(NUM.test(t)){const n=+t.replace(/['’]/g,'');return p?n/100:n}return s}
+const EN={SUM:'SUMME',AVERAGE:'MITTELWERT',COUNT:'ANZAHL',IF:'WENN',ROUND:'RUNDEN',COUNTIF:'ZÄHLENWENN',COUNTA:'ANZAHL2'};
+function toks(s){const o=[],re=/\s*(?:(\d+(?:\.\d+)?|\.\d+)|"([^"]*)"|(\$?[A-Za-z]\$?\d+)(?![\wÄÖÜäöü(])|([A-Za-zÄÖÜäöü][\wÄÖÜäöü.]*)|(<=|>=|<>|[-+*\/^&%()=<>;:]))/y;
+ s=s.trimEnd();let i=0;while(i<s.length){re.lastIndex=i;const m=re.exec(s);if(!m)throw new XE('#FORMEL');i=re.lastIndex;
+ o.push(m[1]!=null?{n:+m[1]}:m[2]!=null?{s:m[2]}:m[3]?{r:m[3].toUpperCase().replace(/\$/g,'')}:m[4]?{f:m[4].toUpperCase()}:{o:m[5]})}return o}
+function calc(cells,ov={}){const memo={},busy={};
+ const get=k=>{if(k in memo){if(memo[k]instanceof XE)throw memo[k];return memo[k]}
+  if(busy[k])throw new XE('#ZIRKEL');busy[k]=1;
+  try{const raw=k in ov?String(ov[k]):cells[k]?.v;let v=raw?.[0]==='='?run(raw.slice(1)):lit(raw);if(Array.isArray(v))throw new XE('#WERT!');return memo[k]=v??(raw?.[0]==='='?0:null)}
+  catch(e){const x=e instanceof XE?e:new XE('#FORMEL');memo[k]=x;throw x}finally{busy[k]=0}};
+ const num=v=>{if(Array.isArray(v))throw new XE('#WERT!');if(v==null)return 0;if(typeof v==='boolean')return+v;if(typeof v==='string'){const n=lit(v);if(typeof n!=='number')throw new XE('#WERT!');return n}return v};
+ function run(src){const t=toks(src);let i=0;const is=o=>t[i]?.o===o,eat=o=>is(o)&&++i;
+  const cmp=()=>{let a=cat();while(['=','<','>','<=','>=','<>'].includes(t[i]?.o)){const o=t[i++].o;let b=cat();const x=a??(typeof b==='string'?'':0),y=b??(typeof a==='string'?'':0),p=typeof x==='string'?x.toLowerCase():x,q=typeof y==='string'?y.toLowerCase():y;
+    const R=v=>typeof v==='string'?1:typeof v==='boolean'?2:0,d=R(p)-R(q)||(p<q?-1:p>q?1:0);a=o==='='?d===0:o==='<>'?d!==0:o==='<'?d<0:o==='>'?d>0:o==='<='?d<=0:d>=0}return a};
+  const cat=()=>{let a=add();while(eat('&'))a=String(a??'')+String(add()??'');return a};
+  const add=()=>{let a=mul();for(;;){if(eat('+'))a=num(a)+num(mul());else if(eat('-'))a=num(a)-num(mul());else return a}};
+  const mul=()=>{let a=pow();for(;;){if(eat('*'))a=num(a)*num(pow());else if(eat('/')){const b=num(pow());a=num(a);if(b===0)throw new XE('#DIV/0!');a/=b}else return a}};
+  const pow=()=>{let a=un();while(eat('^'))a=num(a)**num(un());return a};
+  const un=()=>{if(eat('-'))return-num(un());if(eat('+'))return un();let a=at();while(eat('%'))a=num(a)/100;return a};
+  const at=()=>{const x=t[i++];if(!x)throw new XE('#FORMEL');if('n'in x)return x.n;if('s'in x)return x.s;
+   if(x.r){if(is(':')){const b=t[++i];i++;if(!b?.r)throw new XE('#FORMEL');chk(x.r);chk(b.r);return span(x.r+':'+b.r).map(get)}chk(x.r);return get(x.r)}
+   if(x.f){if(!is('(')){if(x.f==='WAHR')return true;if(x.f==='FALSCH')return false;throw new XE('#NAME?')}i++;const a=[],th=[];
+    if(!is(')'))do{const s=i;if(x.f==='WENN'){try{a.push(cmp())}catch(e){if(e.c==='#FORMEL')throw e;a.push(e);let d=0;i=s;while(i<t.length&&!(d===0&&(is(';')||is(')')))){if(is('('))d++;if(is(')'))d--;i++}}}else a.push(cmp())}while(eat(';'));
+    if(!eat(')')&&i<t.length)throw new XE('#FORMEL');return fn(x.f,a)}
+   if(x.o==='('){const v=cmp();if(!eat(')')&&i<t.length)throw new XE('#FORMEL');return v}throw new XE('#FORMEL')};
+  const v=cmp();if(i<t.length)throw new XE('#FORMEL');return v}
+ const chk=k=>{const[r,c]=rc(k);if(r<0||r>=ROWS||c>=COLS)throw new XE('#BEZUG!')};
+ function fn(f,a){const ns=()=>a.flatMap(v=>Array.isArray(v)?v.filter(x=>typeof x==='number'):[num(v)]);let n;
+  switch(f){case'SUMME':return ns().reduce((x,y)=>x+y,0);
+  case'MITTELWERT':n=ns();if(!n.length)throw new XE('#DIV/0!');return n.reduce((x,y)=>x+y,0)/n.length;
+  case'MIN':n=ns();return n.length?Math.min(...n):0;case'MAX':n=ns();return n.length?Math.max(...n):0;
+  case'ANZAHL':return a.flat().filter(x=>typeof x==='number').length;case'ANZAHL2':return a.flat().filter(x=>x!=null).length;
+  case'RUNDEN':{const p=10**num(a[1]??0),v=num(a[0]);return Math.sign(v)*Math.round(Math.abs(v)*p+1e-9)/p}
+  case'WENN':{if(a[0]instanceof XE)throw a[0];if(typeof a[0]==='string'||a.length<2)throw new XE('#WERT!');const r=a[0]?a[1]:a.length>2?a[2]:false;if(r instanceof XE)throw r;return r}
+  case'ZÄHLENWENN':{const m=/^(<=|>=|<>|=|<|>)?(.*)$/.exec(String(a[1]??'')),q=lit(m[2]);return[a[0]].flat().filter(x=>{if(typeof x!==typeof q)return m[1]==='<>';const p=typeof x==='string'?x.toLowerCase():x,z=typeof q==='string'?q.toLowerCase():q;return m[1]==='<'?p<z:m[1]==='>'?p>z:m[1]==='<='?p<=z:m[1]==='>='?p>=z:m[1]==='<>'?p!==z:p===z}).length}}
+  throw new XE('#NAME?')}
+ return k=>{try{return get(k)}catch(e){return e}}}
+const grp=(v,d)=>{const[a,b]=Math.abs(v).toFixed(d).split('.');return(v<0&&+v.toFixed(d)!==0?'-':'')+a.replace(/\B(?=(\d{3})+$)/g,"'")+(b?'.'+b:'')};
+function show(v,c={}){if(v instanceof XE)return v.c==='#FORMEL'?'Formel?':v.c;if(v==null)return'';if(v===true)return'WAHR';if(v===false)return'FALSCH';if(typeof v==='string')return v;
+ if(c.nf==='chf')return'CHF '+grp(v,c.d??2);if(c.nf==='pct')return grp(v*100,c.d??0)+'%';if(c.d!=null)return grp(v,c.d);return String(+v.toPrecision(10))}
+const shift=(f,dr,dc)=>f[0]!=='='?f:f.split(/("[^"]*")/).map((p,i)=>i%2?p:p.replace(/(\$?)\b([A-Za-z])(\$?)(\d+)\b(?!\()/g,(m,a,c,b,r)=>{const C=a?c.toUpperCase().charCodeAt(0)-65:c.toUpperCase().charCodeAt(0)-65+dc,R=b?+r:+r+dr;return C<0||C>25||R<1?'#BEZUG!':a+String.fromCharCode(65+C)+b+R})).join('');
+const LISTS=[['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],['Mo','Di','Mi','Do','Fr','Sa','So'],['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],['Jan','Feb','Mrz','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']];
+/* src: Rohwerte in Ziehrichtung, n: Anzahl neue Zellen. Formeln verschiebt der Aufrufer. */
+function series(src,n){const L=src.length,at=i=>src[i%L]??'',out=[],nums=src.map(lit);
+ const all=nums.every(x=>typeof x==='number');const pct=src.some(s=>String(s).endsWith('%'));
+ for(let i=0;i<n;i++){let v=at(i);if(v[0]==='='){out.push(v);continue}
+  if(all){if(L>1){const st=(nums[L-1]-nums[0])/(L-1),x=+(nums[L-1]+st*(i+1)).toPrecision(12);v=pct?+(x*100).toPrecision(10)+'%':String(x)}}
+  else{const li=LISTS.find(l=>src.every(s=>l.some(e=>e.toLowerCase()===String(s).trim().toLowerCase())));let m;
+   if(li){const ix=src.map(s=>li.findIndex(e=>e.toLowerCase()===String(s).trim().toLowerCase())),st=L>1?ix[1]-ix[0]:1;v=li[(((ix[L-1]+st*(i+1))%li.length)+li.length)%li.length]}
+   else if((m=/^(\d\d?)\.(\d\d?)\.(\d{4})$/.exec(v))){const e=/^(\d\d?)\.(\d\d?)\.(\d{4})$/.exec(src[L-1])||m,d=new Date(Date.UTC(+e[3],e[2]-1,+e[1]+i+1));v=[d.getUTCDate(),d.getUTCMonth()+1].map(x=>String(x).padStart(2,'0')).join('.')+'.'+d.getUTCFullYear()}
+   else if((m=/^(.*\D)(\d+)$/.exec(v))){v=m[1]+(+m[2]+L*(Math.floor(i/L)+1))}}
+  out.push(v)}return out}
+const upF=s=>s[0]!=='='?s:s.split(/("[^"]*")/).map((p,i)=>i%2?p:p.toUpperCase()).join('');
+</script>
+<script id="tasks">
+/* ---------- Aufgaben ----------
+ g: Zeilen ab A1, Spalten mit | getrennt. b: fett, y: gelb, chf/pct: Zahlenformat, w: Spaltenbreiten
+ Schritt: t Auftrag, h Tipp, s Lösung, ok(C) Prüfung, why(C) Rückmeldung bei Fehler */
+const same=(a,b)=>typeof b==='number'?typeof a==='number'&&Math.abs(a-b)<1e-6:String(a??'').trim().toLowerCase()===String(b).toLowerCase();
+const SEL=(t,r,h)=>({t,h,s:`Markiere <code>${r}</code>.`,ok:C=>C.sel===r});
+const VAL=(t,o,h,s)=>({t,h,s,ok:C=>Object.entries(o).every(([k,v])=>same(C.val(k),v)),why:C=>{for(const[k,v]of Object.entries(o)){const x=C.raw(k).trim();if(typeof v==='number'&&x&&typeof lit(x)==='string'&&x[0]!=='='){if(/^\d+,\d+$/.test(x))return`${k}: In der Schweizer Einstellung schreibt Excel Kommazahlen mit einem Punkt, also 1.80.`;if(/\d/.test(x))return`${k}: Schreibe nur die Zahl, ohne Fr. oder andere Wörter.`}}}});
+/* F: Formeln werden mit veränderten Testzahlen geprüft. Abgetippte Resultate fallen so auf. test(k,zeile)->[[Testwerte,Erwartet],...] */
+const F=(t,ks,h,s,test,o={})=>{ks=span(ks);const bad=C=>ks.find(k=>!(C.raw(k)[0]==='='&&(!o.fn||C.raw(k).toUpperCase().includes(o.fn+'('))&&test(k,rc(k)[0]+1).every(([ov,e])=>same(C.with(ov)(k),e))));
+ return{t,h,s,ok:C=>!bad(C),why:C=>{const k=bad(C);if(!k)return;const r=C.raw(k).trim(),v=C.val(k);if(!r)return;
+  if(r[0]!=='='){if(/^[A-Za-zÄÖÜäöü]*\(?\$?[A-Za-z]\$?\d.*[-+*\/:x()]/i.test(r))return`${k}: Am Anfang fehlt das Gleichheitszeichen =`;return typeof lit(r)==='number'?`${k}: Hier steht eine getippte Zahl. Excel soll selber rechnen. Beginne mit =`:`${k}: Hier gehört eine Formel hin. Beginne mit =`}
+  if(v instanceof XE)return`${k}: `+errText(v.c,r);
+  if(!/[A-Z]\$?\d/i.test(r))return`${k}: Benutze Zelladressen wie B4 statt getippter Zahlen. Dann rechnet Excel bei Änderungen neu.`;
+  if(o.fn&&!r.toUpperCase().includes(o.fn+'('))return`${k}: Löse es hier mit der Funktion ${o.fn}.`;
+  return`${k}: `+(o.w||'Die Formel rechnet, aber noch nicht mit den richtigen Zellen oder Rechenzeichen.')}}};
+const FMT=(t,ks,p,h,s)=>({t,h,s,ok:C=>ks.split(',').flatMap(span).every(k=>p(C.cell(k)))});
+const CH=(t,ty,lab,h,s)=>({t,h,s,ok:C=>C.chart?.type===ty&&C.cd&&C.cd.labels.join('|')===lab&&C.cd.series.length===1,why:C=>{if(!C.chart)return;if(C.chart.type!==ty)return'Das ist noch die falsche Diagrammart.';return'Das Diagramm zeigt noch nicht genau die richtigen Daten. Lösche es, markiere nochmals und versuche es erneut.'}});
+/* OWN: eigene Einträge. t Text, n Zahl ab 0, g Zahl grösser als 0, p Postleitzahl, j ja/nein */
+const OWNT={t:[v=>typeof v==='string'&&v.trim().length>1,'Schreibe hier einen Text.'],n:[v=>typeof v==='number'&&v>=0,'Schreibe nur die Zahl, mit Punkt statt Komma und ohne Fr.'],g:[v=>typeof v==='number'&&v>0,'Schreibe nur eine Zahl, die grösser als 0 ist, mit Punkt statt Komma und ohne Fr.'],p:[v=>Number.isInteger(v)&&v>=1000&&v<=9999,'Eine Schweizer Postleitzahl hat vier Ziffern.'],j:[v=>/^(ja|nein)$/i.test(String(v??'').trim()),'Schreibe ja oder nein.']};
+const OWN=(t,o,h,s)=>{const bad=(C,skip)=>{for(const[r,y]of Object.entries(o))for(const k of span(r))if(!(skip&&!C.raw(k).trim())&&!OWNT[y][0](C.val(k)))return k+': '+OWNT[y][1]};return{t,h,s,ok:C=>!bad(C),why:C=>bad(C,1)}};
+const TI=()=>({t:'Gib dem Diagramm einen passenden Titel.',h:'Über dem Diagramm ist ein Feld für den Titel.',s:'Schreibe zum Beispiel das Thema der Tabelle in das Titelfeld.',ok:C=>(C.chart?.title||'').trim().length>3});
+function errText(c,r=''){const en=Object.keys(EN).find(e=>new RegExp('\\b'+e+'\\(','i').test(r));
+ return{'#NAME?':/[A-Z]\d+\s*x\s*[A-Z]?\d/i.test(r)?'Mal schreibst du in Excel mit dem Stern *.':en?`${en} ist Englisch. Auf Deutsch heisst die Funktion ${EN[en]}.`:'#NAME? bedeutet: Excel kennt ein Wort in deiner Formel nicht. Prüfe die Schreibweise.','#DIV/0!':'#DIV/0! bedeutet: Du teilst durch null oder durch eine leere Zelle.','#WERT!':'#WERT! bedeutet: Du rechnest mit Text statt mit Zahlen. Prüfe die Zelladressen.','#BEZUG!':'#BEZUG! bedeutet: Die Formel zeigt auf eine Zelle, die es nicht gibt.','#ZIRKEL':'Die Formel zählt sich selber mit. Prüfe den Bereich.'}[c]||(/\dx|x\d|[:×÷]\s*\d+\s*$/i.test(r)&&!/[A-Z]\d+:[A-Z]\d+/i.test(r)?'Für Mal brauchst du * und für Geteilt / .':/,/.test(r)?'In der Formel steht ein Komma. Zwischen Teilen steht ein Strichpunkt ; und in Zahlen ein Punkt.':'Excel versteht die Formel nicht. Prüfe Rechenzeichen und Klammern.')}
+
+/* Challenges. c: Farbe der Karte ("", identity, profile), q: Basics-Check [Frage, Antworten, richtige Nummer ab 0] */
+const CHAPS=[
+{n:"Zellen und Eingaben",c:"",l:"Die Datenbank der Office Academy ist durcheinander. Finde die richtigen Zellen und bringe erste Tabellen in Ordnung.",z:"Findest du jede Zelle über ihre Adresse? Steht pro Zelle nur eine Angabe?",ex:"Öffne Excel und starte eine leere Arbeitsmappe. Schau links oben auf das Namenfeld: Es zeigt dir immer, in welcher Zelle du bist. Tippe deinen Stundenplan vom Montag und Dienstag ab. Kopiere alle Fächer, die mehrmals vorkommen, statt sie neu zu schreiben. Speichere die Datei.",
+q:[["Was bedeutet die Adresse C5?", ["Spalte 5, Zeile C", "Spalte C, Zeile 5", "Tabellenblatt C, Seite 5"], 1],
+["Wie bestätigst du eine Eingabe?", ["Mit Enter", "Mit der Leertaste", "Mit Esc"], 0],
+["Du willst nur einen Buchstaben in einer Zelle korrigieren. Was ist am schnellsten?", ["Die ganze Zeile löschen", "Eine neue Datei beginnen", "Doppelklick auf die Zelle"], 2],
+["Was passiert beim Ausschneiden und Einfügen?", ["Der Inhalt steht danach doppelt da", "Der Inhalt wechselt den Ort", "Der Inhalt wird sortiert"], 1],
+["Wie schreibst du einen Preis, mit dem Excel rechnen kann?", ["2.50", "2.50 Franken", "zwei fünfzig"], 0]],tasks:[
+ {z:"Zellen, Zeilen und Spalten finden",id:'zellen-finden',n:'Zellen finden',seq:1,i:'Spalten haben Buchstaben, Zeilen haben Zahlen. Zusammen ergeben sie die Adresse einer Zelle. B3 ist also Spalte B, Zeile 3.',g:[],st:[
+  SEL('Klicke auf die Zelle B3.','B3','Suche oben den Buchstaben B und links die Zahl 3.'),SEL('Klicke auf die Zelle E7.','E7','Spalte E, Zeile 7.'),
+  SEL('Markiere den Bereich B2 bis B5.','B2:B5','Klicke auf B2, halte die Maustaste gedrückt und ziehe bis B5.'),SEL('Markiere den Bereich C3 bis E6.','C3:E6','Ziehe schräg von C3 nach unten rechts bis E6.'),
+  SEL('Markiere die ganze Zeile 4.','A4:G4','Klicke links auf die Zahl 4.'),SEL('Markiere die ganze Spalte C.','C1:C14','Klicke oben auf den Buchstaben C.')]},
+ {z:"Daten eingeben, korrigieren und löschen",id:'gaesteliste',n:'Gästeliste',i:'Du planst ein Geburtstagsfest. In der Gästeliste stimmt noch nicht alles. Klicke eine Zelle an und schreibe los. Mit Enter bestätigst du. Kommazahlen schreibst du mit einem Punkt.',g:['Gästeliste Geburtstagsfest','','Name|Strasse|PLZ|Ort','Lina|Seeweg 4|6300|Zug','Noah|Schuhlweg 12|6340|Baar','|Bergstrasse 7|6330|Cham','Tim|Dorfplatz 3||Zug','Falscher Text','','Torte|'],b:['A1','A3:D3'],w:[110,140,80,100],st:[
+  VAL('In A6 fehlt der Name. Schreibe Elira.',{A6:'Elira'},'Klicke auf A6, tippe den Namen und drücke Enter.','In A6 steht <code>Elira</code>.'),
+  VAL('Tim wohnt in Zug. Schreibe in C7 die Postleitzahl 6300.',{C7:6300},'Klicke auf C7 und tippe die Zahl.','In C7 steht <code>6300</code>.'),
+  VAL('In B5 ist ein Schreibfehler. Korrigiere ihn zu Schulweg 12.',{B5:'Schulweg 12'},'Mit einem Doppelklick kannst du den Text in der Zelle ändern.','In B5 steht <code>Schulweg 12</code>.'),
+  VAL('Lösche den Text in A8.',{A8:''},'Klicke auf A8 und drücke die Taste Delete.','A8 ist leer.'),
+  VAL('Die Torte kostet 24.50 Franken. Schreibe nur die Zahl in B10.',{B10:24.5},'Schreibe die Zahl mit einem Punkt und ohne Fr., damit Excel damit rechnen kann.','In B10 steht <code>24.50</code>.')]},
+ {z:"Zellen kopieren und verschieben",id:'stundenplan',n:'Stundenplan',i:'Kopieren: Das Original bleibt stehen. Ausschneiden: Das Original verschwindet und taucht am neuen Ort auf.',g:['Zeit|Montag|Dienstag|Mittwoch','07:30|Mathe|Deutsch|','08:20|Deutsch||','09:15|Sport||','10:15||Mathe|','||||||','|||||Englisch'],b:['A1:D1','A2:A5'],st:[
+  {...VAL('Mittwoch um 07:30 ist auch Mathe. Kopiere Mathe von B2 nach D2.',{B2:'Mathe',D2:'Mathe'},'Klicke auf B2 und drücke Ctrl + C. Klicke auf D2 und drücke Ctrl + V.','In B2 und in D2 steht <code>Mathe</code>.')},
+  VAL('Englisch steht am falschen Ort. Verschiebe es von F7 nach C3.',{F7:'',C3:'Englisch'},'Ausschneiden geht mit Ctrl + X, einfügen mit Ctrl + V.','F7 ist leer, in C3 steht <code>Englisch</code>.'),
+  VAL('Kopiere Deutsch und Sport zusammen von B3:B4 nach D3:D4.',{B3:'Deutsch',B4:'Sport',D3:'Deutsch',D4:'Sport'},'Markiere zuerst beide Zellen B3 und B4. Zum Einfügen reicht ein Klick auf D3.','In D3 steht <code>Deutsch</code>, in D4 <code>Sport</code>.')]}]},
+{n:"Ausfüllen und Formeln",c:"identity",l:"Bei vielen Tabellen fehlen Daten und Resultate. Lass Excel ausfüllen und rechnen, statt alles von Hand zu tippen.",z:"Beginnt jede Formel mit =? Ändert sich das Resultat, wenn du eine Zahl änderst?",ex:"Mache eine Einkaufsliste mit Artikel, Preis und Anzahl. Berechne den Betrag für die erste Zeile mit einer Formel und ziehe sie nach unten. Ändere dann einen Preis und beobachte das Resultat.",
+q:[["Womit beginnt jede Formel?", ["Mit einer Klammer", "Mit einem Doppelpunkt", "Mit einem Gleichheitszeichen"], 2],
+["Welches Zeichen steht in Excel für Mal?", ["*", "x", "·"], 0],
+["Wo findest du das Ausfüllkästchen?", ["Oben links im Blatt", "Unten rechts an der markierten Zelle", "Im Menü Datei"], 1],
+["Warum schreibst du =A2+B2 statt =24+6?", ["Es sieht schöner aus", "Excel kann keine Zahlen addieren", "Das Resultat passt sich an, wenn sich A2 oder B2 ändert"], 2],
+["Was ergibt =2+3*4?", ["14", "20", "24"], 0]],tasks:[
+ {z:"Wochentage und Reihen automatisch ausfüllen",id:'aemtliplan',n:'Ämtliplan',i:'Unten rechts an der markierten Zelle ist ein kleines Quadrat, das Ausfüllkästchen. Ziehe daran, und Excel setzt die Reihe fort.',g:['Ämtli|Montag','Woche 1'],b:['A1:G1'],st:[
+  VAL('Fülle die Wochentage bis Freitag aus, also B1 bis F1.',{B1:'Montag',C1:'Dienstag',D1:'Mittwoch',E1:'Donnerstag',F1:'Freitag',G1:''},'Klicke auf B1. Ziehe das Quadrat nach rechts bis F1.','B1 bis F1: Montag, Dienstag, Mittwoch, Donnerstag, Freitag.'),
+  VAL('Fülle die Wochen bis Woche 6 aus, also A2 bis A7.',{A2:'Woche 1',A3:'Woche 2',A4:'Woche 3',A5:'Woche 4',A6:'Woche 5',A7:'Woche 6',A8:''},'Klicke auf A2. Ziehe das Quadrat nach unten bis A7.','In A7 steht am Schluss <code>Woche 6</code>.')]},
+ {z:"Zahlenreihen automatisch fortsetzen",id:'zahlenreihen',n:'Zahlenreihen',i:'Bei Zahlen braucht Excel zwei Startwerte. Erst dann erkennt es den Abstand. Markiere also beide Zellen und ziehe dann.',g:['Nummer|5er-Reihe|Rückwärts','1|5|100','2|10|90'],b:['A1:C1'],w:[92,100,100],st:[
+  VAL('Setze die Nummern bis 10 fort (A2 bis A11).',Object.fromEntries([...Array(10)].map((_,i)=>['A'+(i+2),i+1])),'Markiere A2 und A3 zusammen. Ziehe dann das Quadrat bis A11.','In A11 steht am Schluss <code>10</code>.'),
+  VAL('Setze die 5er-Reihe bis 50 fort (B2 bis B11).',Object.fromEntries([...Array(10)].map((_,i)=>['B'+(i+2),5*i+5])),'Markiere B2 und B3 zusammen und ziehe nach unten.','In B11 steht am Schluss <code>50</code>.'),
+  VAL('Zähle rückwärts von 100 bis 10 (C2 bis C11).',Object.fromEntries([...Array(10)].map((_,i)=>['C'+(i+2),100-10*i])),'Das geht genau gleich wie vorwärts.','In C11 steht am Schluss <code>10</code>.')]},
+ {z:"Mit Zelladressen rechnen",id:'erste-formeln',n:'Erste Formeln',i:'Jede Formel beginnt mit =. Rechne mit den Adressen der Zellen, nicht mit den Zahlen. Plus ist +, Minus ist -, Mal ist *, Geteilt ist /.',g:['Erste Zahl|Zweite Zahl||Resultat','24|6|Plus|','||Minus|','||Mal|','||Geteilt|'],b:['A1:D1'],w:[104,110],st:[
+  F('D2: Zähle A2 und B2 zusammen.','D2','Tippe = und klicke auf A2. Tippe + und klicke auf B2. Dann Enter.','<code>=A2+B2</code>',()=>[[{A2:7,B2:2},9]]),
+  F('D3: Rechne A2 minus B2.','D3','Nimm das Zeichen - zwischen den Adressen.','<code>=A2-B2</code>',()=>[[{A2:7,B2:2},5]]),
+  F('D4: Rechne A2 mal B2.','D4','Mal ist in Excel der Stern *.','<code>=A2*B2</code>',()=>[[{A2:7,B2:2},14]]),
+  F('D5: Teile A2 durch B2.','D5','Geteilt ist in Excel der Schrägstrich /.','<code>=A2/B2</code>',()=>[[{A2:7,B2:2},3.5]]),
+  VAL('Ändere A2 auf 60 und schau, was mit den Resultaten passiert.',{A2:60},'Klicke auf A2, tippe 60 und drücke Enter.','In A2 steht <code>60</code>.')]},
+ {z:"Eine Formel auf andere Zeilen übertragen",id:'pausenkiosk',n:'Pausenkiosk',i:'Eine Klasse verkauft Znüni. Wie viel Geld kommt pro Artikel herein? Eine Formel genügt, den Rest erledigt das Ausfüllkästchen.',g:['Pausenkiosk','','Artikel|Preis|Anzahl|Einnahmen','Gipfeli|1.8|25|','Apfel|0.8|14|','Sandwich|4.5|18|','Eistee|2|22|','Muffin|2.5|16|'],b:['A1','A3:D3'],w:[110,92,92,104],st:[
+  F('D4: Berechne die Einnahmen für die Gipfeli.','D4','Preis mal Anzahl. Der Preis steht in B4, die Anzahl in C4.','<code>=B4*C4</code>',()=>[[{B4:3,C4:7},21]]),
+  F('Ziehe die Formel aus D4 nach unten bis D8.','D5:D8','Klicke auf D4. Ziehe das Quadrat unten rechts bis D8.','In D8 steht <code>=B8*C8</code>.',(k,r)=>[[{['B'+r]:3,['C'+r]:7},21]])]},
+ {z:"Klammern in Formeln richtig setzen",id:'kinoabend',n:'Kinoabend',i:'Auch Excel rechnet Punkt vor Strich. Wenn zuerst zusammengezählt werden soll, brauchst du Klammern.',g:['Kinoabend','','Billett|16','Popcorn|7.5','Personen|4','Gutschein|20','','Kosten für alle|','Mit Gutschein|','Pro Person|'],b:['A1'],w:[140,100],st:[
+  F('B8: Jede Person nimmt ein Billett und Popcorn. Was kostet es für alle?','B8','Zähle zuerst Billett und Popcorn in einer Klammer zusammen. Rechne dann mal die Personen.','<code>=(B3+B4)*B5</code>',()=>[[{B3:10,B4:5,B5:3},45]],{w:'Das Resultat stimmt nicht. Hast du Billett plus Popcorn in eine Klammer gesetzt?'}),
+  F('B9: Ziehe den Gutschein ab.','B9','Nimm das Resultat aus B8 und ziehe B6 ab.','<code>=B8-B6</code>',()=>[[{B8:50,B6:8},42]]),
+  F('B10: Wie viel zahlt jede Person?','B10','Teile den Betrag aus B9 durch die Anzahl Personen.','<code>=B9/B5</code>',()=>[[{B9:60,B5:3},20]])]}]},
+{n:"Funktionen",c:"profile",l:"Lange Listen sind verfälscht worden. Mit Funktionen findest du Summen, Durchschnitte und Höchstwerte in Sekunden.",z:"Stimmt der Bereich in der Klammer? Fehlt keine Zeile?",ex:"Schreibe auf, wie viele Minuten du an den letzten sieben Tagen am Handy warst. Berechne Summe, Durchschnitt, höchsten und tiefsten Wert mit Funktionen.",
+q:[["Was rechnet =SUMME(B2:B6)?", ["Nur B2 plus B6", "Alle Zahlen von B2 bis B6 zusammen", "B2 geteilt durch B6"], 1],
+["Welche Funktion berechnet den Durchschnitt?", ["MITTELWERT", "MAX", "ANZAHL"], 0],
+["Was findet die Funktion MIN?", ["Die Anzahl Minuten", "Die erste Zahl", "Den kleinsten Wert"], 2],
+["Was bedeutet der Doppelpunkt in B2:B6?", ["geteilt durch", "von B2 bis B6", "ungefähr gleich"], 1],
+["Was zählt =ANZAHL(B2:B6)?", ["Wie viele Zellen eine Zahl enthalten", "Alle Buchstaben", "Die Zahlen zusammen"], 0]],tasks:[
+ {z:"Mit SUMME zusammenzählen",id:'taschengeld',n:'Summe',i:'Lange Listen zählst du mit einer Funktion zusammen. <code>=SUMME(B4:B9)</code> bedeutet: alles von B4 bis B9.',g:['Meine Ausgaben','','Was|Oktober|November','Handy-Abo|15|15','Znüni|22.5|18','Kino|16|0','Kleider|49.9|35','Geschenk|0|28.5','Badi|12|0','Total||'],b:['A1','A3:C3','A10:C10'],w:[120,100,100],st:[
+  F('B10: Berechne das Total für Oktober mit SUMME.','B10','Tippe =SUMME( und ziehe mit der Maus von B4 bis B9. Dann Enter.','<code>=SUMME(B4:B9)</code>',()=>[[{B4:1,B5:2,B6:3,B7:4,B8:5,B9:6},21]],{fn:'SUMME',w:'Der Bereich stimmt noch nicht. Er muss von B4 bis B9 gehen.'}),
+  F('C10: Mache dasselbe für November.','C10','Du kannst B10 einfach nach rechts ausfüllen.','<code>=SUMME(C4:C9)</code>',()=>[[{C4:1,C5:2,C6:3,C7:4,C8:5,C9:6},21]],{fn:'SUMME',w:'Der Bereich stimmt noch nicht. Er muss von C4 bis C9 gehen.'}),
+  F('B12: Wie viel hast du in beiden Monaten zusammen ausgegeben?','B12','Zähle die zwei Totale zusammen.','<code>=B10+C10</code>',()=>[[{B4:1,B5:2,B6:3,B7:4,B8:5,B9:6,C4:1,C5:1,C6:1,C7:1,C8:1,C9:1},27]])]},
+ {z:"MITTELWERT, MAX, MIN und ANZAHL einsetzen",id:'weitsprung',n:'Mittelwert, Max, Min',i:'Excel findet auch den Durchschnitt (MITTELWERT), den grössten Wert (MAX), den kleinsten Wert (MIN) und die Anzahl Zahlen (ANZAHL).',g:['Weitsprung in Metern','','Name|Weite','Lina|3.85','Noah|4.1','Elira|3.6','Tim|3.95','Sara|4.25','Luan|3.7','','Durchschnitt|','Weitester Sprung|','Kürzester Sprung|','Anzahl Sprünge|'],b:['A1','A3:B3'],w:[150,100],st:[
+  ...[['B11','Durchschnitt','MITTELWERT',3.5],['B12','weitesten Sprung','MAX',6],['B13','kürzesten Sprung','MIN',1]].map(([k,n,f,e])=>F(`${k}: Berechne den ${n}.`,k,`Die Funktion heisst ${f}. Der Bereich ist B4 bis B9.`,`<code>=${f}(B4:B9)</code>`,()=>[[{B4:1,B5:2,B6:3,B7:4,B8:5,B9:6},e]],{fn:f,w:'Der Bereich stimmt noch nicht. Er muss von B4 bis B9 gehen.'})),
+  F('B14: Lass Excel die Sprünge zählen.','B14','Die Funktion heisst ANZAHL.','<code>=ANZAHL(B4:B9)</code>',()=>[[{},6],[{B5:''},5]],{fn:'ANZAHL',w:'Der Bereich stimmt noch nicht. Er muss von B4 bis B9 gehen.'})]},
+ {z:"Funktionen über Zeilen anwenden und runden",id:'notenschnitt',n:'Notenschnitt',i:'Funktionen rechnen auch quer über eine Zeile. Und sie lassen sich ausfüllen wie jede Formel.',g:['Mathe-Noten','','Name|Test 1|Test 2|Test 3|Schnitt','Ajla|4.5|5|4|','Ben|3.5|4.5|5|','Chiara|5.5|5|5.5|','Dario|4|3.5|4|','Emma|5|4.5|6|','','Klassenschnitt||||'],b:['A1','A3:E3'],w:[130,80,80,80,92],st:[
+  F('E4: Berechne den Notenschnitt von Ajla.','E4','Mittelwert von B4 bis D4.','<code>=MITTELWERT(B4:D4)</code>',()=>[[{B4:3,C4:4,D4:6},13/3]],{fn:'MITTELWERT'}),
+  F('Fülle die Formel bis E8 aus.','E5:E8','Ziehe das Ausfüllkästchen von E4 bis E8.','In E8 steht <code>=MITTELWERT(B8:D8)</code>.',(k,r)=>[[{['B'+r]:3,['C'+r]:4,['D'+r]:6},13/3]],{fn:'MITTELWERT'}),
+  F('E10: Berechne den Klassenschnitt.','E10','Mittelwert der Schnitte in E4 bis E8.','<code>=MITTELWERT(E4:E8)</code>',()=>[[{E4:3,E5:4,E6:5,E7:6,E8:4},4.4]],{fn:'MITTELWERT'}),
+  FMT('Zeige alle Schnitte mit genau einer Nachkommastelle (E4 bis E8 und E10).','E4:E8,E10',c=>c.d===1,'Markiere die Zellen. Mit den Knöpfen .0+ und .0− änderst du die Nachkommastellen.','Markiere E4 bis E10. Drücke <code>.0+</code> und <code>.0−</code>, bis überall genau eine Stelle zu sehen ist.')]}]},
+{n:"Gestalten und Diagramme",c:"",l:"Zahlen allein überzeugen niemanden. Mache deine Daten übersichtlich und zeige sie als Diagramm.",z:"Versteht jemand anderes deine Tabelle auf einen Blick? Hat das Diagramm einen Titel?",ex:"Frage deine Klasse nach ihrem Lieblingsfach. Trage die Antworten in eine Tabelle ein, gestalte sie und erstelle ein Säulendiagramm. Formate findest du im Register Start, Diagramme im Register Einfügen. Erscheinen Rauten (####), ist die Spalte zu schmal: Doppelklicke auf den Rand zwischen zwei Spaltenbuchstaben.",
+q:[["Wie bekommt ein Betrag die Anzeige CHF?", ["Mit dem Währungsformat", "Mit einem Bild", "Durch Sortieren"], 0],
+["In einer Zelle steht ####. Was heisst das?", ["Die Datei ist kaputt", "Die Formel ist falsch", "Die Spalte ist zu schmal"], 2],
+["Welches Diagramm zeigt am besten, wie sich etwas über die Zeit verändert?", ["Kreis", "Linie", "Keines"], 1],
+["Du sortierst eine Rangliste nach Punkten. Was muss passieren?", ["Nur die Punkte wechseln den Platz", "Die Namen werden gelöscht", "Name und Punkte bleiben zusammen"], 2],
+["Welches Diagramm zeigt Anteile an einem Ganzen?", ["Kreis", "Linie", "Tabelle"], 0]],tasks:[
+ {z:"Tabellen übersichtlich formatieren",id:'festeinkauf',n:'Schöne Tabelle',i:'Eine gute Tabelle versteht man auf einen Blick. Die Knöpfe dafür sind über dem Blatt.',g:['Einkauf Geburtstagsfest','','Was|Preis','Pizza|58.5','Getränke|18.9','Torte|24.5','Deko|12.9','Total|=SUMME(B4:B7)'],w:[140,120],st:[
+  FMT('Mache den Titel in A1 fett.','A1',c=>c.b,'Klicke auf A1 und dann auf F für fett.','Zelle A1 markieren, Knopf <code>F</code>.'),
+  FMT('Gib der Kopfzeile A3:B3 eine Hintergrundfarbe.','A3:B3',c=>c.bg,'Markiere beide Zellen und wähle eine Farbe.','A3:B3 markieren, Farbfeld anklicken.'),
+  FMT('Zeige alle Beträge in CHF an (B4:B8).','B4:B8',c=>c.nf==='chf','Schreibe CHF nicht von Hand. Markiere die Zahlen und drücke den Knopf CHF.','B4:B8 markieren, Knopf <code>CHF</code>.'),
+  FMT('Mache die Zeile mit dem Total fett (A8:B8).','A8:B8',c=>c.b,'Beide Zellen markieren, dann F.','A8:B8 markieren, Knopf <code>F</code>.')]},
+ {z:"Listen sortieren",id:'rangliste',n:'Sortieren',i:'Excel sortiert eine Liste in einem Augenblick. Die ganze Zeile wandert mit, damit Name und Punkte zusammenbleiben.',g:['Töggeliturnier','','Team|Punkte','Blitz|12','Adler|21','Rakete|9','Pinguin|18','Mammut|15'],b:['A1','A3:B3'],w:[120,100],seq:1,st:[
+  VAL('Sortiere nach Punkten. Das Team mit den meisten Punkten steht zuoberst.',{A4:'Adler',B4:21,A5:'Pinguin',B5:18,A6:'Mammut',A7:'Blitz',A8:'Rakete',B8:9},'Klicke auf eine Zahl in der Spalte Punkte und dann auf Z→A (absteigend).','Zelle B4 anklicken, Knopf <code>Z→A</code>.'),
+  VAL('Sortiere nun die Teams nach dem Alphabet.',{A4:'Adler',B4:21,A5:'Blitz',B5:12,A6:'Mammut',A7:'Pinguin',A8:'Rakete',B8:9},'Klicke auf einen Teamnamen und dann auf A→Z.','Zelle A4 anklicken, Knopf <code>A→Z</code>.')]},
+ {z:"Ein Säulendiagramm mit Titel erstellen",id:'lieblingssport',n:'Säulendiagramm',i:'Mit Säulen vergleichst du Mengen. Markiere zuerst die Daten mit den Überschriften, aber ohne Total.',g:['Lieblingssport','','Sport|Stimmen','Fussball|8','Unihockey|5','Tanzen|6','Schwimmen|3','Total|=SUMME(B4:B7)'],b:['A1','A3:B3','A8:B8'],w:[120,100],st:[
+  SELonce('Markiere die Daten A3 bis B7.','A3:B7','Ziehe von A3 nach unten rechts bis B7. Das Total gehört nicht dazu.'),
+  CH('Füge ein Säulendiagramm ein.','col','Fussball|Unihockey|Tanzen|Schwimmen','Lass A3:B7 markiert und drücke auf Säulen.','A3:B7 markieren, Knopf <code>Säulen</code>.'),TI()]},
+ {z:"Die passende Diagrammart wählen",id:'handyakku',n:'Linie oder Kreis?',seq:0,i:'Säulen vergleichen Mengen. Eine Linie zeigt, wie sich etwas über die Zeit verändert. Ein Kreis zeigt Anteile an einem Ganzen.',g:['Mein Handy-Akku an einem Samstag','','Uhrzeit|Akku in %','08:00|100','10:00|84','12:00|61','14:00|47','16:00|30','18:00|12'],b:['A1','A3:B3'],w:[110,100],st:[
+  CH('Welches Diagramm zeigt am besten, wie der Akku im Lauf des Tages leer wird? Erstelle es.','line','08:00|10:00|12:00|14:00|16:00|18:00','Der Akkustand verändert sich über die Zeit. Lies nochmals die Erklärung oben.','A3:B9 markieren, Knopf <code>Linie</code>.'),TI(),
+  F('D4: Wie viele Prozentpunkte liegen zwischen dem höchsten und dem tiefsten Akkustand?','D4','Rechne MAX minus MIN von B4 bis B9.','<code>=MAX(B4:B9)-MIN(B4:B9)</code>',()=>[[{B4:1,B5:5,B6:9,B7:20,B8:3,B9:2},19]])]}]},
+{n:"Prozent, feste Zellen und WENN",c:"identity",l:"Jetzt arbeitest du wie ein Profi. Deine Tabellen rechnen mit Prozent und treffen selber Entscheidungen.",z:"Bleibt die Zelle mit $ beim Ausfüllen stehen? Hast du WENN mit beiden Fällen getestet?",ex:"Suche in einem Prospekt fünf Artikel mit Preis. Schreibe einen Rabatt von 15% in eine eigene Zelle und berechne alle neuen Preise. Ändere danach den Rabatt auf 30%. Zusatz: Eine neue Spalte zeigt «günstig», wenn der neue Preis unter 20 Franken liegt.",
+q:[["Was bewirken die Zeichen $ in der Formel =B4*$B$1?", ["Der Betrag erscheint in CHF", "Die Zelle wird fett", "Die Adresse B1 bleibt beim Ausfüllen gleich"], 2],
+["Welche Zahl steckt hinter 20%?", ["20", "0.2", "2"], 1],
+["Wie berechnest du 20% von B4, wenn 20% in B1 steht?", ["=B4*B1", "=B4+B1", "=B4/B1"], 0],
+["Was macht =WENN(B4>=12;\"ja\";\"nein\") bei B4 = 12?", ["Es zeigt nein", "Es zeigt ja", "Es zeigt einen Fehler"], 1],
+["Was trennt die Teile in einer Funktion wie WENN?", ["Ein Strichpunkt", "Ein Leerzeichen", "Ein Bindestrich"], 0]],tasks:[
+ {z:"Eine Zelle mit $ festhalten",id:'rabatt',n:'Rabatt',i:'Beim Ausfüllen rutschen Adressen mit. Das Zeichen $ wirkt wie eine Stecknadel und hält eine Zelle fest: <code>$B$1</code> bleibt immer B1. Mit Geld hat es hier nichts zu tun, die Beträge sind in CHF. Du kannst $ tippen oder F4 drücken.',g:['Rabatt|20%','','Artikel|Preis|Rabatt in CHF|Neuer Preis','Turnschuhe|89.9||','Pulli|45||','Rucksack|65||','Mütze|19.9||'],b:['A1','A3:D3'],y:['B1'],chf:['B4:D7'],w:[110,105,125,115],st:[
+  F('C4: Wie viele Franken Rabatt gibt es auf die Turnschuhe? Halte B1 mit $ fest.','C4','Preis mal Rabatt. Setze bei B1 das Zeichen $ vor den Buchstaben und vor die Zahl.','<code>=B4*$B$1</code>',()=>[[{B4:200,B1:'10%'},20]]),
+  F('Fülle die Formel bis C7 aus.','C5:C7','Ziehe das Ausfüllkästchen von C4 bis C7.','In C7 steht <code>=B7*$B$1</code>.',(k,r)=>[[{['B'+r]:200,B1:'10%'},20]],{w:'Beim Ausfüllen ist B1 mitgerutscht. Schreibe in C4 $B$1 und fülle nochmals aus.'}),
+  F('Berechne in D4 bis D7 den neuen Preis.','D4:D7','Preis minus Rabatt. Eine Formel schreiben, dann ausfüllen.','In D4 <code>=B4-C4</code>, dann bis D7 ausfüllen.',(k,r)=>[[{['B'+r]:200,B1:'10%',['C'+r]:'20'},180]]),
+  VAL('Ausverkauf! Ändere den Rabatt in B1 auf 50%.',{B1:.5},'Klicke auf B1 und tippe 50%.','In B1 steht <code>50%</code>.')]},
+ {z:"Anteile in Prozent berechnen",id:'schulweg',n:'Anteile in Prozent',i:'Anteil = Teil geteilt durch das Ganze. Das Prozentformat macht aus 0.45 die Anzeige 45%.',g:['Wie kommst du zur Schule?','','Weg|Anzahl|Anteil','Zu Fuss|9|','Velo|6|','Bus|4|','Töffli|1|','Total||'],b:['A1','A3:C3','A8:C8'],w:[120,92,92],st:[
+  F('B8: Wie viele Personen wurden gefragt?','B8','Nimm SUMME von B4 bis B7.','<code>=SUMME(B4:B7)</code>',()=>[[{B4:1,B5:2,B6:3,B7:4},10]]),
+  F('C4 bis C7: Berechne den Anteil für jeden Schulweg.','C4:C7','Teile die Anzahl durch das Total. Halte das Total mit $ fest.','In C4 <code>=B4/$B$8</code>, dann bis C7 ausfüllen.',(k,r)=>[[{['B'+r]:5,B8:50},.1]],{w:'Der Anteil stimmt nicht. Bleibt das Total beim Ausfüllen mit $B$8 stehen?'}),
+  FMT('Zeige die Anteile in Prozent an.','C4:C7',c=>c.nf==='pct','Markiere C4 bis C7 und drücke den Knopf %.','C4:C7 markieren, Knopf <code>%</code>.')]},
+ {z:"Mit WENN Entscheidungen treffen",id:'schwimmtest',n:'Bestanden?',i:'WENN entscheidet selber: <code>=WENN(Prüfung;dann;sonst)</code>. Zwischen den Teilen steht ein Strichpunkt. Text steht in Anführungszeichen.',g:['Schwimmtest: ab 12 Punkten bestanden','','Name|Punkte|Resultat','Mia|15|','Leon|9|','Arda|12|','Nora|18|','Jan|11|'],b:['A1','A3:C3'],w:[110,92,120],st:[
+  F('C4: Zeige "bestanden", wenn Mia mindestens 12 Punkte hat, sonst "nochmals".','C4','Mindestens 12 schreibst du als B4>=12.','<code>=WENN(B4>=12;"bestanden";"nochmals")</code>',()=>[[{B4:20},'bestanden'],[{B4:3},'nochmals'],[{B4:12},'bestanden']],{fn:'WENN',w:'Prüfe die Bedingung und die Wörter. Bei genau 12 Punkten ist der Test bestanden.'}),
+  F('Fülle die Formel bis C8 aus.','C5:C8','Ziehe das Ausfüllkästchen von C4 bis C8.','In C8 steht <code>=WENN(B8>=12;"bestanden";"nochmals")</code>',(k,r)=>[[{['B'+r]:12},'bestanden'],[{['B'+r]:11},'nochmals']],{fn:'WENN'}),
+  F('B10: Zähle, wie viele bestanden haben.','B10','Die Funktion heisst ZÄHLENWENN. Der Bereich ist C4 bis C8.','<code>=ZÄHLENWENN(C4:C8;"bestanden")</code>',()=>[[{B4:20,B5:20,B6:20,B7:1,B8:1},3],[{B4:20,B5:1,B6:1,B7:1,B8:1},1]],{fn:'ZÄHLENWENN'})]}]},
+{n:"Abschluss-Check",c:"profile",l:"Die Academy vertraut dir ein ganzes Budget an. Hier brauchst du alles, was du gelernt hast.",z:"Rechnen alle Totale richtig weiter, wenn 25 statt 22 Personen mitkommen?",ex:"Plane einen Klassenausflug in Excel: mindestens fünf Posten, die Anzahl Personen in einer eigenen Zelle, Total, Kosten pro Person und ein Diagramm. Speichere die Datei und gib sie ab.",
+q:[],tasks:[
+ {z:"Alles in einem eigenen Budget anwenden",id:'klassenlager',n:'Klassenlager',i:'Jetzt brauchst du alles zusammen. Versuche es zuerst ohne Tipps.',g:['Budget Klassenlager','','Personen|22','','Posten|Pro Person|Total','Unterkunft|84|','Essen|65|','Zugbillett|32.5|','Skipass|110|','Summe||'],w:[130,115,125],st:[
+  F('C6 bis C9: Berechne die Kosten für alle Personen.','C6:C9','Pro Person mal Personen. Die Anzahl Personen in B3 muss stehen bleiben.','In C6 <code>=B6*$B$3</code>, dann bis C9 ausfüllen.',(k,r)=>[[{['B'+r]:10,B3:5},50]],{w:'Bleibt die Anzahl Personen beim Ausfüllen mit $B$3 stehen?'}),
+  F('B10 und C10: Berechne die Summen.','B10:C10','SUMME von Zeile 6 bis 9, einmal in Spalte B und einmal in Spalte C.','In B10 <code>=SUMME(B6:B9)</code>, dann nach rechts bis C10 ausfüllen.',k=>{const c=k[0];return[[{[c+6]:1,[c+7]:2,[c+8]:3,[c+9]:4},10]]}),
+  F('C12: Welcher Posten kostet am meisten? Zeige den höchsten Betrag aus C6 bis C9.','C12','Suche den grössten Wert.','<code>=MAX(C6:C9)</code>',()=>[[{C6:1,C7:9,C8:3,C9:4},9]],{fn:'MAX'}),
+  FMT('Zeige alle Beträge in CHF an (B6 bis C10).','B6:C10',c=>c.nf==='chf','Markieren und den Knopf CHF drücken.','B6:C10 markieren, Knopf <code>CHF</code>.'),
+  FMT('Mache die Kopfzeile A5:C5 fett und farbig.','A5:C5',c=>c.b&&c.bg,'Du brauchst zwei Knöpfe.','A5:C5 markieren, <code>F</code> und ein Farbfeld.'),
+  CH('Erstelle ein Säulendiagramm mit den Kosten pro Person (A5 bis B9).','col','Unterkunft|Essen|Zugbillett|Skipass','Markiere A5 bis B9, also ohne die Summe.','A5:B9 markieren, Knopf <code>Säulen</code>.'),TI()]}]},
+{n:"Eigene Projekte",c:"",l:"Jetzt planst du für dich. Du bestimmst die Inhalte, Excel rechnet.",z:"Rechnet alles neu, wenn du eine Zahl änderst? Versteht jemand anderes deine Tabelle?",ex:"Baue dein Lieblingsprojekt im echten Excel nach und erweitere es. Weitere Ideen: ein Sparplan für ein Velo oder Handy, die Rangliste für ein Turnier, eine Packliste fürs Lager oder die Abrechnung für einen Kuchenverkauf.",
+q:[],tasks:[
+ {z:"Ein eigenes Monatsbudget erstellen",id:'mein-budget',n:'Mein Budget',i:'Wie viel Geld hast du im Monat, und wofür gibst du es aus? Du darfst auch erfundene Zahlen nehmen.',g:['Mein Monatsbudget','','Einnahmen|Betrag','Taschengeld|','Ämtli und Jobs|','Total Einnahmen|','','Ausgaben|Betrag','','','','','Total Ausgaben|','Bleibt übrig|'],b:['A1','A3:B3','A6:B6','A8:B8','A13:B14'],w:[160,120],st:[
+  OWN('Trage in B4 und B5 deine Einnahmen ein. Keine Einnahme? Schreibe 0.',{B4:'n',B5:'n'},'Schreibe nur Zahlen, zum Beispiel 40.','Zum Beispiel <code>40</code> in B4 und <code>15</code> in B5.'),
+  OWN('Schreibe vier eigene Ausgaben mit Betrag in A9 bis B12.',{'A9:A12':'t','B9:B12':'n'},'Ideen: Handy-Abo, Znüni, Kino, Kleider, Geschenke, Sparen.','Zum Beispiel <code>Znüni</code> in A9 und <code>12.50</code> in B9.'),
+  F('B6: Berechne das Total deiner Einnahmen mit SUMME.','B6','Der Bereich ist B4 bis B5.','<code>=SUMME(B4:B5)</code>',()=>[[{B4:3,B5:4},7]],{fn:'SUMME'}),
+  F('B13: Berechne das Total deiner Ausgaben mit SUMME.','B13','Der Bereich ist B9 bis B12.','<code>=SUMME(B9:B12)</code>',()=>[[{B9:1,B10:2,B11:3,B12:4},10]],{fn:'SUMME'}),
+  F('B14: Wie viel bleibt dir übrig?','B14','Total Einnahmen minus Total Ausgaben. Bei einem Minus gibst du zu viel aus.','<code>=B6-B13</code>',()=>[[{B6:50,B13:20},30]]),
+  FMT('Zeige alle Beträge in CHF an.','B4:B6,B9:B14',c=>c.nf==='chf','Markiere zuerst B4 bis B6 und drücke CHF. Dann dasselbe mit B9 bis B14.','B4:B6 und B9:B14 markieren, Knopf <code>CHF</code>.'),
+  {t:'Zeige deine Ausgaben als Kreisdiagramm (A9 bis B12).',h:'Markiere A9 bis B12, also ohne das Total.',s:'A9:B12 markieren, Knopf <code>Kreis</code>.',ok:C=>C.chart?.type==='pie'&&['A8:B12','A9:B12'].includes(C.chart.range)&&!!C.cd,why:C=>C.chart?(C.chart.type!=='pie'?'Hier passt ein Kreis: Er zeigt Anteile an einem Ganzen.':'Markiere genau A9 bis B12 und füge den Kreis nochmals ein.'):undefined},TI()]},
+ {z:"Eine eigene Gästeliste führen und auswerten",id:'mein-fest',n:'Meine Gästeliste',i:'Wen lädst du zu deinem Geburtstagsfest ein? Benutze hier erfundene Adressen. Echte Adressen deiner Freundinnen und Freunde sind privat.',g:['Mein Geburtstagsfest','','Name|Strasse|PLZ|Ort|Kommt?','','','','','','','Eingeladen|','Zusagen|'],b:['A1','A10:A11'],w:[120,150,70,110,80],st:[
+  FMT('Mache die Kopfzeile A3:E3 fett und farbig.','A3:E3',c=>c.b&&c.bg,'Du brauchst zwei Knöpfe.','A3:E3 markieren, <code>F</code> und ein Farbfeld.'),
+  OWN('Erfinde fünf Gäste mit Strasse, PLZ und Ort (A4 bis D8).',{'A4:B8':'t','C4:C8':'p','D4:D8':'t'},'Pro Zelle nur eine Angabe. Die PLZ hat vier Ziffern. Mit der Tabulatortaste springst du nach rechts.','Zum Beispiel <code>Mia</code>, <code>Seeweg 4</code>, <code>6300</code>, <code>Zug</code>.'),
+  OWN('Schreibe in E4 bis E8 bei jedem Gast ja oder nein.',{'E4:E8':'j'},'Schreibe nur das Wort ja oder nein.','In E4 bis E8 steht jeweils <code>ja</code> oder <code>nein</code>.'),
+  {t:'Sortiere die Gäste nach dem Alphabet.',h:'Klicke auf einen Namen und dann auf A→Z. Die ganze Zeile wandert mit.',s:'Zelle A4 anklicken, Knopf <code>A→Z</code>.',ok:C=>{const n=span('A4:A8').map(k=>C.raw(k).trim());return n.every((x,i)=>x&&(!i||n[i-1].localeCompare(x,'de')<=0))}},
+  F('B10: Lass Excel zählen, wie viele Gäste eingeladen sind.','B10','Neu: ANZAHL2 zählt alle Zellen, die nicht leer sind, also auch Text. Der Bereich ist A4 bis A8.','<code>=ANZAHL2(A4:A8)</code>',()=>[[{A4:'a',A5:'b',A6:'',A7:'',A8:''},2],[{A4:'a',A5:'b',A6:'c',A7:'d',A8:'e'},5]],{fn:'ANZAHL2',w:'Der Bereich stimmt noch nicht. Er muss von A4 bis A8 gehen.'}),
+  F('B11: Zähle, wie viele zugesagt haben.','B11','Nimm ZÄHLENWENN mit dem Bereich E4 bis E8 und dem Wort "ja".','<code>=ZÄHLENWENN(E4:E8;"ja")</code>',()=>[[{E4:'ja',E5:'nein',E6:'nein',E7:'nein',E8:'ja'},2],[{E4:'nein',E5:'ja',E6:'ja',E7:'ja',E8:'nein'},3]],{fn:'ZÄHLENWENN',w:'Prüfe den Bereich E4 bis E8 und das Wort "ja".'})]},
+ {z:"Den Einkauf für ein Fest planen",id:'party-einkauf',n:'Party-Einkauf',i:'Was brauchst du für dein Fest, und reicht das Geld? Du bestimmst Gäste, Budget und Artikel.',g:['Einkauf für mein Fest','Anzahl Gäste|','Mein Budget|','','Artikel|Preis|Anzahl|Kosten','','','','','Total|||','','Kosten pro Gast|','Reicht das Geld?|'],b:['A1','A5:D5','A10:D10'],chf:['B3','B6:B9','D6:D10','B12'],w:[150,115,80,115],st:[
+  OWN('Trage in B2 die Anzahl Gäste und in B3 dein Budget ein.',{'B2:B3':'g'},'Schreibe nur Zahlen, zum Beispiel 8 und 120. CHF erscheint automatisch.','Zum Beispiel <code>8</code> in B2 und <code>120</code> in B3.'),
+  OWN('Schreibe vier Artikel mit Preis und Anzahl auf (A6 bis C9).',{'A6:A9':'t','B6:C9':'g'},'Ideen: Pizza, Eistee, Chips, Torte, Ballone, Servietten.','Zum Beispiel <code>Pizza</code>, <code>12.50</code>, <code>4</code>.'),
+  F('D6 bis D9: Berechne die Kosten pro Artikel.','D6:D9','Preis mal Anzahl. Eine Formel schreiben, dann ausfüllen.','In D6 <code>=B6*C6</code>, dann bis D9 ausfüllen.',(k,r)=>[[{['B'+r]:3,['C'+r]:7},21]]),
+  F('D10: Berechne das Total mit SUMME.','D10','Der Bereich ist D6 bis D9.','<code>=SUMME(D6:D9)</code>',()=>[[{D6:1,D7:2,D8:3,D9:4},10]],{fn:'SUMME'}),
+  F('B12: Wie viel kostet das Fest pro Gast?','B12','Teile das Total durch die Anzahl Gäste.','<code>=D10/B2</code>',()=>[[{D10:60,B2:5},12]]),
+  F('B13: Zeige "reicht", wenn das Total höchstens so hoch ist wie dein Budget, sonst "zu teuer".','B13','Höchstens schreibst du mit &lt;=. Verglichen werden D10 und B3.','<code>=WENN(D10&lt;=B3;"reicht";"zu teuer")</code>',()=>[[{D10:50,B3:60},'reicht'],[{D10:70,B3:60},'zu teuer'],[{D10:60,B3:60},'reicht']],{fn:'WENN',w:'Prüfe die Bedingung und die Wörter. Ist das Total genau gleich hoch wie das Budget, reicht das Geld.'})]},
+ {id:'freies-blatt',n:'Freies Blatt',free:1,i:'Hier gibt es keine Aufgabe. Probiere aus, was du gelernt hast. Alle Formeln und Knöpfe funktionieren.',g:[],st:[]}]}];
+function SELonce(t,r,h){return{...SEL(t,r,h),once:1}}
+const TASKS=CHAPS.flatMap((c,i)=>c.tasks.map(t=>({...t,ch:i})));
+function startCells(t){const o={};t.g.forEach((l,r)=>l.split('|').forEach((v,c)=>{if(v!=='')o[key(r,c)]={v}}));
+ const set=(l,p)=>(l||[]).forEach(s=>span(s).forEach(k=>o[k]={v:'',...o[k],...p}));set(t.b,{b:1});set(t.y,{bg:'y'});set(t.chf,{nf:'chf'});
+ for(const k in o)if(/%$/.test(o[k].v))o[k].nf='pct';return o}
+function chartData(ch,val){if(!ch)return null;const ks=span(ch.range),[r0,c0]=rc(ks[0]),[r1,c1]=rc(ks[ks.length-1]);const at=(r,c)=>val(key(r,c)),nu=x=>typeof x==='number';
+ let lc=c1>c0&&!nu(at(r1,c0))?c0:-1,hr=r1>r0&&!nu(at(r0,c1))?r0:-1;const labels=[],series=[];
+ for(let r=hr<0?r0:r0+1;r<=r1;r++)labels.push(lc<0?String(r-r0+1):String(show(at(r,c0))));
+ for(let c=lc<0?c0:c0+1;c<=c1;c++){const v=[];for(let r=hr<0?r0:r0+1;r<=r1;r++){const x=at(r,c);v.push(nu(x)?x:0)}if(Array.from({length:r1-r0+1},(_,i)=>at(r0+i,c)).some(nu))series.push({n:hr<0?'':String(show(at(r0,c))),v})}
+ return series.length&&labels.length?{labels,series}:null}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),KEY='office-academy-excel-1';
+let store={cur:TASKS[0].id,t:{},name:''},T,D,val,sel={a:[0,0],b:[0,0]},edit=null,clip=null,undo=[],redo=[],drag=null,point=null,open={},tds=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
+const box=(s=sel)=>[Math.min(s.a[0],s.b[0]),Math.min(s.a[1],s.b[1]),Math.max(s.a[0],s.b[0]),Math.max(s.a[1],s.b[1])];
+const name=b=>key(b[0],b[1])+(b[0]===b[2]&&b[1]===b[3]?'':':'+key(b[2],b[3]));
+const keys=()=>span(name(box())),snap=()=>JSON.stringify([D.cells,D.chart||null]);
+const change=f=>{const s=snap();f();if(s!==snap()){undo.push(s);if(undo.length>80)undo.shift();redo=[]}refresh()};
+const back=(a,b)=>{if(!a.length)return;b.push(snap());[D.cells,D.chart]=JSON.parse(a.pop());refresh()};
+const put=(k,p)=>{const c={v:'',...D.cells[k],...p};for(const x in c)if(c[x]==null||c[x]===0&&x!=='d')delete c[x];if(!c.v&&Object.keys(c).length<=1)delete D.cells[k];else D.cells[k]={v:'',...c}};
+
+/* Navigation */
+function go(id,h=1){T=TASKS.find(t=>t.id===id)||TASKS[0];D=store.t[T.id]??={cells:startCells(T),chart:null,st:[]};D.cells??=startCells(T);D.st??=[];store.cur=T.id;edit=null;clip=null;undo=[];redo=[];open={};
+ $('ce').hidden=true;sel={a:[0,0],b:[0,0]};if(h&&location.hash!=='#'+T.id)try{history.replaceState(null,'','#'+T.id)}catch{}
+ $('tt').textContent=T.n;$('intro').innerHTML=T.i;card();build();refresh();}
+function nav(){const real=TASKS.filter(t=>!t.free),dn=t=>!!store.t[t.id]?.done,n=real.filter(dn).length,c=CHAPS[T.ch];
+ $('prog').textContent=`${n} von ${real.length} Lernzielen erreicht`;$('pb').max=real.length;$('pb').value=n;
+ $('chs').innerHTML=CHAPS.map((c,i)=>`<button data-c="${i}" class="${c.tasks.every(t=>t.free||dn(t))?'d':''}" aria-current="${i===T.ch}">${i<5?'Challenge '+(i+1):c.n}</button>`).join('');
+ $('tks').innerHTML=c.tasks.map(t=>`<button data-t="${t.id}" class="${dn(t)?'d':''}" aria-current="${t.id===T.id}">${t.n}</button>`).join('');
+ $('goals').innerHTML=c.tasks.filter(t=>!t.free).map(t=>`<li class="${dn(t)?'k':''}">${t.z}</li>`).join('');$('res').textContent=result()}
+let shown=-1;
+function card(){const i=T.ch,c=CHAPS[i];if(i===shown)return;shown=i;$('card').className='mission '+c.c;$('ct2').textContent=i<5?`Challenge ${i+1} · ${c.n}`:c.n;$('cl2').textContent=c.l;$('zp').textContent=c.z;$('ext').textContent=c.ex;
+ for(const[b,u,t]of[['lzl',`Lernziele/Office_Academy_Excel_Lernziele_Challenge_${i+1}.pdf`,`Lernzielübersicht Challenge ${i+1} öffnen (PDF)`],['stb',`Selbsttests/Selbsttest_Challenge_${i+1}.xlsx`,`Selbsttest Challenge ${i+1} herunterladen (Excel)`]]){const a=$(b).querySelector('a');$(b).hidden=i>4;a.href=u;a.textContent=t}
+
+ $('qz').hidden=!c.q.length;$('qz').open=false;quizTitle();
+ $('qf').innerHTML=c.q.map(([q,a],j)=>`<fieldset><legend>${j+1}. ${esc(q)}</legend>${a.map((x,l)=>`<label><input type="radio" name="q${i}-${j}" value="${l}"> ${esc(x)}</label>`).join('')}<p hidden></p></fieldset>`).join('')+'<button class="btn">Antworten prüfen</button><p role="status"></p>'}
+const quizTitle=()=>{const b=store.q?.[T.ch];document.querySelector('#qz summary').textContent='Excel-Basics-Check · 5 Fragen'+(b!=null?` · ${b} von 5 richtig`:'')};
+$('qf').onsubmit=e=>{e.preventDefault();const f=e.target,q=CHAPS[T.ch].q;let n=0,miss=0;q.forEach(([,a,r],j)=>{const v=f.elements[`q${T.ch}-${j}`].value,p=f.querySelectorAll('fieldset p')[j];p.hidden=false;if(v===''){miss++;p.className='';p.textContent='Wähle noch eine Antwort.'}else if(+v===r){n++;p.className='g';p.textContent='Richtig.'}else{p.className='no';p.textContent='Noch nicht. Überlege nochmals.'}});
+ f.lastElementChild.textContent=miss?`Es fehlen noch ${miss} Antworten.`:`${n} von 5 richtig.`+(n<5?' Ändere die falschen Antworten und prüfe nochmals.':'');if(!miss){(store.q??={})[T.ch]=Math.max(n,store.q[T.ch]??0);quizTitle();$('res').textContent=result();save()}};
+$('chs').onclick=e=>{const b=e.target.closest('button');if(b){const ts=CHAPS[b.dataset.c].tasks;go((ts.find(t=>!t.free&&!store.t[t.id]?.done)||ts[0]).id)}};
+$('tks').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+$('next').onclick=()=>{const i=TASKS.indexOf(T);const c=T.ch;go(TASKS[Math.min(i+1,TASKS.length-1)].id);$(c===T.ch?'work':'card').scrollIntoView({block:'start'})};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==T.id&&TASKS.some(t=>t.id===h))go(h,0)});
+
+/* Blatt aufbauen und zeichnen */
+function build(){const w=c=>T.w?.[c]??92;let W=40;for(let c=0;c<COLS;c++)W+=w(c);
+ document.querySelector('#g table').innerHTML=`<colgroup><col style="width:40px">${[...Array(COLS)].map((_,c)=>`<col style="width:${w(c)}px">`).join('')}</colgroup><tr><th aria-label="Alles"></th>${[...Array(COLS)].map((_,c)=>`<th data-col="${c}">${String.fromCharCode(65+c)}</th>`).join('')}</tr>`+[...Array(ROWS)].map((_,r)=>`<tr><th data-row="${r}">${r+1}</th>${[...Array(COLS)].map((_,c)=>`<td data-k="${key(r,c)}"></td>`).join('')}</tr>`).join('');
+ $('g').style.width=W+'px';tds=[...document.querySelectorAll('#g td')]}
+const HUE=['#1f56e0','#c2410c','#7c3aed','#0b7a43'];
+function place(el,b){const a=tds[b[0]*COLS+b[1]],z=tds[b[2]*COLS+b[3]];el.style.cssText=`left:${a.offsetLeft-1}px;top:${a.offsetTop-1}px;width:${z.offsetLeft+z.offsetWidth-a.offsetLeft+1}px;height:${z.offsetTop+z.offsetHeight-a.offsetTop+1}px`}
+function drawSel(){const b=box();place($('sb'),b);const z=tds[b[2]*COLS+b[3]],f=$('fh');f.style.left=z.offsetLeft+z.offsetWidth+'px';f.style.top=z.offsetTop+z.offsetHeight+'px';f.hidden=!!edit;
+ $('nm').textContent=name(b).length>6?key(...sel.a):name(b);if(b[0]!==b[2]||b[1]!==b[3])$('nm').textContent=name(b);
+ document.querySelectorAll('#g th').forEach(t=>t.classList.toggle('on',t.dataset.col>=b[1]&&t.dataset.col<=b[3]||t.dataset.row>=b[0]&&t.dataset.row<=b[2]));
+ if(!edit)$('fb').value=D.cells[key(...sel.a)]?.v||'';
+ $('cl').hidden=!clip;if(clip)place($('cl'),clip.b);
+ tds.forEach(t=>t.style.boxShadow='');if(edit&&edit.v[0]==='='){let i=0;for(const m of edit.v.replace(/"[^"]*"/g,'').matchAll(/\$?[A-Za-z]\$?\d+(?::\$?[A-Za-z]\$?\d+)?/g)){const h=HUE[i++%4];try{span(m[0].toUpperCase()).forEach(k=>{const[r,c]=rc(k);if(r>=0&&r<ROWS&&c<COLS)tds[r*COLS+c].style.boxShadow=`inset 0 0 0 2px ${h}`})}catch{}}}
+ const v=val(key(...sel.a)),raw=D.cells[key(...sel.a)]?.v||'';$('msg').textContent=!edit&&v instanceof XE?errText(v.c,raw):''}
+function draw(){tds.forEach(t=>{const k=t.dataset.k,c=D.cells[k]||{},v=val(k);t.textContent=show(v,c);t.className=(v instanceof XE?'e ':typeof v==='number'?'n ':'')+(c.bg||'');t.style.fontWeight=c.b?700:'';t.style.fontStyle=c.i?'italic':'';t.style.overflow='hidden'});
+ tds.forEach((t,i)=>{const v=val(t.dataset.k);if(typeof v==='string'&&(i%COLS===COLS-1||val(tds[i+1].dataset.k)==null))t.style.overflow='visible';if(typeof v==='number'&&t.scrollWidth>t.clientWidth+1)t.textContent='####'})}
+function refresh(){val=calc(D.cells);draw();drawSel();chart();check();save()}
+
+/* Prüfen */
+const ctx=()=>({raw:k=>D.cells[k]?.v||'',val,cell:k=>D.cells[k]||{},sel:name(box()),chart:D.chart,cd:chartData(D.chart,val),with:o=>calc(D.cells,o)});
+function check(){if(drag)return;const C=ctx(),st=T.st.map((s,i)=>{let ok;if(T.seq||s.once){ok=!!D.st[i];if(!ok&&(!T.seq||T.st.slice(0,i).every((_,j)=>D.st[j]))&&s.ok(C)&&(i===0||!T.seq||D.last!==i-1||D.sig!==sig())){ok=D.st[i]=true;D.last=i;D.sig=sig()}}else ok=s.ok(C);return ok});
+ const first=st.indexOf(false),all=T.st.length&&first<0;if(all&&!D.done)D.done=D.help?1:2;
+ $('steps').innerHTML=T.st.map((s,i)=>{const o=open[i]||0,w=!st[i]&&!edit&&s.why?.(C);return`<li class="${st[i]?'ok':i===first?'now':''}">${s.t}${w?`<div class="why">${esc(w)}</div>`:''}${o>0?`<div class="x">${s.h}</div>`:''}${o>1?`<div class="x"><b>Lösung:</b> ${s.s}</div>`:''}${!st[i]&&o<2?`<div><button class="hb" data-i="${i}">${o?'Lösung zeigen':'Tipp'}</button></div>`:''}</li>`}).join('');
+ const wi=$('win');wi.hidden=!all;if(all){const n=TASKS.filter(t=>!t.free);wi.children[0].textContent='Geschafft!';wi.children[1].textContent=n.every(t=>store.t[t.id]?.done)?'Du hast alle Aufgaben gelöst. Dein Ergebnis steht weiter unten bereit.':'Alle Schritte stimmen.'}
+ nav()}
+const sig=()=>name(box())+snap();
+$('steps').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;open[i]=(open[i]||0)+1;if(open[i]===2)D.help=1;check();save()};
+
+/* Bearbeiten */
+const inp=()=>document.activeElement===$('fb')?$('fb'):$('ce');
+function start(v,where='ce',keep){const k=key(...sel.a);edit={k,v:v??D.cells[k]?.v??'',f2:keep};point=null;const c=$('ce'),t=tds[sel.a[0]*COLS+sel.a[1]];c.hidden=false;c.style.left=t.offsetLeft-1+'px';c.style.top=t.offsetTop-1+'px';c.style.height=t.offsetHeight+1+'px';sync();if(where==='ce'){c.focus({preventScroll:true});c.setSelectionRange(99999,99999)}drawSel()}
+function sync(src){const c=$('ce'),f=$('fb');if(src!==c)c.value=edit.v;if(src!==f)f.value=edit.v;const t=tds[rc(edit.k)[0]*COLS+rc(edit.k)[1]];c.style.width=Math.min(Math.max(t.offsetWidth+1,edit.v.length*9.7+20),$('g').offsetWidth-t.offsetLeft)+'px'}
+function commit(dr=0,dc=0){if(!edit)return;const{k,v}=edit;edit=null;lastTap=[0,''];$('ce').hidden=true;const s=v.trim();
+ change(()=>{let x=s[0]==='='&&s.length>1?upF(s):s,p={};const op=(x.match(/\(/g)||[]).length-(x.match(/\)/g)||[]).length;if(x[0]==='='&&op>0)x+=')'.repeat(op);
+  const m=/^CHF\s*(.+)$/i.exec(x);if(m&&typeof lit(m[1])==='number'){x=m[1];p.nf='chf'}
+  if(typeof lit(x)==='number'){if(x.endsWith('%'))p.nf='pct';else if(D.cells[k]?.nf==='pct'&&x!=='')x+='%'}put(k,{...p,v:x})});
+ if(dr||dc)move(dr,dc);$('g').focus({preventScroll:true})}
+function cancel(){edit=null;$('ce').hidden=true;$('g').focus({preventScroll:true});refresh()}
+const lim=(x,m)=>Math.max(0,Math.min(m-1,x));
+function move(dr,dc,ext){const p=ext?sel.b:sel.a,n=[lim(p[0]+dr,ROWS),lim(p[1]+dc,COLS)];sel=ext?{a:sel.a,b:n}:{a:n,b:n};drawSel();check();save();const t=tds[n[0]*COLS+n[1]],w=$('gw');if(t.offsetLeft+t.offsetWidth>w.scrollLeft+w.clientWidth)w.scrollLeft=t.offsetLeft+t.offsetWidth-w.clientWidth+8;if(t.offsetLeft<w.scrollLeft+40)w.scrollLeft=t.offsetLeft-44}
+for(const el of[$('ce'),$('fb')]){el.addEventListener('input',()=>{if(!edit){const v=el.value;start(v,'fb')}edit.v=el.value;point=null;sync(el);drawSel()});
+ el.addEventListener('focus',()=>{if(el===$('fb')&&!edit)start(undefined,'fb',1)});
+ el.addEventListener('blur',e=>{if(edit&&e.relatedTarget!==$('ce')&&e.relatedTarget!==$('fb')){const f=e.relatedTarget;commit();f?.focus?.({preventScroll:true})}});
+ el.addEventListener('keydown',e=>{e.stopPropagation();if(!edit||e.isComposing)return;const K=e.key;if(K==='Enter'){e.preventDefault();commit(e.shiftKey?-1:1)}else if(K==='Tab'){e.preventDefault();commit(0,e.shiftKey?-1:1)}else if(K==='Escape'){e.preventDefault();cancel()}
+  else if((K==='ArrowDown'||K==='ArrowUp')&&edit.v[0]!=='='){e.preventDefault();commit(K==='ArrowDown'?1:-1)}
+  else if((K==='ArrowLeft'||K==='ArrowRight')&&!edit.f2&&edit.v[0]!=='='&&el===$('ce')){e.preventDefault();commit(0,K==='ArrowLeft'?-1:1)}
+  else if(K==='F4'){e.preventDefault();const p=el.selectionStart;for(const m of edit.v.matchAll(/(\$?)([A-Za-z])(\$?)(\d+)/g))if(p>=m.index&&p<=m.index+m[0].length){const s=m[1]+m[3],n=s==='$$'?['','$']:s===''?['$','$']:m[3]?['$','']:['',''],r=n[0]+m[2].toUpperCase()+n[1]+m[4];edit.v=edit.v.slice(0,m.index)+r+edit.v.slice(m.index+m[0].length);sync();el.setSelectionRange(m.index+r.length,m.index+r.length);point=null;drawSel();break}}})}
+
+/* Maus und Touch */
+const cellAt=e=>{const t=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#g td');return t?rc(t.dataset.k):null};
+$('g').addEventListener('mousedown',e=>{if(e.target!==$('ce'))e.preventDefault()});
+function pointing(){if(!edit||edit.v[0]!=='=')return false;const el=inp(),p=el.selectionStart;return point||/[=+\-*\/^(;:<>&]\s*$/.test(edit.v.slice(0,p))}
+function insRef(a,b){const el=inp();point??={at:el.selectionStart,len:el.selectionEnd-el.selectionStart};const s=name(box({a,b}));edit.v=edit.v.slice(0,point.at)+s+edit.v.slice(point.at+point.len);point.len=s.length;sync();el.setSelectionRange(point.at+s.length,point.at+s.length);drawSel()}
+let lastTap=[0,''];
+$('g').addEventListener('pointerdown',e=>{if(e.button||e.target===$('ce'))return;const h=e.target;
+ if(h===$('fh')){drag={m:'fill',b:box()};$('fl').hidden=false;place($('fl'),drag.b);e.preventDefault();return}
+ const td=h.closest('td');if(td&&pointing()){const p=rc(td.dataset.k);if(td.dataset.k===edit.k)return;drag={m:'ref',a:p};insRef(p,p);return}
+ if(edit)commit();$('g').focus({preventScroll:true});
+ if(h.dataset.col){const c=+h.dataset.col;sel={a:[0,c],b:[ROWS-1,c]};drawSel();check()}else if(h.dataset.row){const r=+h.dataset.row;sel={a:[r,0],b:[r,COLS-1]};drawSel();check()}
+ else if(td){const p=rc(td.dataset.k);sel=e.shiftKey?{a:sel.a,b:p}:{a:p,b:p};drag={m:'sel'};drawSel()}});
+addEventListener('pointermove',e=>{if(!drag)return;const p=cellAt(e);if(!p)return;
+ if(drag.m==='sel'){sel.b=p;drawSel()}else if(drag.m==='ref')insRef(drag.a,p);
+ else{const b=drag.b,dn=p[0]-b[2],rt=p[1]-b[3];drag.to=dn<=0&&rt<=0?null:dn>=rt?[b[0],b[1],p[0],b[3]]:[b[0],b[1],b[2],p[1]];place($('fl'),drag.to||b)}});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;$('fl').hidden=true;if(e.type==='pointercancel'){drawSel();return}if(d.m==='fill'&&d.to){lastTap=[0,''];fill(d.b,d.to)}else if(d.m==='sel'){check();save()}};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+$('g').addEventListener('click',e=>{const now=Date.now();if(e.target===$('fh')){if(now-lastTap[0]<400&&lastTap[1]==='fh'){const b=box();let r=b[2];const side=b[1]>0?b[1]-1:b[3]+1;while(r+1<ROWS&&D.cells[key(r+1,side)]?.v)r++;if(r>b[2])fill(b,[b[0],b[1],r,b[3]])}lastTap=[now,'fh'];return}
+ const k=e.target.closest('td')?.dataset.k;if(!k||edit)return;if(now-lastTap[0]<400&&lastTap[1]===k){start(undefined,'ce',1);lastTap=[0,'']}else lastTap=[now,k]});
+function fill(b,to){change(()=>{const down=to[2]>b[2],n=down?to[2]-b[2]:to[3]-b[3],L=down?b[2]-b[0]+1:b[3]-b[1]+1;
+ for(let o=down?b[1]:b[0];o<=(down?b[3]:b[2]);o++){const at=i=>down?key(b[0]+i,o):key(o,b[1]+i),src=[...Array(L)].map((_,i)=>D.cells[at(i)]?.v||''),out=series(src,n);
+  out.forEach((v,i)=>{const s=D.cells[at(i%L)]||{},d=L*(Math.floor(i/L)+1);if(v[0]==='=')v=shift(v,down?d:0,down?0:d);delete D.cells[at(L+i)];put(at(L+i),{...s,v})})}
+ sel={a:[to[0],to[1]],b:[to[2],to[3]]}})}
+
+/* Befehle */
+const copy=cut=>{const b=box();clip={b,cut,cells:keys().map(k=>[k,D.cells[k]?{...D.cells[k]}:null])};drawSel()};
+function paste(){if(!clip)return $('msg').textContent='Kopiere oder schneide zuerst eine Zelle aus.';const q=clip,b=box(),one=q.cells.length===1;const tg=one&&!q.cut?keys().map(rc):[[b[0],b[1]]];
+ if(q.cut)clip=null;change(()=>{if(q.cut)q.cells.forEach(([k])=>delete D.cells[k]);for(const[r0,c0]of tg)for(const[k,c]of q.cells){const[r,x]=rc(k),dr=r0-q.b[0],dc=c0-q.b[1],R=r+dr,X=x+dc;if(R>=ROWS||X>=COLS)continue;const n=key(R,X);if(c)D.cells[n]={...c,v:q.cut?c.v:shift(c.v,dr,dc)};else delete D.cells[n]}
+ if(!one||q.cut)sel={a:[b[0],b[1]],b:[lim(b[0]+q.b[2]-q.b[0],ROWS),lim(b[1]+q.b[3]-q.b[1],COLS)]}})}
+const tog=(p,on)=>change(()=>{const ks=keys(),all=ks.every(k=>D.cells[k]?.[p]===on);ks.forEach(k=>put(k,{[p]:all?null:on}))});
+const dec=n=>change(()=>{const ks=keys().filter(k=>typeof val(k)==='number');if(!ks.length)return;const c=D.cells[ks[0]],now=c.d??(c.nf==='chf'?2:c.nf==='pct'?0:Math.min(9,(String(+val(ks[0]).toPrecision(10)).split('.')[1]||'').length)),d=Math.max(0,Math.min(6,now+n));ks.forEach(k=>put(k,{d}))});
+const region=()=>{let[r0,c0,r1,c1]=box();const has=(a,b,c,d)=>a>=0&&b>=0&&c<ROWS&&d<COLS&&span(key(a,b)+':'+key(c,d)).some(k=>D.cells[k]?.v);for(let g=1;g;){g=0;if(has(r0-1,c0,r0-1,c1)){r0--;g=1}if(has(r1+1,c0,r1+1,c1)){r1++;g=1}if(has(r0,c0-1,r1,c0-1)){c0--;g=1}if(has(r0,c1+1,r1,c1+1)){c1++;g=1}}return[r0,c0,r1,c1]};
+function sort(dir){const c=sel.a[1],b0=box();let[r0,c0,r1,c1]=b0[0]===b0[2]?region():b0;if(r0===r1)return $('msg').textContent='Klicke zuerst in die Liste, die du sortieren willst.';
+ if(D.cells[key(r0,c)]?.b||typeof val(key(r0,c))==='string'&&typeof val(key(r0+1,c))==='number')r0++;
+ change(()=>{const rows=[];for(let r=r0;r<=r1;r++)rows.push({r,v:val(key(r,c)),x:[...Array(c1-c0+1)].map((_,i)=>D.cells[key(r,c0+i)])});
+ const R=v=>v==null?9:typeof v==='number'?0:1;rows.sort((p,q)=>{const a=p.v,b=q.v;if(a==null||b==null)return R(a)-R(b);return dir*(R(a)-R(b)||(typeof a==='number'?a-b:String(a).localeCompare(String(b),'de')))});
+ rows.forEach((o,i)=>o.x.forEach((x,j)=>{const k=key(r0+i,c0+j);if(x)D.cells[k]={...x,v:shift(x.v||'',r0+i-o.r,0)};else delete D.cells[k]}))})}
+function autosum(){const b=box();if(b[0]!==b[2]||b[1]!==b[3]){const r=b[2]+1;if(r<ROWS&&b[0]!==b[2]){change(()=>{for(let c=b[1];c<=b[3];c++)put(key(r,c),{v:`=SUMME(${key(b[0],c)}:${key(b[2],c)})`});sel={a:[r,b[1]],b:[r,b[3]]}});return}}
+ const[r,c]=sel.a,nu=(y,x)=>y>=0&&x>=0&&typeof val(key(y,x))==='number';let y=r-1,x=c-1;let s='';if(nu(y,c)){while(nu(y-1,c))y--;s=name([y,c,r-1,c])}else if(nu(r,x)){while(nu(r,x-1))x--;s=name([r,x,r,c-1])}
+ sel={a:[r,c],b:[r,c]};start(`=SUMME(${s})`);const p=7,el=$('ce');el.setSelectionRange(p+s.length,p+s.length);point={at:p,len:s.length};drawSel()}
+function addChart(type){let b=box();if(b[0]===b[2]&&b[1]===b[3])b=region();const n={type,range:name(b),title:D.chart?.title||''};if(!chartData(n,val))return $('msg').textContent='Markiere zuerst eine Tabelle mit Zahlen.';change(()=>D.chart=n)}
+const CMD={undo:()=>back(undo,redo),redo:()=>back(redo,undo),cut:()=>copy(true),copy:()=>copy(false),paste,b:()=>tog('b',1),i:()=>tog('i',1),y:()=>change(()=>keys().forEach(k=>put(k,{bg:'y'}))),u:()=>change(()=>keys().forEach(k=>put(k,{bg:'u'}))),o:()=>change(()=>keys().forEach(k=>put(k,{bg:'o'}))),x:()=>change(()=>keys().forEach(k=>put(k,{bg:null}))),chf:()=>change(()=>keys().forEach(k=>put(k,{nf:D.cells[k]?.nf==='chf'&&keys().every(j=>D.cells[j]?.nf==='chf')?null:'chf',d:null}))),pct:()=>change(()=>keys().forEach(k=>put(k,{nf:'pct',d:null}))),dp:()=>dec(1),dm:()=>dec(-1),sum:autosum,az:()=>sort(1),za:()=>sort(-1),col:()=>addChart('col'),line:()=>addChart('line'),pie:()=>addChart('pie')};
+$('tool').innerHTML=[[['undo','↶','Rückgängig (Ctrl+Z)'],['redo','↷','Wiederholen (Ctrl+Y)']],[['cut','Ausschneiden','Ctrl+X'],['copy','Kopieren','Ctrl+C'],['paste','Einfügen','Ctrl+V']],[['b','<b>F</b>','Fett'],['i','<i>K</i>','Kursiv'],['y','','Gelb füllen','light-dark(#ffe58a,#6b5600)'],['u','','Blau füllen','light-dark(#cfe0ff,#24407f)'],['o','','Orange füllen','light-dark(#ffd3bd,#7a3a1c)'],['x','','Keine Füllung','none']],[['chf','CHF','Währung CHF'],['pct','%','Prozentformat'],['dp','.0+','Mehr Nachkommastellen'],['dm','.0−','Weniger Nachkommastellen']],[['sum','Σ Summe','AutoSumme'],['az','A→Z','Aufsteigend sortieren'],['za','Z→A','Absteigend sortieren']],[['col','Säulen','Säulendiagramm einfügen'],['line','Linie','Liniendiagramm einfügen'],['pie','Kreis','Kreisdiagramm einfügen']]].map(g=>`<div>${g.map(([c,l,t,s])=>`<button data-c="${c}" title="${t}" aria-label="${t}"${s?` class="sw" style="--c:${s}"`:''}>${l}</button>`).join('')}</div>`).join('');
+$('tool').addEventListener('mousedown',e=>e.preventDefault());
+$('tool').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(edit)commit();CMD[b.dataset.c]();if(!edit)$('g').focus({preventScroll:true})};
+$('g').addEventListener('keydown',e=>{if(edit)return;const K=e.key,ctl=(e.ctrlKey||e.metaKey)&&!e.altKey;
+ const A={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[K];if(A){e.preventDefault();return move(...A,e.shiftKey)}
+ if(ctl){const c={z:'undo',y:'redo',x:'cut',c:'copy',v:'paste',b:'b',i:'i'}[K.toLowerCase()]||(e.shiftKey&&K.toLowerCase()==='f'?'b':0);if(c){e.preventDefault();CMD[c==='undo'&&e.shiftKey?'redo':c]()}else if(K==='a'){e.preventDefault();sel={a:[0,0],b:[ROWS-1,COLS-1]};drawSel();check()}return}
+ if(K==='Enter'){e.preventDefault();move(e.shiftKey?-1:1,0)}else if(K==='Tab'){const n=sel.a[1]+(e.shiftKey?-1:1);if(n>=0&&n<COLS){e.preventDefault();move(0,e.shiftKey?-1:1)}}
+ else if(K==='Delete'||K==='Backspace'){e.preventDefault();change(()=>keys().forEach(k=>put(k,{v:''})))}else if(K==='F2'){e.preventDefault();start(undefined,'ce',1)}else if(K==='Escape'){clip=null;drawSel()}
+ else if(K==='Dead')start('');else if(K.length===1){e.preventDefault();start(K)}});
+$('reset').onclick=()=>{edit=null;$('ce').hidden=true;const d=D.done,h=D.help;D=store.t[T.id]={cells:startCells(T),chart:null,st:[],done:d,help:h};go(T.id)};
+
+/* Diagramm */
+function chart(){const c=D.chart,d=chartData(c,val);$('chart').hidden=!c;if(!c)return;if(document.activeElement!==$('ct'))$('ct').value=c.title||'';if(!d){$('cs').textContent='Keine Zahlen im markierten Bereich.';return}
+ const W=520,H=270,P=['var(--blue)','light-dark(#e8622c,#ff9a6b)','light-dark(#c79a00,#ffd95c)','light-dark(#7c3aed,#bfa0ff)','light-dark(#0f8f8f,#66d6d6)','var(--soft)'];let s='';const vs=d.series.flatMap(x=>x.v);
+ if(c.type==='pie'){const v=d.series[0].v.map(x=>Math.max(0,x)),t=v.reduce((a,b)=>a+b,0)||1;let a=-Math.PI/2;v.forEach((x,i)=>{const z=a+x/t*2*Math.PI,q=(r,w)=>`${135+r*Math.cos(w)} ${135+r*Math.sin(w)}`;s+=x===t?`<circle cx="135" cy="135" r="115" fill="${P[i%6]}"/>`:`<path d="M135 135L${q(115,a)}A115 115 0 ${z-a>Math.PI?1:0} 1 ${q(115,z)}Z" fill="${P[i%6]}" stroke="var(--bg)" stroke-width="2"/>`;s+=`<rect x="285" y="${30+i*24}" width="14" height="14" fill="${P[i%6]}"/><text x="306" y="${42+i*24}">${esc(d.labels[i])}: ${show(x/t,{nf:'pct'})}</text>`;a=z})}
+ else{const mx=Math.max(0,...vs),mn=Math.min(0,...vs),raw=(mx-mn||1)/4,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(x=>x*m>=raw)*m,lo=Math.floor(mn/st)*st,hi=Math.ceil(mx/st)*st||st,y=v=>H-34-(v-lo)/(hi-lo)*(H-60),n=d.labels.length,bw=(W-60)/n;
+  for(let g=lo;g<=hi+st/9;g+=st)s+=`<path d="M50 ${y(g)}H${W-10}" stroke="var(--line)"/><text x="44" y="${y(g)+4}" text-anchor="end">${+g.toPrecision(6)}</text>`;
+  d.labels.forEach((l,i)=>s+=`<text x="${50+bw*(i+.5)}" y="${H-12}" text-anchor="middle">${esc(l.length>bw/7.5?l.slice(0,Math.max(2,bw/7.5-1))+'…':l)}</text>`);
+  d.series.forEach((o,j)=>{const k=d.series.length;if(c.type==='col')o.v.forEach((v,i)=>s+=`<rect x="${50+bw*i+bw*.15+bw*.7/k*j}" width="${bw*.7/k}" y="${Math.min(y(v),y(0))}" height="${Math.abs(y(v)-y(0))}" fill="${P[j%6]}"/>`);else s+=`<polyline fill="none" stroke="${P[j%6]}" stroke-width="3" points="${o.v.map((v,i)=>`${50+bw*(i+.5)},${y(v)}`).join(' ')}"/>`+o.v.map((v,i)=>`<circle cx="${50+bw*(i+.5)}" cy="${y(v)}" r="4.5" fill="${P[j%6]}"/>`).join('');if(k>1)s+=`<text x="${60+j*110}" y="14" style="fill:${P[j%6]};font-weight:600">${esc(o.n)}</text>`})}
+ $('cs').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagramm ${esc(c.title||'')}">${s}</svg>`}
+$('ct').addEventListener('input',()=>{D.chart.title=$('ct').value;check();save()});$('cx').onclick=()=>change(()=>D.chart=null);
+
+/* Ergebnis */
+function result(){const real=TASKS.filter(t=>!t.free),n=real.filter(t=>store.t[t.id]?.done).length;return`Office Academy · Excel: ${store.name||'(ohne Namen)'}\n${new Date().toLocaleDateString('de-CH')}, ${n} von ${real.length} Lernzielen erreicht\n`+CHAPS.map((c,i)=>`\n${i<5?'Challenge '+(i+1)+' · ':''}${c.n}${store.q?.[i]!=null?` (Basics-Check ${store.q[i]}/5)`:''}\n`+c.tasks.filter(t=>!t.free).map(t=>`- ${t.n}: ${{2:'selber gelöst',1:'mit Lösungshilfe'}[store.t[t.id]?.done]||'noch offen'}`).join('\n')).join('\n')}
+$('who').addEventListener('input',()=>{store.name=$('who').value;$('res').textContent=result();$('copy').textContent='Ergebnis kopieren';save()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result());$('copy').textContent='Kopiert'}catch{const r=document.createRange();r.selectNodeContents($('res'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Markiert, jetzt Ctrl+C drücken'}};
+
+function boot(d){let s=d?.store;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s?.t)store={...store,...s};$('who').value=store.name;const h=location.hash.slice(1);go(TASKS.some(t=>t.id===h)?h:store.cur,0)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({store}));if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+addEventListener('resize',()=>{if(T)drawSel()});
+/* Im Lernatelier eingebettet: Höhe an die Seite melden, wie bei Office Academy · Word */
+let inSite=false;try{inSite=window.parent!==window&&!!window.parent.location.href}catch{}
+if(inSite&&'ResizeObserver'in window){document.documentElement.classList.add('embedded');let last;const ro=new ResizeObserver(()=>{const h=Math.ceil(document.body.getBoundingClientRect().height);if(!h||h===last)return;last=h;window.parent.postMessage({projectGuideHeight:h},'*')});ro.observe(document.body)}
+}
+</script>
+</body></html>

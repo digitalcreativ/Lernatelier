@@ -2,6 +2,11 @@
 
 ## 30.12.2026
 
+### Office Academy · Excel · Eigene Projekte, Tool neu im Lernatelier
+- Das Excel-Tool liegt neu direkt im Lernatelier unter `projekte/office-excel/` (mit Kompetenzplan, Lernzielen und Selbsttests). Der Knopf **«5 Challenges & Projekte»** öffnet es in einem neuen Tab. Ab jetzt nur noch hier weiterbearbeiten. Das Repository `Excel-Grundlagen` enthält die frühere Version.
+- Neuer Bereich **«Eigene Projekte»**: Mein Budget, Meine Gästeliste (mit erfundenen Adressen) und Party-Einkauf.
+- Challenge 1 mit Gästeliste, Challenge 4 mit Einkauf fürs Geburtstagsfest und Handy-Akku. Das Zeichen $ in Formeln ist in Challenge 5 deutlicher erklärt. Beträge in CHF.
+
 ### Wahlfach Informatik · Office Academy · Excel
 - **«Office Academy · Excel»** (Kapitel 02) in der **2. Oberstufe** nach «Office Academy · Word» ergänzt. Der Knopf **«5 Challenges»** öffnet das eigenständige Tool https://digitalcreativ.github.io/Excel-Grundlagen/ in einem neuen Tab, damit der Fortschritt zuverlässig im Browser gespeichert bleibt. Dazu der Direktlink **«Easy4me · Excel»**.
 
