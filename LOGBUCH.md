@@ -1,5 +1,15 @@
 # Logbuch Lernatelier
 
+## 30.12.2026
+
+### Textiles Gestalten · Flexfolie interaktiv (Schriftzug und Grafik)
+- Die Anleitungen **«Schriftzug mit Flexfolie»** und **«Grafik mit Flexfolie»** zeigen neu einen Schritt nach dem anderen und nutzen dasselbe Werkzeug. Am Start wählen die Lernenden: Schriftzug oder Grafik (Stern, Herz, Smiley, Sternschnuppe), Kleidungsstück (Hoodie, Sweater, T-Shirt, Jogginghose mit Bündchen oder mit Saum, Shorts), Position sowie Folien- und Stofffarbe. Der Wechsel zwischen Schriftzug und Grafik behält Kleidungsstück und Farben.
+- Die **Positionen** entsprechen dem Plakat «Verzierung positionieren» (gleiche Nummern), dazu «Eigene Position» mit Vorder- und Rückseite. Grösse und Text bei «Position festlegen» passen sich an.
+- Übungen: Grösse, Schrift testen, Nachzeichnen (Schwellenwert), Spiegeln, Folie einlegen, Entgittern, Position, Timer zum Pressen. Zum Abschluss das fertige Kleidungsstück und eine Checkliste.
+- Dateien in `projekte/flexfolie-tool/`: `tool.js` (oben im Abschnitt DATEN lassen sich Farben, Grössen und Positionen ändern), `tool.css`, `kleider.js` (Zeichnungen aus den Skizzen). **Der Ordner muss mit hochgeladen werden.**
+- Mit **«Alle Schritte anzeigen»** erscheint die bisherige Ansicht. Texte der Anleitungen und PDFs unverändert. Die Auswahl wird nur im Browser des Geräts gespeichert; «Neu beginnen» auf der letzten Seite setzt alles zurück.
+- Noch lokal zum Testen.
+
 ## 29.12.2026
 
 ### Textiles Gestalten · Neue Zeichnungen bei den Flexfolie-Anleitungen
