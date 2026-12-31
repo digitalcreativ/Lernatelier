@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Der Znüni-Dieb</title>
+<meta name="claude:search" content="Detektivspiel auf Deutsch zum Einstieg in Excel. Spielerinnen und Spieler lösen fünf kleine Fälle in einem Tabellenblatt: Zellen finden, Bereiche markieren, ausschneiden, ausfüllen und Formeln schreiben. Mit gezeichneten Verdächtigen, violettem Nachtgang als Kopfbild und Pixelbild-Bonus. Auch: Excel-Krimi, Escape-Spiel, Tabellenkalkulation-Lernspiel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19111f);--ink:light-dark(#241430,#f5eefa);--soft:light-dark(#66586f,#c0b3ca);--line:light-dark(#d9cfe0,#4a3c55);--head:light-dark(#f2ecf6,#2a1f33);--pl:#2f1740;--pink:light-dark(#b3005b,#ff8fc2);--ok:light-dark(#0b7a43,#5fd498);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}p{margin:.5rem 0;max-width:62ch}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+.b{min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:var(--pink);color:var(--bg);font-weight:700}
+.b2{min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:10px;background:none;font-weight:600}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--pl);color:#fff;overflow:hidden}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:16px}
+.ti{padding-block:20px}h1{font-size:clamp(32px,5vw,52px);font-weight:800}.ti p{margin:8px 0 0;color:#e6d8f0}
+#sc{display:block;width:100%}
+#pg{display:flex;gap:6px;margin-top:14px}#pg i{height:9px;flex:1;max-width:60px;border-radius:5px;background:#ffffff33}#pg i.d{background:#ff8fc2}#pg i.n{background:#fff}
+@media(max-width:640px){header .w{grid-template-columns:minmax(0,1fr)}#sc{max-height:130px}.ti{padding-bottom:0}}
+</style>
+<header><div class="w"><div class="ti"><h1>Wer hat den Znüni geklaut?</h1><p>Ein Krimi in einer Tabelle</p><div id="pg" aria-hidden="true"></div></div>
+<svg id="sc" viewBox="0 0 520 210" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2a62"/><stop offset="1" stop-color="#3a1f4e"/></linearGradient></defs>
+<path d="M0 0H520V160H0z" fill="url(#fl)"/><path d="M0 160H520V210H0z" fill="#24102f"/>
+<g fill="#5d3978"><path d="M20 30h54v130H20zM80 30h54v130H80zM140 30h54v130h-54zM386 30h54v130h-54zM446 30h54v130h-54z"/></g><g fill="#3a1f4e"><path d="M30 42h34v5H30zM30 52h34v5H30zM90 42h34v5H90zM90 52h34v5H90zM150 42h34v5h-34zM150 52h34v5h-34zM396 42h34v5h-34zM396 52h34v5h-34zM456 42h34v5h-34zM456 52h34v5h-34z"/><circle cx="66" cy="96" r="3"/><circle cx="126" cy="96" r="3"/><circle cx="186" cy="96" r="3"/><circle cx="432" cy="96" r="3"/><circle cx="492" cy="96" r="3"/></g>
+<path d="M520 120L250 60V210H520z" fill="#ffe9a8" opacity=".28"/>
+<path d="M240 172h110v-6q0-8-10-8h-90q-10 0-10 8z" fill="#8d6bb0"/><ellipse cx="295" cy="156" rx="52" ry="9" fill="#fff"/><ellipse cx="295" cy="154" rx="36" ry="5" fill="#ddd0e8"/>
+<g fill="#e09a45"><circle cx="280" cy="152" r="3"/><circle cx="300" cy="154" r="2.4"/><circle cx="312" cy="151" r="2"/><circle cx="222" cy="184" r="3"/><circle cx="198" cy="190" r="2.6"/><circle cx="172" cy="186" r="3"/><circle cx="140" cy="194" r="2.4"/></g>
+<g transform="translate(76 92)"><path d="M0 74q0-40 30-40t30 40v28H0z" fill="#140819"/><circle cx="30" cy="20" r="20" fill="#140819"/><path d="M-4 10h68v6H-4zM12-16h36v28H12z" fill="#140819"/><circle cx="37" cy="20" r="3.4" fill="#fff"/><circle cx="23" cy="20" r="3.4" fill="#fff"/><path d="M50 52l34-12 4 8-34 18z" fill="#140819"/><path d="M80 44q4-22 28-16-8 6-6 18-12 10-22-2z" fill="#e8a550"/><path d="M88 32l6 14M97 28l2 14" stroke="#b56f22" stroke-width="2"/></g></svg></div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-block:22px 40px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}}
+h2{font-size:30px;font-weight:800}#task{font-size:20px;font-weight:600;margin:12px 0 6px}
+#fb{min-height:54px;padding:12px 16px;border-radius:10px;background:var(--head);margin:10px 0}#fb.g{background:var(--ok);color:var(--bg);font-weight:600}#fb.r{background:none;box-shadow:inset 0 0 0 2px var(--bad);color:var(--bad);font-weight:600}
+#gw{overflow-x:auto}#g{position:relative;width:max-content;user-select:none;-webkit-user-select:none;margin:6px 0 10px;padding:0 8px 8px 0}
+#g table{border-collapse:separate;border-spacing:0;border:solid var(--line);border-width:1px 0 0 1px}
+#g th{background:var(--head);font-weight:600;font-size:15px;width:34px;height:34px;border:solid var(--line);border-width:0 1px 1px 0;padding:0}
+#g td{height:44px;border:solid var(--line);border-width:0 1px 1px 0;padding:0 6px;text-align:center;font-size:15px;cursor:cell;font-weight:600;background:var(--bg)}
+#g.drag td{touch-action:none}#g td.q{background:var(--head)}#g td.f{background:light-dark(#d5f2e1,#1d4d35)}#g td.s{box-shadow:inset 0 0 0 3px var(--pink)}#g td.c{outline:2px dashed var(--ink);outline-offset:-4px}
+#h{position:absolute;width:16px;height:16px;margin:-9px;background:var(--pink);border:2px solid var(--bg);cursor:crosshair;touch-action:none}#h::after{content:"";position:absolute;inset:-12px}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#in{height:46px;border:2px solid var(--pink);border-radius:10px;background:none;padding:0 12px;width:min(100%,250px);font:600 18px ui-monospace,Consolas,monospace}
+.pal button{width:46px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--k)}.pal [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#lst{white-space:pre-wrap;font:600 16px/1.6 ui-monospace,Consolas,monospace;background:var(--head);padding:12px 14px;border-radius:10px;overflow-wrap:anywhere;margin:8px 0}
+</style>
+<main class="w"><section id="play" aria-label="Fall"><h2 id="t"></h2><p id="i"></p><p id="task"></p><div id="fb" role="status"></div><div id="gw"><div id="g"></div></div><div id="x"></div></section>
+<style>
+#sus{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+#sus button{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 0 10px;text-align:left;overflow:hidden;font-size:14.5px;line-height:1.45;display:block;position:relative}
+#sus svg{display:block;width:100%;height:96px;background:#e9def1}#sus b{display:block;padding:7px 10px 2px;font-size:16px}#sus span{display:block;padding:0 10px}
+#sus.pick button:not([disabled]):hover{border-color:var(--pink)}#sus.pick button:not([disabled]){border-color:var(--ink)}
+#sus button[disabled]{cursor:default;color:var(--ink)}#sus .out{opacity:.55}#sus .out::after{content:"raus";position:absolute;top:34px;left:50%;transform:translateX(-50%) rotate(-12deg);background:var(--bad);color:var(--bg);font-weight:800;font-size:20px;padding:0 14px;border-radius:6px}
+#sus .hl{color:var(--pink);font-weight:700}
+</style>
+<section aria-label="Verdächtige"><h2>Die Verdächtigen</h2><p id="sh"></p><div id="sus"></div></section></main>
+<style>footer{background:var(--head);padding-block:16px;font-size:14.5px}footer p{margin:0 0 8px}</style>
+<footer><div class="w"><p>Alle Figuren sind erfunden. Kein Gipfeli kam ernsthaft zu Schaden. Dein Spielstand bleibt nur in diesem Browser.</p><button class="b2" id="new">Spiel neu starten</button></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='znuenidieb-1',L=c=>String.fromCharCode(65+c),K=(r,c)=>L(c)+(r+1),P=k=>[+k.slice(1)-1,k.charCodeAt(0)-65];
+const span=s=>{const[a,b=a]=s.split(':').map(P),o=[];for(let r=Math.min(a[0],b[0]);r<=Math.max(a[0],b[0]);r++)for(let c=Math.min(a[1],b[1]);c<=Math.max(a[1],b[1]);c++)o.push(K(r,c));return o};
+const rng=(a,b)=>{const x=K(Math.min(a[0],b[0]),Math.min(a[1],b[1])),y=K(Math.max(a[0],b[0]),Math.max(a[1],b[1]));return x===y?x:x+':'+y};
+/* ---------- Verdächtige: Schuhe, Hut, Ort um 9 Uhr, Spind, ausgegeben ---------- */
+const eyes=(x,y,d=18)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#241430"/><circle cx="${x+d}" cy="${y}" r="3.6" fill="#241430"/>`;
+const SU=[
+{id:'hamster',n:'Hamster Herbert',f:[2,'ja','im Gang',22,14],p:`<ellipse cx="75" cy="92" rx="44" ry="30" fill="#d28b3f"/><circle cx="75" cy="58" r="30" fill="#e7a456"/><ellipse cx="56" cy="68" rx="14" ry="12" fill="#f6d3a4"/><ellipse cx="94" cy="68" rx="14" ry="12" fill="#f6d3a4"/><circle cx="50" cy="34" r="8" fill="#d28b3f"/><circle cx="100" cy="34" r="8" fill="#d28b3f"/>${eyes(65,52,20)}<path d="M71 61h8l-4 5zM72 68h6v7h-6z" fill="#fff" stroke="#7a4a17"/><path d="M58 32h34v-4H58zM65 28h20V12H65z" fill="#b3005b"/>`},
+{id:'dackel',n:'DJ Dackel',f:[44,'nein','im Gang',19,14],p:`<path d="M44 96q0-24 31-24t31 24z" fill="#2f7f8c"/><ellipse cx="75" cy="46" rx="25" ry="26" fill="#8a4b25"/><path d="M51 34q-16 6-12 40 14 2 16-22zM99 34q16 6 12 40-14 2-16-22z" fill="#5f3014"/><ellipse cx="75" cy="60" rx="15" ry="11" fill="#c98853"/><ellipse cx="75" cy="54" rx="6" ry="4.5" fill="#241430"/>${eyes(65,41,20)}<path d="M47 42q0-32 28-32t28 32" fill="none" stroke="#241430" stroke-width="6"/><rect x="40" y="36" width="13" height="21" rx="6" fill="#b3005b"/><rect x="97" y="36" width="13" height="21" rx="6" fill="#b3005b"/>`},
+{id:'oma',n:'Oma Olga',f:[42,'ja','beim Yoga',27,14],p:`<path d="M36 96q2-28 39-28t39 28z" fill="#7d55b5"/><circle cx="75" cy="50" r="25" fill="#f3c9a5"/><path d="M48 50q-6-26 27-28 33 2 27 28-6-14-27-14t-27 14z" fill="#e8e4ec"/>${eyes(64,52,22)}<g fill="none" stroke="#241430" stroke-width="2.4"><circle cx="64" cy="52" r="9"/><circle cx="86" cy="52" r="9"/><path d="M73 52h4M66 67q9 6 18 0"/></g><ellipse cx="75" cy="28" rx="40" ry="7" fill="#d23f6e"/><path d="M54 27q0-20 21-20t21 20z" fill="#d23f6e"/><circle cx="92" cy="22" r="6" fill="#ffd34d"/>`},
+{id:'robo',n:'Robo Rüdiger',f:[50,'ja','im Gang',7,14],p:`<rect x="42" y="74" width="66" height="26" rx="4" fill="#7e8b99"/><rect x="48" y="30" width="54" height="40" rx="7" fill="#aebac6"/><rect x="66" y="68" width="18" height="8" fill="#5f6b78"/><circle cx="63" cy="47" r="8" fill="#fff"/><circle cx="87" cy="47" r="8" fill="#fff"/>${eyes(64,48,24)}<path d="M61 60h28v5H61z" fill="#33404c"/><path d="M68 60v5M75 60v5M82 60v5" stroke="#aebac6" stroke-width="2"/><path d="M46 30h58v-5H46zM58 25h34V8H58z" fill="#33404c"/><path d="M58 21h34v-5H58z" fill="#ff8fc2"/>`},
+{id:'rita',n:'Rita Rakete',f:[41,'ja','im Gang',31,9],p:`<path d="M38 96q2-26 37-26t37 26z" fill="#e0592a"/><path d="M48 40q-8 34 2 44h50q10-10 2-44z" fill="#7a2f12"/><circle cx="75" cy="52" r="24" fill="#c98b62"/>${eyes(65,52,20)}<path d="M66 64q9 8 18 0" fill="none" stroke="#241430" stroke-width="2.6"/><path d="M50 40q0-26 25-26t25 26z" fill="#2c62b8"/><path d="M92 40h26v-6H94z" fill="#1d4688"/><path d="M75 20l3 6 7 1-5 5 1 6-6-3-6 3 1-6-5-5 7-1z" fill="#ffd34d"/>`},
+{id:'prof',n:'Professor Pfannkuchen',f:[43,'ja','im Gang',24,14],p:`<path d="M36 96q2-26 39-26t39 26z" fill="#fff"/><path d="M68 72h14l-7 20z" fill="#b3005b"/><circle cx="75" cy="50" r="25" fill="#f0c096"/><path d="M50 46q-12-2-10 12 8 4 12-2zM100 46q12-2 10 12-8 4-12-2z" fill="#f2eef5"/>${eyes(65,50,20)}<path d="M58 62q8-8 17-1 9-7 17 1-8 8-17 3-9 5-17-3z" fill="#e2dbe8"/><path d="M42 32h66v-5H42zM54 27h42V5H54z" fill="#7a4a21"/><path d="M54 25h42v-6H54z" fill="#c62f3f"/>`}];
+const FN=['Schuhgrösse','Hut','Um 9 Uhr','Spind Nr.','Ausgegeben'];
+/* ---------- Die fünf Fälle ---------- */
+const RO=[
+{t:'Fall 1: Der Tatort',i:'Um 9 Uhr ist ein Gipfeli verschwunden. Der Boden ist eine Tabelle: Spalten haben Buchstaben, Zeilen haben Zahlen.',m:'click',c:6,r:6,cw:66,
+ st:[['B2','Untersuche die Zelle B2.','Eine Socke. Sie riecht nach Käse.'],['E4','Schau in E4 nach.','Ein Kaugummi. Er klebt jetzt an deinem Finger.'],['A6','Was liegt in A6?','Krümel! Eindeutig Gipfeli.'],['F1','Da bewegt sich etwas in F1!','Eine Spinne. Sie verweigert die Aussage.'],['D5','Letzte Stelle: D5.','Ein Schuhabdruck. Und was für einer!']],
+ cl:'Der Schuhabdruck ist grösser als 40. Wer kann es nicht gewesen sein?',f:0,a:'hamster',y:'Richtig. Mit Schuhgrösse 2 hinterlässt Herbert höchstens Punkte.'},
+{t:'Fall 2: Das Phantombild',i:'Die Kamera war kaputt, aber sie hat Pixel gespeichert. Markiere Bereiche: auf die erste Zelle klicken, Maustaste gedrückt halten und bis zur letzten ziehen. B2:D2 heisst «von B2 bis D2».',m:'range',c:7,r:6,cw:52,
+ st:[['C1:E1','Markiere den Bereich C1:E1.','Hmm. Ein brauner Strich.','#7a4a21'],['C2:E3','Jetzt über zwei Zeilen: C2:E3.','Ein Kasten? Ein Toaster?','#7a4a21'],['C4:E4','Markiere C4:E4.','Ein rotes Band. Kein Toaster.','#c62f3f'],['A5:G5','Zum Schluss A5:G5.','Aha! Ein Hut!','#7a4a21']],
+ cl:'Der Dieb trägt einen Hut. Wer fällt weg?',f:1,a:'dackel',y:'Richtig. DJ Dackel trägt nur Kopfhörer. Er hat auch nichts gehört.'},
+{t:'Fall 3: Der zerrissene Zettel',i:'Im Abfall lag ein Zettel in Stücken. Bringe die Wörter in Zeile 1. Ausschneiden: Das Wort zieht um. Kopieren: Das Wort bleibt und es gibt ein zweites.',m:'move',c:5,r:6,cw:88,
+ g:{C3:'Treffpunkt',B5:'9 Uhr',E4:'im',A3:'Gang'},
+ st:[['x','C3','A1','Klicke auf C3 und dann auf «Ausschneiden». Klicke auf A1 und dann auf «Einfügen».','Das erste Wort sitzt.'],['x','B5','B1','Schneide B5 aus und füge es in B1 ein.','Es wird spannend.'],['x','E4','C1','Schneide E4 aus und füge es in C1 ein.','Fast lesbar!'],['x','A3','D1','Schneide A3 aus und füge es in D1 ein.','Treffpunkt 9 Uhr im Gang!'],['c','D1','D6','Für die Akte: Kopiere D1 nach D6. Das Original bleibt stehen.','Beweis gesichert. Zweimal.']],
+ cl:'Um 9 Uhr war der Dieb im Gang. Wer hat ein Alibi?',f:2,a:'oma',y:'Richtig. Oma Olga stand im Yoga auf dem Kopf. Es gibt Fotos.'},
+{t:'Fall 4: Das Zahlenschloss',i:'Ein Schrank ist verschlossen. Unten rechts an der Markierung ist ein kleines Quadrat. Ziehe daran, und die Tabelle setzt die Reihe selber fort.',m:'fill',c:3,r:7,cw:110,g:{A1:'Montag',B1:'3',B2:'6'},
+ st:[['A1:A1','A5',['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'],'Ziehe das Quadrat von A1 bis A5.','Die Wochentage kommen von allein. Danke, Tabelle!'],['B1:B2','B6',['3','6','9','12','15','18'],'Ziehe das Quadrat von B2 bis B6.','Klick, klick, klick … Die Zahlen laufen!'],['code','18','','Welche Zahl steht in B6? Das ist der Code.','Der Schrank geht auf. Darin: eine leere Znünibox.']],
+ cl:'Im Schrank steht: «Mein Spind hat eine Nummer über 18.» Wer scheidet aus?',f:3,a:'robo',y:'Richtig. Rüdiger hat Spind 7. Ausserdem isst er nur Batterien.'},
+{t:'Fall 5: Der Kassenzettel',i:'Der Dieb hat am Kiosk noch Kakao gekauft. Lass die Tabelle rechnen. Jede Formel beginnt mit =. Mal ist der Stern *.',m:'formula',c:4,r:4,cw:104,g:{A1:'Was',B1:'Preis',C1:'Anzahl',D1:'Kosten',A2:'Nussstange',B2:'2',C2:'3',A3:'Kakao',B3:'4',C3:'2',A4:'Total'},
+ st:[['D2',['=B2*C2','=C2*B2'],'6','Kosten der Nussstangen in D2: Tippe = und klicke auf B2. Tippe * und klicke auf C2. Drücke Enter.','6 Franken. Du hast der Tabelle gerade etwas befohlen!'],['D3',['=B3*C3','=C3*B3'],'8','Dasselbe für den Kakao in D3.','8 Franken. Der Durst war gross.'],['D4',['=SUMME(D2:D3)','=D2+D3','=D3+D2'],'14','Total in D4: Tippe =SUMME(D2:D3) und drücke Enter.','14 Franken. Jetzt haben wir ihn. Oder sie!']],
+ cl:'Der Dieb hat genau 14 Franken ausgegeben. Wer war es nicht?',f:4,a:'rita',y:'Richtig. Rita hat nur 9 Franken ausgegeben. Es bleibt eine Person übrig!'}];
+let S={r:-1,s:0,ph:'play',out:[],g:{},fc:{}},sel=null,clip=null,drag=null,B={c:'#ffc83d',g:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const say=(t,c='')=>{$('fb').textContent=t;$('fb').className=c};
+const step=()=>RO[S.r]?.st[S.s];
+const words={click:s=>s[1],range:s=>s[1],move:s=>s[3],fill:s=>s[3],formula:s=>s[3]},done={click:s=>s[2],range:s=>s[2],move:s=>s[4],fill:s=>s[4],formula:s=>s[4]};
+
+function grid(c,r,cw,cls=''){$('g').className=cls;$('g').innerHTML=`<table><tr><th></th>${[...Array(c)].map((_,x)=>`<th>${L(x)}</th>`).join('')}</tr>${[...Array(r)].map((_,y)=>`<tr><th>${y+1}</th>${[...Array(c)].map((_,x)=>`<td data-k="${K(y,x)}" style="min-width:${cw}px"></td>`).join('')}</tr>`).join('')}</table>`}
+const td=k=>document.querySelector(`#g td[data-k="${k}"]`);
+function paint(){if(!sel&&S.ph==='play'&&RO[S.r]?.m==='fill'&&step()[0]!=='code')sel=step()[0].replace(/^(\w+):\1$/,'$1');document.querySelectorAll('#g td').forEach(t=>{const k=t.dataset.k;t.textContent=S.g[k]??'';t.className=S.fc[k]==='f'?'f':'';t.style.background=S.fc[k]?.[0]==='#'?S.fc[k]:'';if(sel&&span(sel).includes(k))t.classList.add('s');if(clip?.k===k)t.classList.add('c')});
+ let h=$('h');h?.remove();const s=step();if(RO[S.r]?.m==='fill'&&S.ph==='play'&&s[0]!=='code'){const e=td(span(s[0]).at(-1));h=document.createElement('div');h.id='h';h.title='Ausfüllkästchen';h.style.left=e.offsetLeft+e.offsetWidth+'px';h.style.top=e.offsetTop+e.offsetHeight+'px';$('g').append(h)}}
+function suspects(){const pick=S.ph==='clue'||S.ph==='acc',f=RO[S.r]?.f;$('sus').className=pick?'pick':'';
+ $('sh').textContent=pick?'Vergleiche den Hinweis mit den Angaben. Klicke dann auf eine Person.':S.ph==='end'?'Der Fall ist gelöst.':S.out.length?`${S.out.length} von 6 sind schon raus.`:'Alle sechs waren heute im Schulhaus.';
+ $('sus').innerHTML=SU.map(p=>{const o=S.out.includes(p.id);return`<button data-s="${p.id}" class="${o?'out':''}" ${pick&&!o?'':'disabled'}><svg viewBox="0 0 150 100" aria-hidden="true">${p.p}</svg><b>${p.n}</b>${p.f.map((v,i)=>`<span class="${S.ph==='clue'&&i===f?'hl':''}">${FN[i]}: ${v}${i===4?' Fr.':''}</span>`).join('')}</button>`}).join('')}
+function head(){$('pg').innerHTML=RO.map((_,i)=>`<i class="${i<S.r||S.ph==='end'||S.ph==='acc'||S.ph==='bonus'?'d':i===S.r?'n':''}"></i>`).join('')}
+function show(msg,cls){const R=RO[S.r],s=step();head();suspects();$('x').innerHTML='';$('gw').hidden=S.r<0||S.ph==='acc'||S.ph==='end';
+ if(S.r<0){$('t').textContent='Dein Auftrag';$('i').textContent='Im Lehrerzimmer fehlt das letzte Gipfeli. Sechs Verdächtige, fünf Hinweise, eine Tabelle. Du leitest die Ermittlung.';$('task').textContent='Du brauchst kein Vorwissen. Spiele allein oder zu zweit.';say('Nach jedem Fall bekommst du einen Hinweis und streichst eine Person von der Liste.');$('x').innerHTML='<button class="b" id="go">Ermittlung starten</button>';return}
+ if(S.ph==='end')return end();if(S.ph==='bonus')return bonus();
+ $('t').textContent=S.ph==='acc'?'Die Auflösung':R.t;$('i').textContent=S.ph==='acc'?'Alle Hinweise sind ausgewertet.':R.i;
+ if(S.ph!=='acc'){grid(R.c,R.r,R.cw,R.m==='range'||R.m==='fill'?'drag':'');paint()}
+ if(S.ph==='clue'){$('task').textContent=R.cl;say(msg||'Hinweis gefunden! Schau bei den Verdächtigen nach.',cls??'g')}
+ else if(S.ph==='acc'){$('task').textContent='Wer hat den Znüni geklaut? Klicke auf die Person.';say(msg||'',cls??'g')}
+ else{$('task').textContent=`${S.s+1} von ${R.st.length}: ${words[R.m](s)}`;say(msg||'Los geht’s.',cls);
+  if(R.m==='move')$('x').innerHTML='<div class="r"><button class="b2" data-a="x">Ausschneiden</button><button class="b2" data-a="c">Kopieren</button><button class="b" data-a="v">Einfügen</button></div><p>Schneller mit der Tastatur: Ctrl + X, Ctrl + C und Ctrl + V. Am Mac nimmst du Cmd.</p>';
+  if(s[0]==='code')$('x').innerHTML='<form class="r" id="fo"><input id="in" inputmode="numeric" aria-label="Code" autocomplete="off"><button class="b">Öffnen</button></form>';
+  if(R.m==='formula'){$('x').innerHTML=`<form class="r" id="fo"><b>${s[0]}</b><input id="in" aria-label="Formel für ${s[0]}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="b">Enter</button></form>`;sel=s[0];paint();$('in').focus({preventScroll:true})}}
+ save()}
+function next(){const R=RO[S.r],t=done[R.m](step());S.s++;clip=null;sel=null;if(S.s>=R.st.length){S.ph='clue';S.s=R.st.length-1;show(t+' Schau jetzt bei den Verdächtigen nach.','g')}else show(t,'g')}
+function begin(r){S.r=r;S.s=0;S.ph='play';S.g={...(RO[r].g||{})};S.fc={};sel=clip=null;show();$('play').scrollIntoView({block:'start'})}
+const name=k=>`Spalte ${k[0]}, Zeile ${k.slice(1)}`;
+
+/* ---------- Eingaben ---------- */
+const at=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#g td')?.dataset.k;
+$('g').addEventListener('mousedown',e=>e.preventDefault());
+$('g').addEventListener('pointerdown',e=>{if(e.button)return;const k=e.target.closest('td')?.dataset.k;
+ if(S.ph==='bonus'){if(k){drag={m:'p',on:B.g[k]!==B.c};dot(k)}return}
+ if(S.ph!=='play')return;const m=RO[S.r].m;
+ if(e.target.id==='h'){drag={m:'f',to:null};e.preventDefault();return}if(!k)return;
+ if(m==='range'){drag={m:'r',a:k,b:k};sel=k;paint()}
+ else if(m==='formula'){const i=$('in'),p=i.selectionStart;if(!i.value.startsWith('='))return say('Zuerst kommt das =. Tippe es ein und klicke dann auf die Zelle.','r');i.setRangeText(k,p,i.selectionEnd,'end');i.focus()}
+ else if(m==='move'){sel=k;paint()}});
+addEventListener('pointermove',e=>{if(!drag)return;const k=at(e);if(!k)return;if(drag.m==='r'){drag.b=k;sel=rng(P(drag.a),P(k));paint()}else if(drag.m==='p')dot(k);
+ else{const st=step()[0],a=P(st.split(':')[0]),z=P(k);drag.to=K(Math.max(z[0],P(st.split(':')[1])[0]),a[1]);sel=rng(a,P(drag.to));document.querySelectorAll('#g td').forEach(t=>t.classList.toggle('s',span(sel).includes(t.dataset.k)))}});
+addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(d.m==='p')return bonusList();const s=step();
+ if(d.m==='r'){if(sel===s[0]){span(sel).forEach(k=>S.fc[k]=s[3]);next()}else{const w=sel;say(w.includes(':')?`Du hast ${w} markiert. Gesucht ist ${s[0]}. Versuch es nochmals.`:`Das war nur eine Zelle. Halte die Maustaste gedrückt und ziehe von ${s[0].replace(':',' bis ')}.`,'r')}}
+ else{if(d.to===s[1]){span(s[0].split(':')[0]+':'+s[1]).forEach((k,i)=>{S.g[k]=s[2][i];S.fc[k]='f'});next()}else{sel=null;paint();say(d.to?`Du bist bei ${d.to} gelandet. Ziehe genau bis ${s[1]}.`:'Halte das kleine Quadrat fest und ziehe es nach unten.','r')}}});
+addEventListener('pointercancel',()=>{drag=null;sel=null;if(S.r>=0&&S.ph==='play')paint()});
+$('g').addEventListener('click',e=>{const k=e.target.closest('td')?.dataset.k;if(!k||S.ph!=='play'||RO[S.r].m!=='click')return;const s=step();if(k===s[0]){S.fc[k]='f';S.g[k]='✓';next()}else say(`Das ist ${k} (${name(k)}). Gesucht ist ${s[0]}: ${name(s[0])}.`,'r')});
+function act(a){if(S.ph!=='play'||RO[S.r].m!=='move')return;const s=step();if(!sel)return say('Klicke zuerst auf eine Zelle.','r');
+ if(a!=='v'){if(sel!==s[1])return say(`Du bist in ${sel}. Klicke zuerst auf ${s[1]}.`,'r');if(a!==s[0])return say(s[0]==='x'?'Hier brauchst du Ausschneiden. Beim Kopieren bleibt das Wort stehen.':'Hier brauchst du Kopieren. Das Original soll stehen bleiben.','r');clip={k:sel,a};paint();return say(`${sel} ist in der Zwischenablage. Klicke jetzt auf ${s[2]} und dann auf «Einfügen».`)}
+ if(!clip)return say(`Zuerst ${s[0]==='x'?'ausschneiden':'kopieren'}, dann einfügen.`,'r');if(sel!==s[2])return say(`Du bist in ${sel}. Das Wort gehört nach ${s[2]}.`,'r');
+ S.g[s[2]]=S.g[s[1]];if(clip.a==='x')delete S.g[s[1]];S.fc[s[2]]='f';next()}
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||S.ph!=='play'||RO[S.r]?.m!=='move')return;const a={x:'x',c:'c',v:'v'}[e.key.toLowerCase()];if(a){e.preventDefault();act(a)}});
+$('x').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='go')begin(0);else if(b.dataset.a)act(b.dataset.a);else if(b.id==='bo'){S.ph='bonus';show();$('play').scrollIntoView()}else if(b.id==='be'){S.ph='end';show()}else if(b.dataset.k){B.c=b.dataset.k;bonusTools()}else if(b.id==='cl'){B.g={};bonus()}});
+$('x').addEventListener('submit',e=>{e.preventDefault();const v=$('in').value.trim(),s=step();
+ if(s[0]==='code')return v===s[1]?next():say('Das Schloss brummt. Schau nochmals in B6 nach.','r');
+ let f=v.toUpperCase().replace(/\s/g,'').replace(/\$/g,'');if((f.match(/\(/g)||[]).length>(f.match(/\)/g)||[]).length)f+=')';
+ if(s[1].includes(f)){S.g[s[0]]=s[2];S.fc[s[0]]='f';return next()}
+ say(!v?'Tippe zuerst eine Formel ein.':v[0]!=='='?(/^[\d.]+$/.test(v)?'Nicht im Kopf rechnen! Die Tabelle soll arbeiten. Beginne mit =.':'Am Anfang fehlt das =. Ohne Gleich läuft nix!'):/[X×·]/.test(f.replace('MAX',''))&&s[0]!=='D4'?'Mal schreibst du mit dem Stern *.':/SUM\(/.test(f)?'Auf Deutsch heisst die Funktion SUMME.':!/[A-D]\d/.test(f)?'Nimm die Adressen der Zellen statt der Zahlen, zum Beispiel B2.':`Fast! Schau nochmals, welche Zellen du für ${s[0]} brauchst.`,'r')});
+$('sus').addEventListener('click',e=>{const id=e.target.closest('button')?.dataset.s;if(!id)return;const p=SU.find(x=>x.id===id);
+ if(S.ph==='acc'){S.ph='end';return show()}
+ const R=RO[S.r];if(id!==R.a)return say(`${p.n} passt zum Hinweis (${FN[R.f]}: ${p.f[R.f]}). Wer passt nicht?`,'r');
+ S.out.push(id);if(S.r===RO.length-1){S.ph='acc';show(R.y,'g')}else{const y=R.y;S.ph='wait';head();suspects();$('task').textContent='Eine Person weniger auf der Liste.';say(y,'g');$('x').innerHTML='<button class="b" id="nx">Weiter zum nächsten Fall</button>';$('nx').onclick=()=>begin(S.r+1);save()}});
+function end(){$('gw').hidden=true;$('t').textContent='Fall gelöst!';$('i').textContent='Professor Pfannkuchen gesteht: «Ich wollte nur testen, ob ein Gipfeli schwimmen kann.» Es kann nicht.';$('task').textContent='Das kannst du jetzt schon:';say('Zellen finden, Bereiche markieren, ausschneiden und kopieren, Reihen ausfüllen, Formeln schreiben. Genau das brauchst du in Excel.','g');
+ $('x').innerHTML='<div class="r"><button class="b" id="bo">Bonus: Pixel-Post</button><a class="b2" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center" href="../office-excel/index.html#zellen-finden">Weiter zur Office Academy</a></div>';save()}
+/* ---------- Bonus: Pixel-Post ---------- */
+const CO=[['#ffc83d','Gelb'],['#d23f6e','Pink'],['#2c62b8','Blau'],['#241430','Schwarz']];
+function dot(k){if(drag.on)B.g[k]=B.c;else delete B.g[k];td(k).style.background=B.g[k]||''}
+function bonusTools(){document.querySelectorAll('.pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===B.c))}
+function bonusList(){const o=CO.map(([c,n])=>{const a=[];for(let r=0;r<8;r++)for(let x=0;x<8;x++)if(B.g[K(r,x)]===c){let e=x;while(e<7&&B.g[K(r,e+1)]===c)e++;a.push(e>x?K(r,x)+':'+K(r,e):K(r,x));x=e}return a.length?n+': '+a.join(', '):''}).filter(Boolean).join('\n');$('lst').textContent=o||'Noch leer. Male los!'}
+function bonus(){head();suspects();$('gw').hidden=false;$('t').textContent='Bonus: Pixel-Post';$('i').textContent='Male ein geheimes Bild. Die Tabelle schreibt die Adressen auf. Lies sie deiner Sitznachbarin oder deinem Sitznachbarn vor. Entsteht drüben dasselbe Bild?';$('task').textContent='Ideen: Smiley, Herz, Gespenst, dein Anfangsbuchstabe';say('Bildschirm wegdrehen, nicht spicken!');grid(8,8,44,'drag');for(const k in B.g)td(k).style.background=B.g[k];
+ $('x').innerHTML=`<div class="r pal">${CO.map(([c,n])=>`<button data-k="${c}" style="--k:${c}" aria-label="${n}" title="${n}"></button>`).join('')}</div><div id="lst"></div><div class="r"><button class="b2" id="cl">Leeren</button><button class="b2" id="be">Zurück zur Auflösung</button></div>`;bonusTools();bonusList();save()}
+$('new').onclick=()=>{S={r:-1,s:0,ph:'play',out:[],g:{},fc:{}};sel=clip=null;show();save();scrollTo(0,0)};
+function boot(d){let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s?.out)S=s;if(S.ph==='wait')begin(S.r+1);else show()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>

@@ -1,5 +1,12 @@
 # Logbuch Lernatelier
 
+## 31.12.2026
+
+### Wahlfach Informatik · Office Academy · Excel-Krimi
+- Das Einstiegsspiel **«Wer hat den Znüni geklaut?»** als eigene Karte **«Office Academy · Excel-Krimi»** in der **2. Oberstufe** ergänzt, direkt vor «Office Academy · Excel». Der Knopf **«Ermittlung starten»** öffnet es in einem neuen Tab. Es liegt unter `projekte/office-excel-krimi/`.
+- Am Schluss führt «Weiter zur Office Academy» neu zum Excel-Tool im Lernatelier (vorher zum früheren Repository `Excel-Grundlagen`).
+- Die Anleitung mit den Lösungen für Lehrpersonen ist nicht im Lernatelier. Sie bleibt im Ordner `Excel_Grundlagen/Lehrperson`.
+
 ## 30.12.2026
 
 ### Office Academy · Excel · Eigene Projekte, Tool neu im Lernatelier
