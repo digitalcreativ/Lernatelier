@@ -2,6 +2,11 @@
 
 ## 31.12.2026
 
+### Bildnerisches Gestalten · Manga & Co.
+- **«Manga & Co.»** als aktives Projekt bei **BG → Wahlfach 2./3. Oberstufe** ergänzt, nach «Grossstadt von oben». Mit dem 3D-Tool **«Mangafiguren zum Abzeichnen»** (`projekte/manga-figuren/`), dem Direktlink zur Skelettpuppe (`#skelett`) und dem **Dossier (12 Seiten A4)** als `projekte/pdf/Manga_und_Co.pdf`.
+- Das Tool steht auch bei den **BG-Werkzeugen**, als «Eigenes Tool» markiert.
+- Das **Manga-Zeichenheft** ist bewusst nicht online: Es enthält eingescannte Seiten des Verlags an der Ruhr (Urheberrecht).
+
 ### Bildnerisches Gestalten · Grossstadt von oben an neues Dossier angepasst
 - Neues **Dossier (6 Seiten A4)** als `projekte/pdf/Grossstadt_von_oben.pdf` eingesetzt, es ersetzt die frühere Anleitung. Der Knopf heisst neu **«Dossier als PDF»**. Das PDF wird nicht mehr aus der Webseite erzeugt.
 - `projekte/grossstadt-von-oben.html`: Texte, Blautöne und Zeichnungen aus dem Dossier übernommen (Bilder in `projekte/grossstadt-von-oben/`). Neu: Lernziele, «Fassaden und Dächer gestalten», «So konstruierst du Fenster» in 4 Schritten und Seitenverweise zum Dossier.
