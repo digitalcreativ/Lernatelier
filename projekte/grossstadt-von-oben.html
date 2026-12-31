@@ -97,9 +97,17 @@ figcaption{font-size:13px;color:var(--muted)}
 .lab-ctrl label{display:flex;align-items:center;gap:8px}
 .lab-ctrl input[type=range]{accent-color:var(--accent);width:140px}
 .lab-ctrl input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
-.lab-ctrl button{font:600 13px var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:5px 10px;cursor:pointer}
-#lab{cursor:crosshair;touch-action:none}
-#lab:focus-visible,.lab-ctrl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lab-ctrl button{font:600 13px var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:5px 12px;min-height:40px;cursor:pointer}
+.labbox{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;margin-top:4px;padding:16px;border-radius:10px;background:var(--accent-tint);scroll-margin-top:12px}
+.labbox h3{font-size:17px}.tag{display:inline-block;background:var(--accent-ink);color:var(--surface);font-size:12px;padding:3px 9px;border-radius:4px;margin-right:4px;vertical-align:2px}
+.labsvg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:var(--paper);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#fehlerlab{touch-action:auto;cursor:default}
+.griff{fill:var(--accent);opacity:.22}
+.kante{stroke:transparent;stroke-width:20;stroke-linecap:round;cursor:pointer;outline:none}.kante:hover,.kante:focus-visible{stroke:var(--accent);stroke-opacity:.4}
+.meldung{font-size:14px;font-weight:500}.meldung.g{color:var(--ok);font-weight:600}
+.labnav{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.lab-ctrl button[aria-pressed=true]{background:var(--accent-ink);color:var(--surface);border-color:var(--accent-ink)}.lab-ctrl button:disabled{opacity:.5;cursor:default}
+.labsvg:focus-visible,.lab-ctrl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .hatches figure svg{border-radius:6px;background:#fff}
 .hatches figcaption{text-align:center;font-size:12px}
@@ -117,6 +125,7 @@ tr:nth-child(even) td{background:var(--bg)}
 .vl{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4;fill:none}
 .vp{fill:var(--accent);stroke:var(--paper);stroke-width:3}
 
+.bad{stroke:#c0392b;stroke-width:3}.good{stroke:var(--ok);stroke-width:2.5}
 @media (max-width:760px){
   .hero,.stage,.material{grid-template-columns:1fr}
   .stage,.card{padding:16px}
@@ -134,7 +143,7 @@ tr:nth-child(even) td{background:var(--bg)}
   .material{grid-template-columns:1fr 1fr;gap:18px}
   .card{padding:14px 16px}
   .mini{grid-template-columns:1fr 1fr}
-  .lab-ctrl{display:none}
+  .labbox,.labnav{display:none}
   html,body{background:#fff}
   .stage,.card,.merke,.stop,.hero,.table-wrap{break-inside:avoid}
   .beurteilung{break-inside:avoid;break-before:page}
@@ -170,6 +179,11 @@ tr:nth-child(even) td{background:var(--bg)}
       <img class="art" src="grossstadt-von-oben/stadt.jpg" width="1474" height="1019" alt="Gezeichnete Stadt von oben: Hochhäuser und Tiefenlinien laufen auf den Fluchtpunkt in der Mitte zu">
     </figure>
   </header>
+
+  <nav class="card labnav" aria-label="Interaktive Labore">
+    <h2>Zum Ausprobieren</h2>
+    <div class="lab-ctrl"><button type="button" data-ziel="l1">Faden-Labor</button><button type="button" data-ziel="l3">Fluchtpunkt-Labor</button><button type="button" data-ziel="l4">Fehlersuche</button><button type="button" data-ziel="l5">Fenster-Labor</button></div>
+  </nav>
 
   <section class="card goals">
     <h2>Lernziele</h2>
@@ -223,6 +237,12 @@ tr:nth-child(even) td{background:var(--bg)}
         </ul>
       </div>
     </div>
+    <div class="labbox" id="l1">
+      <h3><span class="tag">Ausprobieren</span> Faden-Labor</h3>
+      <p>Ziehe den Faden in eine Richtung und lass los. So entsteht eine Linie, die auf den Fluchtpunkt zielt.</p>
+      <svg id="fadenlab" class="labsvg" tabindex="0" viewBox="0 0 640 340" role="img" aria-label="Faden-Labor: Faden um den Fluchtpunkt drehen und Linien zeichnen. Pfeiltasten bewegen den Faden, Enter zeichnet."></svg>
+      <div class="lab-ctrl"><button type="button" id="fadenzurueck">Letzte Linie löschen</button><button type="button" id="fadenleer">Alles löschen</button><span id="fadenzahl" role="status"></span></div>
+    </div>
   </section>
 
   <div class="merke"><span class="lab">Merke</span><span>Der Faden ist kein Lineal. Er gibt nach und dient dir als Orientierung.</span></div>
@@ -264,14 +284,20 @@ tr:nth-child(even) td{background:var(--bg)}
     </div>
     <figure>
       <img class="art" src="grossstadt-von-oben/konstruieren.jpg" width="923" height="506" alt="Eine Hand spannt den Faden vom Fluchtpunkt zur Ecke eines Dachs">
-      <svg id="lab" tabindex="0" viewBox="0 0 340 240" role="img" aria-label="Fluchtpunkt-Labor: Klicke in die Zeichnung, um den Fluchtpunkt zu verschieben"></svg>
+      <figcaption>Der gespannte Faden verbindet jede Dachecke mit dem Fluchtpunkt.</figcaption>
+    </figure>
+    <div class="labbox" id="l3">
+      <h3><span class="tag">Ausprobieren</span> Fluchtpunkt-Labor</h3>
+      <p>Verschiebe den Fluchtpunkt und die Dächer. Was passiert mit den Wänden? Welche Wände siehst du, welche verschwinden?</p>
+      <svg id="lab" class="labsvg" tabindex="0" viewBox="0 0 640 340" role="img" aria-label="Fluchtpunkt-Labor: Fluchtpunkt mit Maus, Finger oder Pfeiltasten verschieben, Dächer ziehen"></svg>
       <div class="lab-ctrl">
         <label for="hgt">Gebäudehöhe <input type="range" id="hgt" min="5" max="75" value="45"></label>
         <label for="showVl"><input type="checkbox" id="showVl" checked> Fluchtlinien</label>
         <button type="button" id="resetVp">Fluchtpunkt in die Mitte</button>
+        <button type="button" id="dachplus">Dach hinzufügen</button>
+        <button type="button" id="labneu">Neu beginnen</button>
       </div>
-      <figcaption><b>Fluchtpunkt-Labor:</b> Klicke in die Zeichnung (oder Pfeiltasten), um den Fluchtpunkt zu verschieben. Mit dem Regler änderst du die Höhe.</figcaption>
-    </figure>
+    </div>
   </section>
 
   <!-- ETAPPE 4 -->
@@ -290,6 +316,13 @@ tr:nth-child(even) td{background:var(--bg)}
       <img class="art" src="grossstadt-von-oben/kontrollieren.jpg" width="923" height="472" alt="Eine Lupe prüft die Linien beim Fluchtpunkt, daneben Bleistift und Fineliner">
       <figcaption>Verlängere jede Wandkante mit dem Faden: Sie muss genau den Fluchtpunkt treffen.</figcaption>
     </figure>
+    <div class="labbox" id="l4">
+      <h3><span class="tag">Ausprobieren</span> Fehlersuche</h3>
+      <p>Hier stimmt etwas nicht. Findest du die falsche Kante?</p>
+      <svg id="fehlerlab" class="labsvg" tabindex="0" viewBox="0 0 640 340" role="group" aria-label="Fehlersuche: Eine Gebäudekante zielt am Fluchtpunkt vorbei"></svg>
+      <p id="fehlertext" class="meldung" role="status"></p>
+      <div class="lab-ctrl"><button type="button" id="fehlerneu">Neue Stadt</button><span id="fehlerzahl">Gefunden: 0</span></div>
+    </div>
   </section>
 
   <div class="stop"><b>Stopp vor dem Fineliner!</b><span>Lass deine Konstruktion kontrollieren, bevor du Linien endgültig nachziehst.</span></div>
@@ -319,6 +352,20 @@ tr:nth-child(even) td{background:var(--bg)}
         <figure><img class="art" src="grossstadt-von-oben/fenster-2.jpg" width="268" height="255" alt=""><figcaption><b>2 Stockwerke</b>Linien parallel zur Dachkante. Abstände werden kleiner.</figcaption></figure>
         <figure><img class="art" src="grossstadt-von-oben/fenster-3.jpg" width="268" height="255" alt=""><figcaption><b>3 Fensterkanten</b>Mit dem Faden Linien zum Fluchtpunkt ziehen.</figcaption></figure>
         <figure><img class="art" src="grossstadt-von-oben/fenster-4.jpg" width="268" height="255" alt=""><figcaption><b>4 Fenster</b>Fenster nachzeichnen, Hilfslinien ausradieren.</figcaption></figure>
+      </div>
+    </div>
+    <div class="labbox" id="l5">
+      <h3><span class="tag">Ausprobieren</span> Fenster-Labor</h3>
+      <p>Baue eine Fassade Schritt für Schritt auf. Verschiebe auch den Fluchtpunkt.</p>
+      <svg id="fensterlab" class="labsvg" tabindex="0" viewBox="0 0 640 340" role="img" aria-label="Fenster-Labor: Fassade mit Stockwerken und Fenstern, Fluchtpunkt verschiebbar"></svg>
+      <div class="lab-ctrl">
+        <button type="button" data-schritt="1">1 Leere Wand</button><button type="button" data-schritt="2">2 Stockwerke</button><button type="button" data-schritt="3">3 Fensterkanten</button><button type="button" data-schritt="4">4 Fenster</button>
+      </div>
+      <p id="fenstertext" class="meldung" role="status"></p>
+      <div class="lab-ctrl">
+        <label for="stock">Stockwerke <input type="range" id="stock" min="2" max="9" value="5"></label>
+        <label for="spalten">Fenster pro Stockwerk <input type="range" id="spalten" min="2" max="9" value="5"></label>
+        <label for="kleiner"><input type="checkbox" id="kleiner" checked> Abstände werden kleiner</label>
       </div>
     </div>
   </section>
@@ -443,29 +490,155 @@ tr:nth-child(even) td{background:var(--bg)}
     if(o.lines){ pts.forEach(function(p){ if(!round) el("line",{x1:p[0],y1:p[1],x2:vp[0],y2:vp[1],"class":"vl"},g); }); }
     return base;
   }
-  // ETAPPE 3: Labor
-  var L=$("lab"), vpL=[170,120], H=.45;
-  var LB=[{pts:rect(26,24,76,56),h:.7,col:"teal"},{pts:rect(222,30,84,62),h:.9},{pts:rect(44,150,70,64),h:.8},{pts:circ(262,176,30),h:.75,col:"yellow"}];
-  function drawLab(){
-    while(L.firstChild)L.removeChild(L.firstChild);
-    el("rect",{width:340,height:240,fill:"var(--paper)"},L);
-    var show=$("showVl").checked;
-    LB.slice().sort(function(a,b){return a.h-b.h;}).forEach(function(b){building(L,b,vpL,H,{lines:show,floors:true});});
-    el("circle",{cx:vpL[0],cy:vpL[1],r:6,"class":"vp"},L);
+  /* ---------- Interaktive Labore (alle im Feld 640 x 340) ---------- */
+  function pos(svg,e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(svg.getScreenCTM().inverse());return [Math.max(0,Math.min(640,q.x)),Math.max(0,Math.min(340,q.y))];}
+  function ziehen(svg,start,move,end){
+    var on=false;
+    svg.addEventListener("pointerdown",function(e){if(e.button)return;on=true;try{svg.setPointerCapture(e.pointerId);}catch(x){}start(pos(svg,e));});
+    svg.addEventListener("pointermove",function(e){if(on)move(pos(svg,e));});
+    svg.addEventListener("pointerup",function(){if(on){on=false;if(end)end();}});
+    svg.addEventListener("pointercancel",function(){on=false;});
   }
-  if(L){
-    drawLab();
-    $("hgt").addEventListener("input",function(e){H=e.target.value/100;drawLab();});
-    $("showVl").addEventListener("change",drawLab);
-    $("resetVp").addEventListener("click",function(){vpL=[170,120];drawLab();});
-    function setFromEvent(e){var pt=L.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(L.getScreenCTM().inverse());vpL=[Math.max(0,Math.min(340,q.x)),Math.max(0,Math.min(240,q.y))];drawLab();}
-    var down=false;
-    L.addEventListener("pointerdown",function(e){down=true;setFromEvent(e);});
-    L.addEventListener("pointermove",function(e){if(down)setFromEvent(e);});
-    window.addEventListener("pointerup",function(){down=false;});
-    L.addEventListener("keydown",function(e){var d={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(d){e.preventDefault();vpL=[vpL[0]+d[0],vpL[1]+d[1]];drawLab();}});
-  }
+  function pfeile(svg,fn){svg.addEventListener("keydown",function(e){var d={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(d){e.preventDefault();fn(d[0],d[1]);}});}
+  function leer(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);el("rect",{width:640,height:340,fill:"var(--paper)"},svg);}
+  function punkt(svg,v){el("circle",{cx:v[0],cy:v[1],r:15,"class":"griff"},svg);el("circle",{cx:v[0],cy:v[1],r:7,"class":"vp"},svg);}
+  function linie(g,a,b,o){o=o||{};el("line",Object.assign({x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--ink)","stroke-width":1},o),g);}
+  function innen(q,pts){var r=false;for(var i=0,j=pts.length-1;i<pts.length;j=i++){var a=pts[i],b=pts[j];if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0])r=!r;}return r;}
 
+  // ETAPPE 1: Faden-Labor
+  (function(){
+    var F=$("fadenlab"),c=[320,170],end=[500,80],L=[];
+    function draw(){
+      leer(F);
+      L.forEach(function(q){linie(F,lerp(c,q,.06),q,{"stroke-width":1.6});});
+      linie(F,c,end,{stroke:"var(--accent)","stroke-width":3});
+      punkt(F,c);el("circle",{cx:end[0],cy:end[1],r:11,fill:"var(--accent)",stroke:"var(--paper)","stroke-width":3},F);
+      $("fadenzahl").textContent=L.length?L.length+(L.length===1?" Linie":" Linien")+" gezeichnet":"Noch keine Linie gezeichnet";
+    }
+    function zeichnen(){if(Math.hypot(end[0]-c[0],end[1]-c[1])>25){L.push(end.slice());draw();}}
+    function setze(q){end=q;draw();}
+    ziehen(F,setze,setze,zeichnen);
+    pfeile(F,function(x,y){setze([Math.max(0,Math.min(640,end[0]+x)),Math.max(0,Math.min(340,end[1]+y))]);});
+    F.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();zeichnen();}});
+    $("fadenzurueck").addEventListener("click",function(){L.pop();draw();});
+    $("fadenleer").addEventListener("click",function(){L=[];draw();});
+    draw();
+  })();
+
+  // ETAPPE 3: Fluchtpunkt-Labor (Punkt und Dächer verschieben, Höhe ändern, Dächer ergänzen)
+  (function(){
+    var L=$("lab"),v,B,H=.45,was=null,letzt,nr;
+    var formen=[function(x,y){return rect(x-36,y-28,72,56);},function(x,y){return circ(x,y,30);},function(x,y){return [[x,y-32],[x+36,y+28],[x-36,y+28]];},
+      function(x,y){return [[x-34,y-32],[x+34,y-32],[x+34,y+32],[x+8,y+32],[x+8,y-4],[x-34,y-4]];}];
+    var frei=[[320,45],[320,295],[70,170],[570,170],[215,45],[425,295]];
+    function start(){v=[320,170];nr=0;B=[{pts:rect(60,34,110,76),h:.7,col:"teal"},{pts:rect(440,30,120,84),h:.9},{pts:rect(96,226,100,84),h:.8},{pts:circ(500,264,40),h:.75,col:"yellow"}];}
+    function draw(){
+      leer(L);var show=$("showVl").checked;
+      B.slice().sort(function(a,b){return a.h-b.h;}).forEach(function(b){building(L,b,v,H,{lines:show,floors:true});});
+      punkt(L,v);
+      $("dachplus").disabled=nr>=frei.length;
+    }
+    ziehen(L,function(q){
+      letzt=q;was=null;
+      if(Math.hypot(q[0]-v[0],q[1]-v[1])>18)was=B.slice().sort(function(a,b){return b.h-a.h;}).find(function(b){return innen(q,b.pts);})||null;
+      if(!was){v=q;draw();}
+    },function(q){
+      if(was){var dx=q[0]-letzt[0],dy=q[1]-letzt[1];was.pts=was.pts.map(function(p){return [p[0]+dx,p[1]+dy];});letzt=q;}else v=q;
+      draw();
+    });
+    pfeile(L,function(x,y){v=[Math.max(0,Math.min(640,v[0]+x)),Math.max(0,Math.min(340,v[1]+y))];draw();});
+    $("hgt").addEventListener("input",function(e){H=e.target.value/100;draw();});
+    $("showVl").addEventListener("change",draw);
+    $("resetVp").addEventListener("click",function(){v=[320,170];draw();});
+    $("dachplus").addEventListener("click",function(){var f=frei[nr];B.push({pts:formen[(nr+2)%4](f[0],f[1]),h:.6+(nr%3)*.12,col:nr%2?"teal":null});nr++;draw();});
+    $("labneu").addEventListener("click",function(){start();draw();});
+    start();draw();
+  })();
+
+  // ETAPPE 4: Fehlersuche (genau eine Kante verfehlt den Fluchtpunkt)
+  (function(){
+    var K=$("fehlerlab"),v,H,falsch,geprueft,fertig,treffer=0;
+    function z(a,b){return a+Math.random()*(b-a);}
+    function neu(){
+      geprueft=[];fertig=false;v=[z(290,350),z(155,185)];
+      H=[[40,24],[450,24],[40,232],[450,232]].map(function(o){
+        var pts=rect(o[0]+z(0,40),o[1]+z(0,14),z(85,110),z(58,72)),h=z(.4,.55);
+        return {pts:pts,base:pts.map(function(p){return lerp(p,v,h);})};
+      });
+      var wahl=[];
+      H.forEach(function(b,i){b.pts.forEach(function(p,j){
+        if(!sichtbar(b,j))return;
+        [-1,1].forEach(function(s){
+          var w=s*z(.2,.28),dx=b.base[j][0]-p[0],dy=b.base[j][1]-p[1];
+          var q=[p[0]+dx*Math.cos(w)-dy*Math.sin(w),p[1]+dx*Math.sin(w)+dy*Math.cos(w)];
+          if([.05,.2,.5,1].every(function(t){return !innen(lerp(p,q,t),b.pts);}))wahl.push([i,j,q]);
+        });
+      });});
+      falsch=wahl[Math.floor(Math.random()*wahl.length)];
+      H[falsch[0]].base[falsch[1]]=falsch[2];
+      melde("Eine Kante zielt am Fluchtpunkt vorbei. Klicke auf eine Kante, um sie mit dem Faden zu prüfen.","");draw();
+    }
+    function sichtbar(b,j){return !innen(lerp(b.pts[j],v,.04),b.pts);}
+    function melde(t,c){$("fehlertext").textContent=t;$("fehlertext").className="meldung "+c;}
+    function pruefe(i,j){
+      if(fertig)return;
+      var f=falsch[0]===i&&falsch[1]===j;
+      if(!geprueft.some(function(g){return g[0]===i&&g[1]===j;}))geprueft.push([i,j]);
+      if(f){fertig=true;treffer++;$("fehlerzahl").textContent="Gefunden: "+treffer;melde("Gefunden! Diese Kante zielt daneben. Der Faden zeigt, wo sie verlaufen müsste.","g");}
+      else melde("Diese Kante stimmt: Der Faden trifft den Fluchtpunkt. Such weiter.","");
+      draw();
+    }
+    function draw(){
+      leer(K);
+      H.forEach(function(b){
+        b.pts.map(function(p,j){var n=(j+1)%4,m=lerp(p,b.pts[n],.5);return {j:j,n:n,d:Math.hypot(m[0]-v[0],m[1]-v[1])};}).sort(function(a,c){return c.d-a.d;}).forEach(function(f){
+          el("polygon",{points:P([b.pts[f.j],b.pts[f.n],b.base[f.n],b.base[f.j]]),fill:f.j%2?"var(--side2)":"var(--side1)",stroke:"var(--ink)","stroke-width":1.2,"stroke-linejoin":"round"},K);});
+        el("polygon",{points:P(b.pts),fill:"var(--roof)",stroke:"var(--ink)","stroke-width":1.6},K);
+      });
+      geprueft.forEach(function(g){
+        var b=H[g[0]],p=b.pts[g[1]],f=g[0]===falsch[0]&&g[1]===falsch[1];
+        if(f)linie(K,p,lerp(p,b.base[g[1]],2),{"class":"bad"});
+        linie(K,p,v,{"class":"good","stroke-dasharray":"6 4"});
+      });
+      punkt(K,v);
+      H.forEach(function(b,i){b.pts.forEach(function(p,j){
+        if(!sichtbar(b,j))return;
+        var k=el("line",{x1:p[0],y1:p[1],x2:b.base[j][0],y2:b.base[j][1],"class":"kante",tabindex:fertig?-1:0,role:"button","aria-label":"Gebäude "+(i+1)+", Kante "+(j+1)+" prüfen"},K);
+        k.addEventListener("click",function(){pruefe(i,j);});
+        k.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pruefe(i,j);}});
+      });});
+    }
+    $("fehlerneu").addEventListener("click",neu);neu();
+  })();
+
+  // ETAPPE 5: Fenster-Labor. Stockwerke perspektivisch richtig: Massstab 1/(1+k*Tiefe)
+  (function(){
+    var W=$("fensterlab"),v=[320,310],a=[130,30],b=[510,30],tief=.64,schritt=4;
+    var texte=["Leere Wand: Die Seitenkanten zielen auf den Fluchtpunkt.","Stockwerke: Die Linien sind parallel zur Dachkante.","Fensterkanten: Die Linien laufen zum Fluchtpunkt.","Fenster nachgezeichnet, Hilfslinien ausradiert."];
+    function draw(){
+      leer(W);
+      var n=+$("stock").value,m=+$("spalten").value,kl=$("kleiner").checked,k=tief/(1-tief),a2=lerp(a,v,tief),b2=lerp(b,v,tief),t=[];
+      for(var i=0;i<=n;i++){var u=i/n;t.push(kl?(1-1/(1+k*u))/tief:u);}
+      function q(x,y){return lerp(lerp(a,b,x),lerp(a2,b2,x),y);}
+      el("polygon",{points:P([a,b,b2,a2]),fill:"var(--side1)",stroke:"var(--ink)","stroke-width":1.6},W);
+      el("polygon",{points:P(rect(a[0],8,b[0]-a[0],22)),fill:"var(--roof)",stroke:"var(--ink)","stroke-width":1.6},W);
+      linie(W,a2,v,{"class":"vl"});linie(W,b2,v,{"class":"vl"});
+      if(schritt===2||schritt===3)t.slice(1,-1).forEach(function(y){linie(W,q(0,y),q(1,y));});
+      if(schritt===3)for(var j=0;j<m;j++)[.25,.75].forEach(function(r){linie(W,q((j+r)/m,0),v,{"class":"vl"});});
+      if(schritt===4)for(var y=0;y<n;y++)for(var x=0;x<m;x++){var y0=t[y]+(t[y+1]-t[y])*.25,y1=t[y]+(t[y+1]-t[y])*.8;
+        el("polygon",{points:P([q((x+.25)/m,y0),q((x+.75)/m,y0),q((x+.75)/m,y1),q((x+.25)/m,y1)]),fill:"var(--yellow)",stroke:"var(--ink)","stroke-width":.8},W);}
+      punkt(W,v);
+      $("fenstertext").textContent=texte[schritt-1]+(schritt>1?(kl?" Die Abstände werden zum Fluchtpunkt hin kleiner.":" Achtung: Alle Abstände sind gleich. So wirkt die Wand flach."):"");
+      document.querySelectorAll("[data-schritt]").forEach(function(x){x.setAttribute("aria-pressed",String(+x.dataset.schritt===schritt));});
+    }
+    function setze(q){v=[q[0],Math.max(190,Math.min(325,q[1]))];draw();}
+    ziehen(W,setze,setze);pfeile(W,function(x,y){setze([Math.max(0,Math.min(640,v[0]+x)),v[1]+y]);});
+    document.querySelectorAll("[data-schritt]").forEach(function(x){x.addEventListener("click",function(){schritt=+x.dataset.schritt;draw();});});
+    ["stock","spalten","kleiner"].forEach(function(i){$(i).addEventListener("input",draw);});
+    draw();
+  })();
+
+  document.querySelectorAll("[data-ziel]").forEach(function(x){x.addEventListener("click",function(){$(x.dataset.ziel).scrollIntoView({block:"start"});});});
 })();
 </script>
 

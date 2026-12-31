@@ -5,7 +5,8 @@
 ### Bildnerisches Gestalten · Grossstadt von oben an neues Dossier angepasst
 - Neues **Dossier (6 Seiten A4)** als `projekte/pdf/Grossstadt_von_oben.pdf` eingesetzt, es ersetzt die frühere Anleitung. Der Knopf heisst neu **«Dossier als PDF»**. Das PDF wird nicht mehr aus der Webseite erzeugt.
 - `projekte/grossstadt-von-oben.html`: Texte, Blautöne und Zeichnungen aus dem Dossier übernommen (Bilder in `projekte/grossstadt-von-oben/`). Neu: Lernziele, «Fassaden und Dächer gestalten», «So konstruierst du Fenster» in 4 Schritten und Seitenverweise zum Dossier.
-- Geblieben sind Fluchtpunkt-Labor, Drohnenvideos und Materialliste.
+- Geblieben sind Drohnenvideos und Materialliste.
+- **Vier interaktive Labore**, oben auf der Seite direkt anwählbar: Faden-Labor (Etappe 1), Fluchtpunkt-Labor (Etappe 3, neu gross, auch Dächer verschieben und hinzufügen), Fehlersuche (Etappe 4) und Fenster-Labor (Etappe 5).
 
 ### Wahlfach Informatik · Office Academy · Excel-Krimi
 - Das Einstiegsspiel **«Wer hat den Znüni geklaut?»** als eigene Karte **«Office Academy · Excel-Krimi»** in der **2. Oberstufe** ergänzt, direkt vor «Office Academy · Excel». Der Knopf **«Ermittlung starten»** öffnet es in einem neuen Tab. Es liegt unter `projekte/office-excel-krimi/`.
