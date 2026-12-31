@@ -2,8 +2,12 @@
 
 ## 31.12.2026
 
+### Startseite
+- Fusszeile auf **«Stand Januar 2027»** angepasst.
+
 ### Bildnerisches Gestalten · Manga & Co.
-- **«Manga & Co.»** als aktives Projekt bei **BG → Wahlfach 2./3. Oberstufe** ergänzt, nach «Grossstadt von oben». Mit dem 3D-Tool **«Mangafiguren zum Abzeichnen»** (`projekte/manga-figuren/`), dem Direktlink zur Skelettpuppe (`#skelett`) und dem **Dossier (12 Seiten A4)** als `projekte/pdf/Manga_und_Co.pdf`.
+- **«Manga & Co.»** als aktives Projekt bei **BG → Wahlfach 2./3. Oberstufe** ergänzt, nach «Grossstadt von oben». Mit dem 3D-Tool **«Mangafiguren zum Abzeichnen»** (`projekte/manga-figuren/`) und dem **Dossier (12 Seiten A4)** als `projekte/pdf/Manga_und_Co.pdf`.
+- **«Auftrag & Anleitung»** interaktiv unter `projekte/manga-und-co.html` (Bilder in `projekte/manga-und-co/`): die 4 Aufgaben aus dem Dossier mit Checklisten, Selbstbewertung, Zusatzaufträgen und Laboren zum Ausprobieren (Begriffe, Leserichtung, Bleistift, Gesicht, Proportionen, Kopfüber, Farben, Ideen-Mixer). Häkchen und Punkte bleiben nur im Browser.
 - Das Tool steht auch bei den **BG-Werkzeugen**, als «Eigenes Tool» markiert.
 - Das **Manga-Zeichenheft** ist bewusst nicht online: Es enthält eingescannte Seiten des Verlags an der Ruhr (Urheberrecht).
 
