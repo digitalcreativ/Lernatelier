@@ -4,6 +4,7 @@
 
 ### Startseite
 - Fusszeile auf **«Stand Januar 2027»** angepasst.
+- **Vollbild** für alle interaktiven Aufträge: Knopf in einer Leiste über dem Auftrag, beenden mit «Vollbild beenden» oder Esc. Der Auftrag wird dabei nicht neu geladen, Eingaben bleiben.
 
 ### Bildnerisches Gestalten · Manga & Co.
 - **«Manga & Co.»** als aktives Projekt bei **BG → Wahlfach 2./3. Oberstufe** ergänzt, nach «Grossstadt von oben». Mit dem 3D-Tool **«Mangafiguren zum Abzeichnen»** (`projekte/manga-figuren/`) und dem **Dossier (12 Seiten A4)** als `projekte/pdf/Manga_und_Co.pdf`.

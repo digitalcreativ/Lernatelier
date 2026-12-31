@@ -199,8 +199,23 @@ h2.sec .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--s
 .btn.off { border: 1px dashed var(--line); color: var(--muted); cursor: default; }
 .btn[type="button"] { cursor: pointer; }
 .card:has(.project-guide:not([hidden])) { grid-column: 1 / -1; }
-.project-guide { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.project-guide { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; overflow: clip; }
 .project-guide iframe { display: block; width: 100%; height: 60vh; border: 0; }
+/* Vollbild für interaktive Aufträge: Die Leiste bleibt beim Scrollen sichtbar */
+.guide-bar {
+  position: sticky; top: calc(var(--top-h) + env(safe-area-inset-top, 0px)); z-index: 2;
+  display: flex; align-items: center; gap: 12px; padding: 8px 12px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.guide-bar strong { min-width: 0; font-size: 14px; }
+.guide-bar .btn { flex: none; margin-left: auto; min-height: 40px; }
+.project-guide.voll {
+  position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%; border: 0; border-radius: 0;
+  background: var(--bg); overflow: hidden auto; overscroll-behavior: contain;
+}
+.project-guide.voll .guide-bar { top: 0; padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+.project-guide.voll iframe { min-height: 100%; }
+html:has(.project-guide.voll) { overflow: hidden; }
 .project-ideas { background: var(--bg); padding: clamp(12px, 3vw, 24px); }
 .project-ideas > ol { display: grid; gap: 10px; margin: 0; padding-left: 1.6rem; }
 .project-ideas > ol > li { padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--idea-accent); border-radius: 8px; background: var(--surface); }
@@ -858,7 +873,10 @@ function modulKarte(m) {
       guide.hidden = !guide.hidden;
       event.currentTarget.setAttribute("aria-expanded", String(!guide.hidden));
       if (!guide.hidden && m.anleitung && !guide.firstChild) {
-        guide.append(h("iframe", { src: m.anleitung, title: "Anleitung: " + m.titel }));
+        guide.append(
+          h("div", { class: "guide-bar" }, h("strong", {}, m.titel),
+            h("button", { type: "button", class: "btn", onclick: () => setVollbild(guide, !guide.classList.contains("voll")) }, "Vollbild")),
+          h("iframe", { src: m.anleitung, title: "Anleitung: " + m.titel }));
       }
     }
   }, m.ideen ? "Projektideen" : m.anleitungLabel ?? "Anleitung") : null;
@@ -875,6 +893,31 @@ function modulKarte(m) {
     guide
   );
 }
+
+/* ---------- Vollbild für interaktive Aufträge ----------
+   Der Auftrag füllt immer das ganze Browserfenster. Am Computer kommt der echte Vollbildmodus dazu.
+   Auf Tablets nicht: Dort beendet ihn schon ein Wischen nach unten, zum Beispiel beim Zeichnen. */
+function setVollbild(guide, an) {
+  if (guide.classList.contains("voll") === an) return;
+  const frame = guide.querySelector("iframe");
+  const oben = () => guide.querySelector(".guide-bar").getBoundingClientRect().bottom;
+  const anteil = Math.max(0, (oben() - frame.getBoundingClientRect().top) / frame.offsetHeight);
+  guide.classList.toggle("voll", an);
+  guide.querySelector(".guide-bar .btn").textContent = an ? "Vollbild beenden" : "Vollbild";
+  if (an && document.fullscreenEnabled && matchMedia("(pointer: fine)").matches) guide.requestFullscreen().catch(() => {});
+  if (!an && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  // Gleiche Stelle im Auftrag zeigen, auch wenn sich die Höhe durch die neue Breite noch ändert
+  const stelle = () => {
+    if (!guide.isConnected || guide.classList.contains("voll") !== an) return;
+    const weg = frame.getBoundingClientRect().top + anteil * frame.offsetHeight - oben();
+    (an ? guide : window).scrollBy({ top: weg, behavior: "instant" });
+  };
+  stelle();
+  for (const ms of [120, 400]) setTimeout(stelle, ms);
+}
+const vollbildBeenden = () => document.querySelectorAll(".project-guide.voll").forEach(guide => setVollbild(guide, false));
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) vollbildBeenden(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape") vollbildBeenden(); });
 
 window.addEventListener("message", event => {
   const height = event.data?.projectGuideHeight;
