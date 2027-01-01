@@ -422,6 +422,8 @@ const FAECHER = [
       { name: "Silhouette Studio", info: "Software für den Schneideplotter (Download)", url: "https://www.silhouetteamerica.com/software" },
       { name: "Inkscape", info: "Vektorgrafik für Plotter und Laser", url: "https://inkscape.org" },
       { name: "Ink/Stitch", info: "Stickdateien aus Inkscape", url: "https://inkstitch.org" },
+      { name: "Unsere Nähmaschine", info: "Lernstationen zur BERNINA B 455: Maschinenteile, Sicherheit, Einfädeln, Stiche, Nähfüsse und Nadeln, Pannenhilfe und Praxis, mit Führerschein zum Ausdrucken", url: "projekte/naehmaschine-b455/index.html", eigen: true },
+      { name: "Unsere Overlockmaschine", info: "Lernstationen zur BERNINA L 460: Maschinenteile, Sicherheit, Einfädeln, Einstellen, Nadeln und Zubehör, Pannenhilfe und Praxis, mit 16 Stichkarten und Führerschein zum Ausdrucken", url: "projekte/overlock-l460/index.html", eigen: true },
       { name: "BERNINA · Nähmaschinen ABC", info: "Lernvideos zur Nähmaschine von der BERNINA Schulplattform 2.0", url: "https://www.bernina.com/de-CH/Learn-Create-CH/BERNINA-Schulplattform-2-0/Lernmaterial-fur-SchulerInnen/Lernvideos-Nahmaschinen-ABC" },
       { name: "Stitch Fiddle", info: "Muster im Raster entwerfen: Stricken, Häkeln, Kreuzstich, Bügelperlen, Pixel-Makramee", url: "https://www.stitchfiddle.com/" },
       { name: "BraceletBook", info: "Knüpfmuster für Freundschaftsbänder mit Videos und Tutorials · ansehen ohne Anmeldung (Englisch)", url: "https://www.braceletbook.com/" },
@@ -430,6 +432,14 @@ const FAECHER = [
       { name: "Jo Nakashima · Origami", info: "Origami-Modelle mit Faltplänen und Videoanleitungen · kostenlos, ohne Anmeldung (Englisch)", url: "https://jonakashima.com.br/" }
     ],
     projekte: [
+      { titel: "Unsere Nähmaschine", lp: "TTG.2", status: "aktiv",
+        text: "Die BERNINA B 455 kennenlernen: In acht Lernstationen übst du Maschinenteile, Sicherheit, Einfädeln, Stiche, Nähfüsse und Nadeln. Danach zeigst du an der echten Maschine, was du kannst.",
+        links: [ { label: "Lernstationen starten", url: "projekte/naehmaschine-b455/index.html" },
+                 { label: "Lernvideos von BERNINA", url: "https://www.bernina.com/de-CH/Learn-Create-CH/BERNINA-Schulplattform-2-0/Lernmaterial-fur-SchulerInnen/Lernvideos-Nahmaschinen-ABC" } ] },
+      { titel: "Unsere Overlockmaschine", lp: "TTG.2", status: "aktiv",
+        text: "Die BERNINA L 460 kennenlernen: In sieben Lernstationen übst du Maschinenteile, Sicherheit, Einfädeln der vier Fäden, Einstellen, Nadeln und Pannenhilfe. Danach zeigst du an der echten Maschine, was du kannst.",
+        links: [ { label: "Lernstationen starten", url: "projekte/overlock-l460/index.html" },
+                 { label: "Lernblätter von BERNINA (PDF)", url: "https://www.bernina.com/bernina/media/BSAG/Learn_Create/BERNINA%20an%20der%20Schule/Schulunterlagen/Lernblaetter_A4_L450_L460_DE_print.pdf" } ] },
       { titel: "Schriftzug mit Flexfolie", lp: "TTG.2", status: "aktiv", quer: "mit Informatik",
         text: "Einen eigenen Schriftzug in Silhouette Studio gestalten, gespiegelt aus Flexfolie plotten, entgittern und auf ein Kleidungsstück aufbügeln.",
         links: [ { label: "Interaktive Anleitung", url: "https://digitalcreativ.github.io/verzieren-flexfolie/#wort" },
@@ -459,9 +469,6 @@ const FAECHER = [
     ],
     stufen: [
       { name: "1. Oberstufe", module: [
-        { titel: "Nähmaschinen-Ausweis", lp: "TTG.2", status: "geplant",
-          text: "Einfädeln, Stichlänge, gerade Nähte: Übungen bis zum Ausweis.",
-          links: [ { label: "Auftrag", url: "" }, { label: "Video-Anleitung", url: "" } ] },
         { titel: "Hoodie / Kapuzenpulli", lp: "TTG.2", status: "aktiv",
           text: "Einen eigenen Kapuzenpulli planen, zuschneiden und nähen.",
           links: [ { label: "Padlet öffnen", url: "https://padlet.com/claudiabuergisser1/hoodie-sweater-kapuzenpulli-xujmi44o27ly44ik" } ] },

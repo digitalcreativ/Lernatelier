@@ -1,5 +1,15 @@
 # Logbuch Lernatelier
 
+## 01.01.2027
+
+### Textiles Gestalten · «Unsere Nähmaschine»
+- Das Tool mit 8 Lernstationen zur B 455 College Edition als Kachel unter **Textiles Gestalten → Werkzeuge** ergänzt, vor «BERNINA · Nähmaschinen ABC», als «Eigenes Tool» markiert. Es liegt unter `projekte/naehmaschine-b455/` (Version 6, alles in einer Datei). Der Fortschritt bleibt nur im Browser.
+- Karte **«Unsere Nähmaschine»** als aktives, stufenübergreifendes Projekt unter **Textiles Gestalten → Projekte** ergänzt, mit Lernstationen und BERNINA-Lernvideos. Sie erscheint auf jeder Stufenseite und ersetzt die geplante Karte «Nähmaschinen-Ausweis» der 1. Oberstufe.
+
+### Textiles Gestalten · «Unsere Overlockmaschine»
+- Das Tool mit 7 Lernstationen und 16 Stichkarten zur BERNINA L 460 als Kachel unter **Textiles Gestalten → Werkzeuge** ergänzt, nach «Unsere Nähmaschine», als «Eigenes Tool» markiert. Es liegt unter `projekte/overlock-l460/` (Version 6, alles in einer Datei). Der Fortschritt bleibt nur im Browser.
+- Karte **«Unsere Overlockmaschine»** als aktives, stufenübergreifendes Projekt unter **Textiles Gestalten → Projekte** ergänzt, mit Lernstationen und BERNINA-Lernblättern (PDF). Sie erscheint auf jeder Stufenseite.
+
 ## 31.12.2026
 
 ### Startseite
