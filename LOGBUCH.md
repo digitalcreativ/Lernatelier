@@ -16,6 +16,8 @@
 ### Bildnerisches Gestalten · Mangafiguren zum Abzeichnen
 - 3D-Tool `projekte/manga-figuren/` durch die überarbeitete Version ersetzt: neun statt fünf Stile (neu Tiere, Fantasy, Funny, Comic), Darstellung «Bleistift», neue Posen, Frisuren und Kleider, Zubehör, Tierohren und Schwänze. Bereits gespeicherte Figuren lassen sich weiterhin laden.
 - Beschreibung der Kachel unter **Werkzeuge** angepasst.
+- Im Register **Figur** lässt sich bei den Farben direkt zwischen «Bleistift» und «Farbig» wechseln. Wer eine Farbe ändert, sieht die Figur automatisch farbig.
+- Darstellung «Bleistift»: weiche, gleichmässige Schattierung statt schräger Schraffur.
 
 ## 31.12.2026
 

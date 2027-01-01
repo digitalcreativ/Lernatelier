@@ -93,7 +93,7 @@ p.n{font-size:14px;color:#6a4a56;margin:6px 0}
 <div class="row"><label for="s-ears">Tierohren</label><select id="s-ears"></select></div>
 <div class="row"><label for="s-tail">Schwanz</label><select id="s-tail"></select></div>
 <h2>Zubehör</h2><div class="bt" id="acc"></div>
-<h2>Farben</h2><p class="n">In der Bleistift-Darstellung wird daraus hell und dunkel.</p><div class="cols" id="cols"></div></div>
+<h2>Farben</h2><div class="bt two" role="group" aria-label="Darstellung der Figur"><button data-m="stift">Bleistift</button><button data-m="farbe">Farbig</button></div><p class="n">Sobald du eine Farbe änderst, wird die Figur farbig. Mit «Bleistift» wird daraus wieder hell und dunkel.</p><div class="cols" id="cols"></div></div>
 <h2>Körperbau</h2><div id="body"></div>
 <button class="wide" id="figreset">Figur auf Standard zurücksetzen</button>
 </div>
@@ -261,15 +261,15 @@ let N={},D={},meshes=[],skins=[],strands=[],faceTex,faceCv=document.createElemen
 const stift=()=>view.mode=='stift',lineMode=()=>view.mode!='farbe',isSk=()=>cfg.id=='skelett',shp=()=>view.mode=='form'||isSk();
 const colr=k=>k=='bone'?'#783D53':k=='oval'?'#ffffff':stift()&&!isSk()?(k=='hair'?toneH:tone)(raw(k)):lineMode()?(k=='pin'?'#e3b9c9':k=='pupil'?'#2a1a22':'#ffffff'):k=='pin'?'#e3b9c9':k=='sole'?'#ffffff':k=='sock'?'#ffffff':raw(k);
 const raw=k=>({pin:'#e3b9c9',sole:'#ffffff',sock:'#ffffff',white:'#ffffff',tie:'#a8324a',leder:'#7a5236',ohr:'#f0c0b8',pack:'#5d6b62',cape:'#55705f',metall:'#e2c06a'})[k]||cfg.col[k]||k;
-// Bleistift: Farbe wird zu einem Grauwert, der im Shader schraffiert wird
+// Bleistift: Farbe wird zu einem Grauwert, der im Shader weich und ohne Strichrichtung schattiert wird
 const tone=h=>{const c=new THREE.Color(h).convertLinearToSRGB(),l=c.r*.3+c.g*.59+c.b*.11,v=Math.round(255*clamp(.5+.56*l,0,1));return'#'+[v,v,v].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const toneH=h=>{const c=new THREE.Color(h).convertLinearToSRGB(),l=c.r*.3+c.g*.59+c.b*.11,v=Math.round(255*clamp(.7+.36*l,0,1)).toString(16);return'#'+v+v+v};
 const tint=h=>stift()&&!shp()?tone(h):lineMode()?'#ffffff':h;
 const SK={value:0},PX={value:1};
-function sketch(s){s.uniforms.uSk=SK;s.uniforms.uPx=PX;s.fragmentShader='uniform float uSk;uniform float uPx;float hN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 h=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1,0),vec2(12.9,78.2)),dot(i+vec2(0,1),vec2(12.9,78.2)),dot(i+vec2(1,1),vec2(12.9,78.2))))*43758.5);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}float hL(vec2 p,float a,float w){p+=vec2(hN(p*.011),hN(p*.011+31.))*26.;vec2 q=vec2(p.x*cos(a)+p.y*sin(a),-p.x*sin(a)+p.y*cos(a));float n=.5*hN(q*vec2(.03,.42))+.32*hN(q*vec2(.055,.85)+17.)+.18*hN(p*.95+5.);return smoothstep(1.-w-.2,1.-w+.2,n);}\n'+s.fragmentShader.replace('#include <encodings_fragment>',`#include <encodings_fragment>
+function sketch(s){s.uniforms.uSk=SK;s.uniforms.uPx=PX;s.fragmentShader='uniform float uSk;uniform float uPx;float hN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 h=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1,0),vec2(12.9,78.2)),dot(i+vec2(0,1),vec2(12.9,78.2)),dot(i+vec2(1,1),vec2(12.9,78.2))))*43758.5);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}\n'+s.fragmentShader.replace('#include <encodings_fragment>',`#include <encodings_fragment>
 if(uSk>.5){vec3 d=diffuseColor.rgb;float mx=max(d.r,max(d.g,d.b)),mn=min(d.r,min(d.g,d.b)),L=pow(dot(d,vec3(.3,.59,.11)),.4545);vec2 P=gl_FragCoord.xy/uPx;
 float sh=1.-smoothstep(.62,.95,dot(outgoingLight,vec3(1.))/max(dot(d,vec3(1.)),.001)),dk=clamp((1.-L)*2.2,0.,1.);
-float gr=hN(P*.75)*.6+hN(P*1.7+9.)*.4;float v=1.-dk*.36-sh*(.10-.03*dk);v-=hL(P,1.02,.36+dk*.22)*.24*smoothstep(.05,.5,dk);v-=hL(P+40.,1.12,.5)*.17*sh;v-=hL(P+90.,.62,.44)*.15*smoothstep(.45,1.1,dk+sh*.5);v+=(gr-.5)*.16*clamp(dk+sh*.6,0.,1.);
+float gr=hN(P*.75)*.6+hN(P*1.7+9.)*.4;float v=1.-dk*.36-sh*(.10-.03*dk);float am=clamp(dk+sh*.6,0.,1.);v-=mix(.25,.62,dk)*.24*smoothstep(.05,.5,dk);v-=.085*sh;v-=.06*smoothstep(.45,1.1,dk+sh*.5);v+=(gr-.5)*.13*am;
 v=mix(v,.13,smoothstep(.42,.3,L));v*=.965+.06*hN(P*.9);vec3 o=vec3(v,v*.99,v*.985);if(mx-mn>.03)o*=d/mx;gl_FragColor=vec4(o,1.);}`)}
 function add(par,geo,k,joint,o={}){const m=new THREE.MeshToonMaterial({color:o.full?'#fff':colr(k),gradientMap:ramp,map:o.map||null,side:o.dbl?THREE.DoubleSide:THREE.FrontSide});
 m.onBeforeCompile=sketch;const x=new THREE.Mesh(geo,m);x.castShadow=true;x.receiveShadow=!o.nors;x.userData={joint,base:m.color.clone(),nog:o.nog,pick:o.pick};
@@ -644,7 +644,7 @@ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{push();cfg.limb=
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{push();const e=cfg.expr;cfg=baseCfg(b.dataset.f);cfg.expr=e;build();fill();fly(...ang())});
 $('figreset').onclick=()=>{push();const e=cfg.expr;cfg=baseCfg(cfg.id);cfg.expr=e;build();fill()};
 $('cols').innerHTML=Object.entries(COLS).map(([k,v])=>`<label><input type="color" id="c-${k}">${v}</label>`).join('');
-let gs=null;for(const k in COLS){const i=$('c-'+k);i.oninput=()=>{gs??=snap();cfg.col[k]=i.value;build()};i.onchange=()=>{gs&&push(gs);gs=null}}
+let gs=null;for(const k in COLS){const i=$('c-'+k);i.oninput=()=>{gs??=snap();cfg.col[k]=i.value;const neu=view.mode!='farbe';view.mode='farbe';build();if(neu)fill()};i.onchange=()=>{gs&&push(gs);gs=null}}
 function slider(box,id,name,min,max,step,lo,hi,get,set,fmt,live){box.insertAdjacentHTML('beforeend',`<div class="sl"><div><label for="${id}">${name}</label><output id="o-${id}"></output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}"><div><span>${lo}</span><span>${hi}</span></div></div>`);
 const i=$(id);const up=()=>{if(document.activeElement!==i||+i.value!==get())i.value=get();$('o-'+id).textContent=fmt(get())};i.oninput=()=>{if(live)gs??=snap();set(+i.value);$('o-'+id).textContent=fmt(+i.value)};i.onchange=()=>{if(live&&gs)push(gs);gs=null};return up}
 const pc=v=>Math.round(v*100)+' %',deg=v=>{v=Math.round(v);return(v>0?'+':v<0?'−':'')+Math.abs(v)+'°'};
@@ -654,7 +654,7 @@ slider($('line'),'l-w','Strichstärke',.4,2.2,.1,'fein','dick',()=>view.lw,x=>{v
 slider($('light'),'l-f','Perspektive',12,75,1,'ruhig','dramatisch',()=>view.fov,x=>{const k=Math.tan(cam.fov*DEG/2)/Math.tan(x*DEG/2);view.fov=cam.fov=x;cam.updateProjectionMatrix();cam.position.sub(orb.target).multiplyScalar(k).add(orb.target);dirty=true},v=>v+'°'));
 $('poses').innerHTML=Object.keys(POSES).map(k=>`<button data-p="${k}">${k}</button>`).join('');document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go(POSES[b.dataset.p]));
 $('exprs').innerHTML=Object.entries(EXPR).map(([k,v])=>`<button data-e="${k}">${v}</button>`).join('');document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{push();cfg.expr=b.dataset.e;drawFace();dirty=true;fill()});
-const MODES={stift:['Bleistift','Schraffiert wie eine Skizze auf Papier. Dunkle Kleidung und Schatten werden mit Strichen gezeigt.'],farbe:['Farbig','Farbflächen mit Umrisslinien.'],linie:['Linien','Nur Umrisse auf weissem Grund. Gut zum Abzeichnen und Ausdrucken.'],form:['Grundformen','Einfache Körperformen mit Gelenken und Gesichtskreuz. Damit beginnst du die Skizze.']};
+const MODES={stift:['Bleistift','Weich schattiert wie eine Skizze auf Papier. Dunkle Kleidung und Schatten sind grau getönt.'],farbe:['Farbig','Farbflächen mit Umrisslinien.'],linie:['Linien','Nur Umrisse auf weissem Grund. Gut zum Abzeichnen und Ausdrucken.'],form:['Grundformen','Einfache Körperformen mit Gelenken und Gesichtskreuz. Damit beginnst du die Skizze.']};
 $('modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}">${v[0]}</button>`).join('');document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{view.mode=b.dataset.m;build();fill()});
 for(const[i,k]of[['k-grid','grid'],['k-heads','heads'],['k-floor','floor'],['k-shade','shade']])$(i).onchange=e=>{view[k]=e.target.checked;look();size()};
 $('stool').onchange=e=>{push();pose.stool=e.target.checked;applyPose()};
