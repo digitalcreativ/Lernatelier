@@ -883,7 +883,12 @@ function modulKarte(m) {
         guide.append(
           h("div", { class: "guide-bar" }, h("strong", {}, m.titel),
             h("button", { type: "button", class: "btn", onclick: () => setVollbild(guide, !guide.classList.contains("voll")) }, "Vollbild")),
-          h("iframe", { src: m.anleitung, title: "Anleitung: " + m.titel }));
+          h("iframe", { title: "Anleitung: " + m.titel }));
+        // Das Änderungsdatum kommt in die Adresse. So zeigt der Browser nach einer Überarbeitung sofort die neue Fassung.
+        const frame = guide.querySelector("iframe");
+        fetch(m.anleitung, { method: "HEAD", cache: "no-store" })
+          .then(antwort => Date.parse(antwort.headers.get("last-modified")) || 0, () => 0)
+          .then(stand => { frame.src = m.anleitung + (stand ? "?stand=" + stand / 1000 : ""); });
       }
     }
   }, m.ideen ? "Projektideen" : m.anleitungLabel ?? "Anleitung") : null;

@@ -19,6 +19,12 @@
 - Im Register **Figur** lässt sich bei den Farben direkt zwischen «Bleistift» und «Farbig» wechseln. Wer eine Farbe ändert, sieht die Figur automatisch farbig.
 - Darstellung «Bleistift»: weiche, gleichmässige Schattierung statt schräger Schraffur.
 
+### Textiles Gestalten · Wimpelkette nähen
+- Anleitung überarbeitet, mit neuen Zeichnungen. Das **PDF** ist aus der neuen Seite neu erstellt (4 Seiten A4).
+
+### Startseite
+- Überarbeitete Anleitungen erscheinen sofort: Beim Öffnen hängt das Lernatelier das Änderungsdatum an die Adresse, damit der Browser keine gespeicherte alte Fassung zeigt.
+
 ## 31.12.2026
 
 ### Startseite
