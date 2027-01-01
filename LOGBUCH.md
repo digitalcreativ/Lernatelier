@@ -10,6 +10,10 @@
 - Das Tool mit 7 Lernstationen und 16 Stichkarten zur BERNINA L 460 als Kachel unter **Textiles Gestalten → Werkzeuge** ergänzt, nach «Unsere Nähmaschine», als «Eigenes Tool» markiert. Es liegt unter `projekte/overlock-l460/` (Version 6, alles in einer Datei). Der Fortschritt bleibt nur im Browser.
 - Karte **«Unsere Overlockmaschine»** als aktives, stufenübergreifendes Projekt unter **Textiles Gestalten → Projekte** ergänzt, mit Lernstationen und BERNINA-Lernblättern (PDF). Sie erscheint auf jeder Stufenseite.
 
+### Bildnerisches Gestalten · Mangafiguren zum Abzeichnen
+- 3D-Tool `projekte/manga-figuren/` durch die überarbeitete Version ersetzt: neun statt fünf Stile (neu Tiere, Fantasy, Funny, Comic), Darstellung «Bleistift», neue Posen, Frisuren und Kleider, Zubehör, Tierohren und Schwänze. Bereits gespeicherte Figuren lassen sich weiterhin laden.
+- Beschreibung der Kachel unter **Werkzeuge** angepasst.
+
 ## 31.12.2026
 
 ### Startseite
