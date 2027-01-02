@@ -7,6 +7,11 @@
 - Auf der Projektkarte ersetzen zwei Knöpfe, **«Nachschlagen»** und **«Lernen»**, den Knopf «Lernstationen starten». Sie führen direkt in den jeweiligen Bereich. Die Kachel unter **Werkzeuge** öffnet die Startseite des Tools mit beiden Bereichen zur Auswahl. Texte von Karte und Kachel angepasst.
 - In der Fusszeile des Tools steht weiterhin nur «Quellen», ohne die Hinweise zum Einsatz.
 
+### Textiles Gestalten · «Unsere Overlockmaschine»
+- Tool `projekte/overlock-l460/` ebenfalls durch **Version 7** ersetzt, gleich aufgebaut wie bei der Nähmaschine: **Nachschlagen** (Anleitungen Schritt für Schritt, Stiche, Regler, Nadeln, Pannenhilfe) und **Lernen** (sieben Stationen mit Führerschein). Der bisherige Fortschritt im Browser bleibt erhalten.
+- Auf der Projektkarte ersetzen die Knöpfe **«Nachschlagen»** und **«Lernen»** den Knopf «Lernstationen starten». Die Kachel unter **Werkzeuge** öffnet die Startseite des Tools. Texte von Karte und Kachel angepasst.
+- In der Fusszeile des Tools steht weiterhin nur «Quellen», ohne die Hinweise zum Einsatz.
+
 ## 01.01.2027
 
 ### Textiles Gestalten · «Unsere Nähmaschine»
