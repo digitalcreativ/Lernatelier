@@ -4,6 +4,7 @@
 
 ### Wahlfach Informatik · Office Academy · Excel-Krimi
 - Das Spiel **«Wer hat den Znüni geklaut?»** (`projekte/office-excel-krimi/`) durch die neu gestaltete Version ersetzt: neues Titelbild, Porträts der Verdächtigen, Ermittlungsfortschritt mit den fünf Fällen und Übersicht «Das trainierst du». Fälle und Lösungen sind gleich geblieben, der Spielstand im Browser bleibt erhalten.
+- Die Verdächtigen werden bei jedem neuen Spiel **gemischt**, vorher standen sie in der Reihenfolge, in der sie ausscheiden. Der Hinweis in Fall 4 heisst neu «Mein Spind hat eine zweistellige Nummer» statt «über 18», damit ihn niemand mit dem Code 18 verwechselt.
 
 ### Bildnerisches Gestalten · Manga & Co.
 - **Interaktive Anleitung** neu gestaltet (`projekte/manga-und-co.html`), im Aufbau einer Manga-Seite mit Feldern und Sprechblasen. Die vier Aufgaben, die Bewertung und die Zusatzaufträge sind jetzt einzelne Kapitel mit eigenem Zähler. «Weitermachen» springt zum nächsten offenen Schritt. Der Knopf auf der Projektkarte heisst neu «Interaktive Anleitung».
