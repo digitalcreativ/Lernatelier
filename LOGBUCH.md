@@ -27,9 +27,9 @@
 - **Interaktive Anleitung** neu aufgebaut wie bei der Wimpelkette (`projekte/schmetterling.html`, Zeichnungen aus dem Dossier in `projekte/schmetterling/`): 11 Schritte zum Abhaken, Ansicht «Ein Schritt aufs Mal» und Schlusskontrolle.
 - **Fünf Übungen**: Falt-Labor (Schritte 1–4), Ziehharmonika-Labor (Schritt 5), Knick-Labor (Schritt 6), Schmetterling gestalten und Pannen-Check. Häkchen und Farben bleiben nur im Browser.
 
-### Textiles Gestalten · Knoten, Quasten und Pompoms
-- Ersetzt das Projekt «Quasten und Pompoms». Die Adressen heissen neu `projekte/knoten-quasten-pompoms.html` und `projekte/pdf/Knoten_Quasten_Pompoms.pdf` (neun Dossiers, 11 Seiten). Die einzelnen Dossiers liegen in `projekte/pdf/werkstatt/`.
-- **Interaktive Werkstatt** mit Übersicht und neun Techniken (Dossiers 02–10), Zeichnungen in `projekte/knoten-quasten-pompoms/`. Jede Technik hat eine eigene Adresse, zum Beispiel `#takling`, mit Material, Schritten zum Abhaken, Kontrolle, Bilder ordnen und Kurz-Frage.
+### Textiles Gestalten · Knoten, Quasten und Pompons
+- Ersetzt das Projekt «Quasten und Pompoms». Die Adressen heissen neu `projekte/knoten-quasten-pompons.html` und `projekte/pdf/Knoten_Quasten_Pompons.pdf` (neun Dossiers, 11 Seiten). Die einzelnen Dossiers liegen in `projekte/pdf/werkstatt/`.
+- **Interaktive Werkstatt** mit Übersicht und neun Techniken (Dossiers 02–10), Zeichnungen in `projekte/knoten-quasten-pompons/`. Jede Technik hat eine eigene Adresse, zum Beispiel `#takling`, mit Material, Schritten zum Abhaken, Kontrolle, Bilder ordnen und Kurz-Frage.
 - Dazu Wickel-Labor (Gabelpompon, Garnquaste), Loch-Test und Perlen-Planer (Perlenanhänger), Fotos zum Umschalten (Diamantknoten) und Pannen-Check.
 
 ### Textiles Gestalten · Anhänger gestalten

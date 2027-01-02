@@ -191,7 +191,7 @@ body[data-f=b]{--accent:#a0607a;--accent-ink:#7d3c50;--accent-tint:#f7eff2;--lin
   </div>
 </section>
 
-<section class="card"><h2>Dir fehlt noch ein Element?</h2><p>In der Werkstatt findest du die Anleitungen zu allen neun Techniken.</p><div class="reihe" style="margin-top:12px"><a class="weiterlink" href="knoten-quasten-pompoms.html">Knoten, Quasten und Pompoms →</a></div></section>
+<section class="card"><h2>Dir fehlt noch ein Element?</h2><p>In der Werkstatt findest du die Anleitungen zu allen neun Techniken.</p><div class="reihe" style="margin-top:12px"><a class="weiterlink" href="knoten-quasten-pompons.html">Knoten, Quasten und Pompons →</a></div></section>
 
 <section class="card" id="pannencheck" style="scroll-margin-top:12px">
   <h2>Pannen-Check</h2>
@@ -240,8 +240,8 @@ const TECHNIKEN=[
  q:["Was befestigst du zuerst am Ring?",["Den Perlenstrang","Die Quaste","Die Kordelschlaufe"],2,"Die Kordelschlaufe ist das Grundelement. Alle weiteren Teile kommen an den gleichen Ring."]}
 ];
 const NACH=Object.fromEntries(TECHNIKEN.map(t=>[t.id,t]));
-/* Die neun Techniken stehen auf der Seite knoten-quasten-pompoms.html: Kürzel, Name, Anzahl Schritte */
-const WERKSTATT="knoten-quasten-pompoms.html",EINZELN=[["pompon","Gabelpompon",6],["garnquaste","Garnquaste",4],["lederquaste","Lederquaste",4],["kordelquaste","Quaste mit Schlaufe",4],["paracord","Paracord-Schlaufe",4],["diamant","Diamantknoten",4],["achter","Achterknoten",4],["takling","Takling",4],["perlen","Perlenanhänger",4]],NAME=Object.fromEntries(EINZELN);
+/* Die neun Techniken stehen auf der Seite knoten-quasten-pompons.html: Kürzel, Name, Anzahl Schritte */
+const WERKSTATT="knoten-quasten-pompons.html",EINZELN=[["pompon","Gabelpompon",6],["garnquaste","Garnquaste",4],["lederquaste","Lederquaste",4],["kordelquaste","Quaste mit Schlaufe",4],["paracord","Paracord-Schlaufe",4],["diamant","Diamantknoten",4],["achter","Achterknoten",4],["takling","Takling",4],["perlen","Perlenanhänger",4]],NAME=Object.fromEntries(EINZELN);
 /* Häkchen aus der Werkstatt, hier nur gelesen */
 const dort=id=>{let c={};try{c=JSON.parse(localStorage.getItem("werkstatt_v1")).ck||{}}catch(e){}const n=EINZELN.find(x=>x[0]===id)[2];let f=0;for(let i=1;i<=n;i++)if(c[id+"-s"+i])f++;return f===n?"fertig ✓":f?f+" von "+n+" Schritten":"Anleitung öffnen"};
 
