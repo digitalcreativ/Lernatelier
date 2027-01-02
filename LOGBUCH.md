@@ -13,6 +13,7 @@
 - Auf der Projektkarte ersetzen die Knöpfe **«Nachschlagen»** und **«Lernen»** den Knopf «Lernstationen starten». Die Kachel unter **Werkzeuge** öffnet die Startseite des Tools. Texte von Karte und Kachel angepasst.
 - In der Fusszeile des Tools steht weiterhin nur «Quellen», ohne die Hinweise zum Einsatz.
 - **38 neue Lernbilder** eingebaut: Pannenhilfe, Einstellen (Differenzial, Stichlänge, Schnittbreite, mtc, Rollsaum, Fadenspannung), Nadeln und Zubehör. Bei den Nahtbildern Fadenfarben und Stoffkante an die Schemas angepasst. Die 16 Stichbilder und die Entwürfe zu Einfädeln, Nadel- und Nähfusswechsel sind noch nicht drin, sie müssen zuerst an der Maschine geprüft werden.
+- Foto der Gesamtansicht durch die überarbeitete Version ersetzt (gerade Fäden, saubere Ränder bei Stange und Garnkonen).
 
 ## 01.01.2027
 
