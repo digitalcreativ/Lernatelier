@@ -28,7 +28,7 @@
 - **Fünf Übungen**: Falt-Labor (Schritte 1–4), Ziehharmonika-Labor (Schritt 5), Knick-Labor (Schritt 6), Schmetterling gestalten und Pannen-Check. Häkchen und Farben bleiben nur im Browser.
 
 ### Textiles Gestalten · Knoten, Quasten und Pompons
-- Ersetzt das Projekt «Quasten und Pompoms». Die Adressen heissen neu `projekte/knoten-quasten-pompons.html` und `projekte/pdf/Knoten_Quasten_Pompons.pdf` (neun Dossiers, 11 Seiten). Die einzelnen Dossiers liegen in `projekte/pdf/werkstatt/`.
+- Ersetzt das Projekt «Quasten und Pompoms». Die Adresse heisst neu `projekte/knoten-quasten-pompons.html`. Die neun Dossiers werden einzeln heruntergeladen: im Abschnitt **«Dossiers als PDF»** oder direkt bei jeder Technik. Sie liegen in `projekte/pdf/werkstatt/`. Der Knopf auf der Projektkarte führt zu dieser Auswahl.
 - **Interaktive Werkstatt** mit Übersicht und neun Techniken (Dossiers 02–10), Zeichnungen in `projekte/knoten-quasten-pompons/`. Jede Technik hat eine eigene Adresse, zum Beispiel `#takling`, mit Material, Schritten zum Abhaken, Kontrolle, Bilder ordnen und Kurz-Frage.
 - Dazu Wickel-Labor (Gabelpompon, Garnquaste), Loch-Test und Perlen-Planer (Perlenanhänger), Fotos zum Umschalten (Diamantknoten) und Pannen-Check.
 
