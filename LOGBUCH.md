@@ -12,6 +12,7 @@
 - Tool `projekte/overlock-l460/` ebenfalls durch **Version 7** ersetzt, gleich aufgebaut wie bei der Nähmaschine: **Nachschlagen** (Anleitungen Schritt für Schritt, Stiche, Regler, Nadeln, Pannenhilfe) und **Lernen** (sieben Stationen mit Führerschein). Der bisherige Fortschritt im Browser bleibt erhalten.
 - Auf der Projektkarte ersetzen die Knöpfe **«Nachschlagen»** und **«Lernen»** den Knopf «Lernstationen starten». Die Kachel unter **Werkzeuge** öffnet die Startseite des Tools. Texte von Karte und Kachel angepasst.
 - In der Fusszeile des Tools steht weiterhin nur «Quellen», ohne die Hinweise zum Einsatz.
+- **38 neue Lernbilder** eingebaut: Pannenhilfe, Einstellen (Differenzial, Stichlänge, Schnittbreite, mtc, Rollsaum, Fadenspannung), Nadeln und Zubehör. Bei den Nahtbildern Fadenfarben und Stoffkante an die Schemas angepasst. Die 16 Stichbilder und die Entwürfe zu Einfädeln, Nadel- und Nähfusswechsel sind noch nicht drin, sie müssen zuerst an der Maschine geprüft werden.
 
 ## 01.01.2027
 
