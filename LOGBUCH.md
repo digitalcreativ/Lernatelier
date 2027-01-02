@@ -7,6 +7,8 @@
 - Auf der Projektkarte ersetzen zwei Knöpfe, **«Nachschlagen»** und **«Lernen»**, den Knopf «Lernstationen starten». Sie führen direkt in den jeweiligen Bereich. Die Kachel unter **Werkzeuge** öffnet die Startseite des Tools mit beiden Bereichen zur Auswahl. Texte von Karte und Kachel angepasst.
 - In der Fusszeile des Tools steht weiterhin nur «Quellen», ohne die Hinweise zum Einsatz.
 - **39 neue Lernbilder** aus dem Bildpaket: Unterfaden aufspulen und einsetzen, Pannenhilfe (mit korrekter Naht zum Vergleich), Nahaufnahmen zum Einfädeln, Nadelwechsel und Nadelaufbau. Sie erscheinen in den Stationen, in den Anleitungen und bei den Tipps. Zwei Quizhinweise und die Bildangaben in der Fusszeile sind angepasst. Quiz, Übungen und gespeicherter Fortschritt sind gleich geblieben.
+- **«Spule einsetzen»**: acht neu gezeichnete Bilder der schwarzen Spulenkapsel (sieben Schritte und eine Detailansicht), Schritttexte angepasst.
+- Fusszeile bei Nähmaschine und Overlock: alle Hinweise stecken jetzt im aufklappbaren Feld **«Hinweise & Quellen»**.
 
 ### Textiles Gestalten · «Unsere Overlockmaschine»
 - Tool `projekte/overlock-l460/` ebenfalls durch **Version 7** ersetzt, gleich aufgebaut wie bei der Nähmaschine: **Nachschlagen** (Anleitungen Schritt für Schritt, Stiche, Regler, Nadeln, Pannenhilfe) und **Lernen** (sieben Stationen mit Führerschein). Der bisherige Fortschritt im Browser bleibt erhalten.
