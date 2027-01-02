@@ -2,6 +2,11 @@
 
 ## 02.01.2027
 
+### Bildnerisches Gestalten · Manga & Co.
+- **Interaktive Anleitung** neu gestaltet (`projekte/manga-und-co.html`), im Aufbau einer Manga-Seite mit Feldern und Sprechblasen. Die vier Aufgaben, die Bewertung und die Zusatzaufträge sind jetzt einzelne Kapitel mit eigenem Zähler. «Weitermachen» springt zum nächsten offenen Schritt. Der Knopf auf der Projektkarte heisst neu «Interaktive Anleitung».
+- Neu aus dem Dossier übernommen: Inspirationsbilder, Kopfüber-Vorlage, Farbprobe, Steckbrief zum Ausfüllen, Mini-Manga-Planer und Bewertung der Zusatzaufträge. Neue Labore: «Figur im Raster» (mit Spiegeln), «Outlines: zuerst oder zuletzt?» und eine Zeichen-Uhr. Zehn neue Zeichnungen in `projekte/manga-und-co/`.
+- Bisherige Häkchen und Punkte im Browser bleiben erhalten. Das **Dossier-PDF** war bereits auf dem neusten Stand und ist gleich geblieben.
+
 ### Textiles Gestalten · «Unsere Nähmaschine»
 - Tool `projekte/naehmaschine-b455/` durch **Version 7** ersetzt. Neu hat es zwei Bereiche: **Nachschlagen** (Anleitungen Schritt für Schritt, Nutzstiche, Nähfüsse, Nadeln, Pannenhilfe) und **Lernen** (acht Stationen mit Führerschein). Der bisherige Fortschritt im Browser bleibt erhalten.
 - Auf der Projektkarte ersetzen zwei Knöpfe, **«Nachschlagen»** und **«Lernen»**, den Knopf «Lernstationen starten». Sie führen direkt in den jeweiligen Bereich. Die Kachel unter **Werkzeuge** öffnet die Startseite des Tools mit beiden Bereichen zur Auswahl. Texte von Karte und Kachel angepasst.

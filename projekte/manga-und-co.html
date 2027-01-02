@@ -7,191 +7,284 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <style>
-/* Aufbau, Texte, Farben und Zeichnungen (Ordner manga-und-co/) aus dem Dossier «Manga & Co.» (pdf/Manga_und_Co.pdf) */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f9,#1c1418);--sf:light-dark(#fff,#281d23);--fg:light-dark(#2b1c23,#f6ecf0);--mu:light-dark(#6f5560,#cbb2bd);--li:light-dark(#dcc5cf,#50394a);--ac:light-dark(#783d53,#e6b3c7);--tint:light-dark(#f6edf1,#35262e);--on:light-dark(#fff,#2b1c23);--ok:light-dark(#22724a,#74d3a0);--bad:light-dark(#a8322a,#ff9f95)}
+/* Texte, Farben und Zeichnungen (Ordner manga-und-co/) aus dem Dossier «Manga & Co.» (pdf/Manga_und_Co.pdf).
+   Aufbau: sechs Kapitel (.kap), immer eines sichtbar. Jedes Kapitel besteht aus Feldern (.pan) wie auf einer Manga-Seite, Übungen stecken in .lab. */
+:root{color-scheme:light dark;--bg:light-dark(#f8f2f5,#1a1216);--sf:light-dark(#fff,#261b21);--fg:light-dark(#24171d,#f6ecf0);--mu:light-dark(#69505b,#cbb2bd);--ink:light-dark(#24171d,#a98795);--li:light-dark(#d6bcc7,#5a4250);--ac:light-dark(#783d53,#e6b3c7);--tint:light-dark(#f5eaef,#33242c);--on:light-dark(#fff,#24171d);--ok:light-dark(#1f6d45,#74d3a0);--bad:light-dark(#a8322a,#ff9f95);--pkt:light-dark(#dfc3ce,#4a3440)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;padding:28px 16px 56px;background:var(--bg);color:var(--fg);font:17px/1.5 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:940px;margin:auto;display:flex;flex-direction:column;gap:26px}
-h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(36px,7vw,56px);line-height:1;font-weight:700}h2{font-size:26px;line-height:1.15;color:var(--ac)}h3{font-size:20px;line-height:1.2}h4{font-size:17px;color:var(--ac)}
-b{font-weight:600}p,li{max-width:72ch;text-wrap:pretty}a{color:var(--ac);font-weight:600}
-button,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}[hidden]{display:none!important}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}.hero>div{display:flex;flex-direction:column;gap:12px}
-.eye{color:var(--ac);font-weight:600}.hero>.vor{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-img{display:block;max-width:100%;height:auto;background:#fff;border-radius:10px}.vor img{border:1px solid var(--li)}
-.card,.auf{background:var(--sf);border:1px solid var(--li);border-radius:12px;padding:22px}
-.auf{display:flex;flex-direction:column;gap:18px;border-top:6px solid var(--n);scroll-margin-top:10px}
-.kopf{display:flex;align-items:center;gap:12px}.kopf>span{margin-left:auto;color:var(--mu);font-size:15px;white-space:nowrap}
-.nr{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--n);color:var(--t);font-weight:700;font-size:22px}
-.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.nav button{border:0;border-radius:8px;background:var(--n);color:var(--t);text-align:left;padding:12px;min-height:92px;font-weight:600;line-height:1.2;display:flex;flex-direction:column;gap:4px}.nav button b{font-size:24px}
-.a1{--n:#783d53;--t:#fff}.a2{--n:#a65f7b;--t:#fff}.a3{--n:#c895aa;--t:#2b1c23}.a4{--n:#ebdce3;--t:#2b1c23}
-.stand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.stand progress{flex:1 1 180px;height:12px;accent-color:#a65f7b}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-ul.p{margin:8px 0 0;padding-left:20px}
-.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}.ck label{display:flex;gap:11px;align-items:flex-start;padding:5px 0;cursor:pointer}.ck input{flex:none;width:21px;height:21px;margin:2px 0 0;accent-color:#a65f7b}.ck input:checked+span{color:var(--mu)}
-.tipp{border-left:4px solid #c895aa;padding:4px 0 4px 14px}
-.lab{background:var(--tint);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.tag{background:var(--ac);color:var(--on);font-size:13px;font-weight:600;border-radius:5px;padding:3px 9px;margin-right:6px;vertical-align:2px}
+body{margin:0;padding:20px 16px 48px;background:var(--bg);color:var(--fg);font:17px/1.5 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(46px,9vw,84px);line-height:.95;font-weight:700;letter-spacing:-.02em}h2{font-size:clamp(25px,4vw,34px);line-height:1.1}h3{font-size:22px;line-height:1.2;color:var(--ac)}h4{font-size:18px;line-height:1.25}
+b{font-weight:600}p,li{max-width:70ch;text-wrap:pretty}a{color:var(--ac);font-weight:600}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #a65f7b;outline-offset:2px}[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto;background:#fff}
+.a1{--n:#783d53;--t:#fff}.a2{--n:#a65f7b;--t:#fff}.a3{--n:#c895aa;--t:#24171d}.a4{--n:#ebdce3;--t:#24171d}.a5{--n:#24171d;--t:#fff}
+
+/* Titelseite */
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:10px}
+.hero>*{border:3px solid var(--ink);background:var(--sf);overflow:hidden}
+.titel{padding:26px 26px 30px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:250px;position:relative;isolation:isolate}
+.titel::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,var(--pkt) 2.6px,transparent 3px) 0 0/13px 13px;mask:linear-gradient(200deg,#000 5%,transparent 58%)}
+.titel p{color:var(--ac);font-weight:600}
+.cover{grid-row:1/3;grid-column:2}.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;position:absolute;inset:0}.cover{position:relative;min-height:300px}
+.intro{padding:20px 26px;display:flex;flex-direction:column;gap:10px}
+
+/* Kapitelwahl */
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;scroll-margin-top:12px}
+.nav button{border:3px solid var(--ink);background:var(--n);color:var(--t);text-align:left;padding:12px 14px;display:flex;flex-direction:column;gap:3px;line-height:1.2;font-weight:600;min-height:112px}
+.nav button b{font-size:30px;line-height:1;font-weight:700}.nav button small{margin-top:auto;font-size:15px;font-weight:500}
+.nav button.klein{grid-column:span 2;min-height:0;flex-direction:row;align-items:center;gap:12px;background:var(--sf);color:var(--fg)}.nav button.klein b{font-size:22px;color:var(--ac)}.nav button.klein small{margin:0 0 0 auto}
+.nav button[aria-current=true]{outline:4px solid #a65f7b;outline-offset:2px}
+.stand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.stand progress{flex:1 1 160px;height:14px;accent-color:#a65f7b}
+
+/* Felder */
+.pan{border:3px solid var(--ink);background:var(--sf);padding:22px 24px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+.kap{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.kh{display:grid;grid-template-columns:auto 1fr;border:3px solid var(--ink);background:var(--n);color:var(--t)}
+.kh>b{font-size:64px;line-height:1;font-weight:700;padding:16px 8px 16px 24px;align-self:center}.kh>div{padding:18px 20px 18px 12px;align-self:center;display:flex;flex-direction:column;gap:3px}
+.sprung{display:flex;flex-wrap:wrap;gap:6px}.sprung button{border:0;border-bottom:3px solid var(--li);background:none;padding:8px 6px;min-height:44px;font-weight:500;margin-right:8px}.sprung button:hover{border-color:#a65f7b}.sprung button.fertig::after{content:" ✓";color:var(--ok);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mit{display:grid;grid-template-columns:1fr minmax(0,220px);gap:26px;align-items:start}.mit>div{display:flex;flex-direction:column;gap:14px}
+ul.p{margin:6px 0 0;padding-left:20px}
 .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.b{border:1.5px solid var(--li);background:var(--sf);border-radius:9px;padding:7px 14px;min-height:44px;font-weight:500;line-height:1.2}.b:hover:not(:disabled){border-color:var(--ac)}.b:disabled{opacity:.45;cursor:default}
-.b[aria-pressed=true],.b.go{background:var(--ac);border-color:var(--ac);color:var(--on)}a.b{display:inline-flex;align-items:center;text-decoration:none}
+.seite{color:var(--mu);font-size:15px}
+
+/* Häkchen */
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;counter-reset:n}.ck label{display:flex;gap:12px;align-items:flex-start;padding:6px 0;cursor:pointer}.ck input,.zus input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#a65f7b}.ck input:checked+span{color:var(--mu)}
+.num li{counter-increment:n}.num label>span{position:relative;padding-left:24px}.num label>span::before{content:counter(n);position:absolute;left:0;color:var(--ac);font-weight:700}
+
+/* Sprechblase für Tipps */
+.tipp{position:relative;align-self:flex-start;border:2px solid var(--ink);border-radius:24px;background:var(--sf);padding:11px 20px;margin-bottom:12px}
+.tipp::after{content:"";position:absolute;left:34px;bottom:-11px;width:18px;height:18px;background:inherit;border:solid var(--ink);border-width:0 2px 2px 0;transform:skewX(35deg) rotate(45deg)}
+
+/* Labore */
+.lab{background:var(--tint);padding:18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.lab h4::before{content:"Labor";display:inline-block;background:var(--ac);color:var(--on);font-size:14px;padding:2px 12px;margin-right:10px;transform:skewX(-12deg);vertical-align:2px}
+.b{border:2px solid var(--ink);background:var(--sf);border-radius:4px;padding:7px 14px;min-height:44px;font-weight:500;line-height:1.2}.b:hover:not(:disabled){background:var(--tint);border-color:#a65f7b}.b:disabled{opacity:.4;cursor:default}
+.b[aria-pressed=true],.b.go{background:var(--ac);border-color:var(--ac);color:var(--on)}.b.go:hover:not(:disabled){background:#a65f7b;color:#fff}a.b{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .m{min-height:27px;font-weight:500}.m.g{color:var(--ok)}.m.f{color:var(--bad)}
 .paar{display:grid;grid-template-columns:150px 1fr;gap:14px}.paar>div{display:flex;flex-direction:column;gap:6px}.paar .b{text-align:left;width:100%}.b.da{background:light-dark(#dff1e6,#1f4a35);border-color:var(--ok);opacity:1!important}
-.manga{display:grid;grid-template-columns:repeat(20,1fr);gap:8px;max-width:560px}.manga button{background:#fff;color:#2b1c23;border:3px solid #2b1c23;min-height:92px;border-radius:0;padding:8px;font-weight:600;line-height:1.2}.manga button.da{background:#ebdce3}
-.schritt{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:center}.schritt img{width:100%}.schritt .txt{display:flex;flex-direction:column;gap:12px}
-canvas{display:block;width:100%;background:#fff;border:1px solid var(--li);border-radius:10px;touch-action:none;cursor:crosshair}
-.gl{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:20px;align-items:start}.glp{grid-template-columns:minmax(0,250px) 1fr}.gl svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px}.gl>div:last-child{display:flex;flex-direction:column;gap:12px}
+.manga,.mini{display:grid;grid-template-columns:repeat(20,1fr);gap:8px}.manga{max-width:560px}.manga button{background:#fff;color:#24171d;border:3px solid #24171d;min-height:92px;padding:8px;font-weight:600;line-height:1.2}.manga button.da{background:#ebdce3}
+.schritt{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:24px;align-items:center}.schritt img{width:100%}.schritt .txt{display:flex;flex-direction:column;gap:12px}.gross{font-size:20px;min-height:3em}
+canvas{display:block;width:100%;background:#fff;border:2px solid var(--ink);touch-action:none;cursor:crosshair}
+.gl{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:22px;align-items:start}.glp{grid-template-columns:minmax(0,250px) 1fr}.gl svg{width:100%;height:auto;display:block;background:#fff}.gl>div:last-child{display:flex;flex-direction:column;gap:12px}
 .sl{display:block}.sl input{display:block;width:100%;height:28px;accent-color:#a65f7b;margin:0}
-.prop{position:relative;max-width:250px;width:100%}.prop img{width:100%}.prop button{position:absolute;left:3%;width:94%;height:16.25%;border:2px solid transparent;background:transparent;border-radius:4px}.prop button:hover{background:#a65f7b22;border-color:#a65f7b}.prop button.da{background:#22724a2b;border-color:#22724a}
-.kopfueber{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:660px}.kopfueber img,.kopfueber canvas{width:100%;aspect-ratio:356/453;transition:transform .5s}.kopfueber .um{transform:rotate(180deg)}
-.farb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.farb label{display:flex;gap:10px;align-items:center}.farb input{width:52px;height:44px;padding:3px;border:1.5px solid var(--li);border-radius:9px;background:var(--sf)}
-.idee{display:grid;grid-template-columns:1fr 1fr;gap:8px}.idee button{text-align:left;padding:12px 14px;border:1.5px solid var(--li);border-radius:10px;background:var(--sf);min-height:78px}.idee small{display:block;color:var(--ac);font-weight:600;font-size:15px}.idee button[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid var(--li);padding:7px 10px;text-align:left}th{background:var(--tint)}td.pt{white-space:nowrap;width:1%}td.pt .b{min-width:44px;padding:6px 10px;margin-right:4px}.grp td{background:var(--tint);color:var(--ac);font-weight:600}
-.zus{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.zus label{display:block;border:1.5px solid var(--li);border-radius:10px;padding:12px 14px;cursor:pointer}.zus label.w{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.zus input{width:20px;height:20px;accent-color:#a65f7b;vertical-align:-3px;margin:0 6px 0 0}.zus small{display:block;color:var(--mu);font-size:14px}
-.zus p{font-size:16px;line-height:1.4}
-summary{cursor:pointer;font-weight:600;color:var(--ac);padding:6px 0}
-@media(max-width:720px){.hero,.two,.schritt,.gl,.two[style]{grid-template-columns:1fr!important}.nav,.zus,.three{grid-template-columns:1fr 1fr}.card,.auf{padding:16px}.lab{padding:14px}.schritt img{max-width:260px}.kopf>span{white-space:normal;text-align:right}}
-@media(max-width:480px){.zus,.three,.idee,.paar{grid-template-columns:1fr}.nav button{min-height:80px}#bew tr,#bew td{display:block;width:auto}#bew td+td{border-top:0}.tw thead{display:none}}
+.prop,.raster{position:relative;max-width:250px;width:100%}.prop img,.raster img{width:100%}.prop button{position:absolute;left:3%;width:94%;height:16.25%;border:3px solid transparent;background:transparent}.prop button:hover{background:#a65f7b22;border-color:#a65f7b}.prop button.da{background:#22724a2b;border-color:#22724a}
+.raster{max-width:330px;background:#fff}.raster img{opacity:.28}.raster img.weg{opacity:0}.raster svg{position:absolute;inset:0;width:100%;height:100%;background:none}.raster canvas{position:absolute;inset:0;height:100%;background:transparent}
+.kopfueber{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px}.kopfueber img,.kopfueber canvas{width:100%;aspect-ratio:712/919;transition:transform .5s;border:2px solid var(--ink)}.kopfueber .um{transform:rotate(180deg)}
+.galerie{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.galerie button{border:2px solid var(--ink);padding:0;background:#fff;color:#24171d;display:flex;flex-direction:column}.galerie img{width:100%}.galerie span{min-height:30px;width:100%;font-size:15px;line-height:1.2;padding:5px 2px;background:#ebdce3}.galerie button[aria-pressed=true]{outline:4px solid #a65f7b;outline-offset:1px}
+.farb{display:grid;grid-template-columns:1fr 1fr;gap:14px}.farb label{display:grid;grid-template-columns:50px 1fr;gap:4px 10px;align-items:center}.farb input{width:50px;height:44px;padding:3px;border:2px solid var(--ink);border-radius:4px;background:var(--sf)}.farb i{grid-column:1/-1;height:22px;display:grid;grid-template-columns:repeat(5,1fr)}
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:12px}.brief>div{display:flex;flex-direction:column;gap:4px}.brief label,.feld{font-weight:600;color:var(--ac)}.brief .r{flex-wrap:nowrap}.brief .b{flex:none}.ein{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--sf);padding:8px 10px}
+.mini{max-width:760px}.mini label{border:3px solid var(--ink);background:var(--sf);display:flex;flex-direction:column;min-height:150px;padding:8px 10px;gap:4px}.mini span{display:flex;justify-content:flex-end;gap:8px;align-items:flex-start;text-align:right;line-height:1.2;font-weight:600}.mini b{flex:none;width:26px;height:26px;border-radius:50%;background:#783d53;color:#fff;display:grid;place-items:center;font-size:15px}.mini textarea{flex:1;border:0;background:none;resize:none;width:100%;line-height:1.3}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--li);padding:7px 10px;text-align:left}th{background:var(--tint)}td.pt{white-space:nowrap;width:1%}td.pt .b{min-width:44px;padding:6px 10px;margin-right:4px}.grp td{background:var(--tint);color:var(--ac);font-weight:600}
+.summe{font-size:22px;font-weight:600}
+.zus{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.zus label{border:3px solid var(--ink);background:var(--sf);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}.zus label.w{background:#ebdce3;color:#24171d;--mu:#69505b;--ac:#783d53}.zus .kz{display:flex;align-items:center;gap:10px}.zus .kz i{margin-left:auto;font-style:normal;color:var(--ac);letter-spacing:2px;white-space:nowrap}.zus .kz i u{text-decoration:none;opacity:.25}.zus input{margin:0}.zus h4{color:var(--ac)}.zus p{font-size:16px;line-height:1.4}
+.uhr{font-size:40px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.ende{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:760px){.hero{grid-template-columns:1.25fr 1fr}.intro{grid-column:1/3}.cover{grid-row:1}.titel{padding:18px 16px;min-height:220px}.nav{grid-template-columns:1fr 1fr}.two,.schritt,.gl,.mit{grid-template-columns:1fr}.zus{grid-template-columns:1fr 1fr}.pan{padding:16px}.lab{padding:14px}.schritt img{max-width:240px}.mit>img{max-width:190px}.galerie{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.zus,.three,.brief,.paar{grid-template-columns:1fr}.cover{min-height:220px}.nav button{min-height:104px;padding:10px}.nav button.klein small{display:none}.kh>b{font-size:48px;padding-left:16px}#bew tr,#bew td,#zbew tr,#zbew td{display:block;width:auto}#bew td+td,#zbew td+td{border-top:0}thead{display:none}.mini label{padding:6px;min-height:170px}.mini span{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.lab,.nav,.stand{display:none}.auf,.card{break-inside:auto}}
+@media print{.lab,.nav,.stand,.sprung,.ende{display:none}.kap[hidden]{display:flex!important}.pan{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
-  <div>
-    <p class="eye">Bildnerisches Gestalten</p>
-    <h1>Manga &amp; Co.</h1>
+  <div class="titel"><p>Bildnerisches Gestalten</p><h1>Manga &amp;&nbsp;Co.</h1></div>
+  <div class="cover"><img src="manga-und-co/titel.jpg" width="760" height="1177" alt="Gezeichnetes Manga-Mädchen mit grossen Augen und zwei Zöpfen"></div>
+  <div class="intro">
     <p>Möchtest du auch gerne einfach so aus dem Kopf eine Comic-Figur zeichnen können? Hier lernst du einige Details rund um die Mangas kennen und zeichnest Schritt für Schritt eine solche Figur. Mit Hilfe von Fotos verwandelst du dich selber in eine Manga-Figur.</p>
     <p>Zeichnen ist nicht so schwer, wenn man weiss, wie es geht. Zeichne nicht einfach drauflos, sondern setze Hilfsmittel ein und nimm die Tipps ernst.</p>
   </div>
-  <div class="vor"><img src="manga-und-co/foto-1.jpg" width="356" height="453" alt="Gezeichnetes Porträt nach einem Foto"><img src="manga-und-co/foto-4.jpg" width="356" height="453" alt="Dasselbe Porträt als colorierte Manga-Figur"></div>
 </header>
 
-<nav class="nav" aria-label="Aufgaben">
-  <button class="a1" data-ziel="t1"><b>1</b>Manga-Kultur kennenlernen</button><button class="a2" data-ziel="t2"><b>2</b>Üben im Skizzenheft</button><button class="a3" data-ziel="t3"><b>3</b>Porträt zeichnen und colorieren</button><button class="a4" data-ziel="t4"><b>4</b>Eigene Figur zeichnen und colorieren</button>
+<nav class="nav" id="nav" aria-label="Aufgaben">
+  <button class="a1" data-ziel="1"><b>1</b>Manga-Kultur kennenlernen<small></small></button>
+  <button class="a2" data-ziel="2"><b>2</b>Üben im Skizzenheft<small></small></button>
+  <button class="a3" data-ziel="3"><b>3</b>Porträt zeichnen und colorieren<small></small></button>
+  <button class="a4" data-ziel="4"><b>4</b>Eigene Figur zeichnen und colorieren<small></small></button>
+  <button class="klein" data-ziel="5"><b aria-hidden="true">✓</b>Bewertung<small></small></button>
+  <button class="klein" data-ziel="6"><b aria-hidden="true">★</b>Zusatzaufträge<small></small></button>
 </nav>
-<div class="card stand"><b id="standtext"></b><progress id="balken" max="1" value="0" aria-label="Fortschritt"></progress><button class="b" id="neu">Alles zurücksetzen</button><p style="flex-basis:100%;color:var(--mu);font-size:15px">Deine Häkchen und Punkte bleiben nur in diesem Browser gespeichert. Gezeichnet und geschrieben wird im Dossier und im Skizzenheft.</p></div>
 
-<section class="card two">
-  <div><h3>Lernziele</h3><ul class="p">
-    <li>Ich kenne die drei <b>Bleistifte</b> 2H, HB und 2B und ihren Unterschied.</li><li>Ich kann eine <b>Augenskizze</b> im Manga-Stil zeichnen.</li><li>Ich kann ein Porträt <b>auf dem Kopf</b> zeichnen.</li><li>Ich kenne die <b>Proportionen</b> einer Manga-Figur.</li><li>Ich kann mein <b>eigenes Foto</b> Schritt für Schritt in eine Manga-Figur verwandeln.</li><li>Ich kenne den Begriff <b>«colorieren»</b> und wende diese Technik fachgerecht an.</li></ul></div>
-  <div><h3>Das brauchst du</h3><ul class="p">
-    <li><b>Zeichnen:</b> Skizzenheft, Manga-Zeichenheft (bekommst du von deiner Lehrperson), Bleistifte 2H, HB und 2B, Radiergummi</li><li><b>Outlines und Farbe:</b> schwarzer Stabilo, Farbstifte, Wasserfarben, Pinsel</li><li><b>Vorlagen:</b> ein Porträtfoto und ein Ganzkörperfoto von dir</li></ul></div>
+<section class="pan">
+  <div class="stand"><b id="standtext" role="status"></b><progress id="balken" max="1" value="0" aria-label="Fortschritt"></progress><button class="b go" id="weiter">Weitermachen</button><button class="b" id="neu">Alles zurücksetzen</button></div>
+  <p class="seite">Häkchen, Punkte und Notizen bleiben nur in diesem Browser gespeichert. Zeichnungen in den Laboren werden nicht gespeichert: Das Ergebnis entsteht auf Papier.</p>
+  <details><summary><b>Lernziele und Material</b></summary><div class="two" style="margin-top:12px">
+    <div><h4>Lernziele</h4><ul class="p"><li>Ich kenne die drei <b>Bleistifte</b> 2H, HB und 2B und ihren Unterschied.</li><li>Ich kann eine <b>Augenskizze</b> im Manga-Stil zeichnen.</li><li>Ich kann ein Porträt <b>auf dem Kopf</b> zeichnen.</li><li>Ich kenne die <b>Proportionen</b> einer Manga-Figur.</li><li>Ich kann mein <b>eigenes Foto</b> Schritt für Schritt in eine Manga-Figur verwandeln.</li><li>Ich kenne den Begriff <b>«colorieren»</b> und wende diese Technik fachgerecht an.</li></ul></div>
+    <div><h4>Das brauchst du</h4><ul class="p"><li><b>Zeichnen:</b> Skizzenheft, Manga-Zeichenheft (bekommst du von deiner Lehrperson), Bleistifte 2H, HB und 2B, Radiergummi</li><li><b>Outlines und Farbe:</b> schwarzer Stabilo, Farbstifte, Wasserfarben, Pinsel</li><li><b>Vorlagen:</b> ein Porträtfoto und ein Ganzkörperfoto von dir</li></ul></div></div></details>
 </section>
 
 <!-- 1 -->
-<section class="auf a1" id="t1">
-  <div class="kopf"><div class="nr">1</div><h2>Manga-Kultur kennenlernen</h2><span>Dossier S. 2</span></div>
-  <p>Mangas sind Comics aus Japan. Viele werden von <b>rechts nach links</b> gelesen, also von «hinten» nach «vorne». Arbeite mit dem Manga-Zeichenheft und bringe wenn möglich eigene Mangas mit.</p>
-  <ul class="ck" data-ck="k" >
-    <li>Lies im Zeichenheft die Seiten 2 und 3 («Lexikon») und erkläre die sieben Fachbegriffe im Dossier in eigenen Worten.</li>
-    <li>Vergleiche die vier Stile im Zeichenheft auf Seite 4: Cartoon, Shojo, Shonen und Realismus. Woran erkennst du sie?</li>
-    <li>Schreibe auf, was du über Mangas herausgefunden hast.</li>
-  </ul>
-  <div class="lab" id="l-begriffe"><h3><span class="tag">Ausprobieren</span>Begriffe zuordnen</h3><p>Hast du die Begriffe im Dossier erklärt? Dann teste dich: Wähle links einen Begriff und rechts die passende Erklärung.</p>
-    <div class="paar"><div id="beg"></div><div id="erk"></div></div><div class="r"><p class="m" id="m-beg" role="status"></p><button class="b" id="begneu">Nochmals mischen</button></div></div>
-  <div class="lab" id="l-lesen"><h3><span class="tag">Ausprobieren</span>Lies wie in Japan</h3><p>Klicke die fünf Bilder in der richtigen Reihenfolge an.</p>
-    <div class="manga" id="manga"></div><div class="r"><p class="m" id="m-lesen" role="status"></p><button class="b" id="lesneu">Neu beginnen</button></div></div>
+<section class="kap a1" data-kap="1">
+  <div class="kh"><b>1</b><div><h2>Manga-Kultur kennenlernen</h2><span>Dossier Seite 2</span></div></div>
+  <div class="sprung"></div>
+  <article class="pan" data-st="Fachbegriffe">
+    <div class="mit"><div><h3>Fachbegriffe</h3>
+      <p>Mangas sind Comics aus Japan. Viele werden von <b>rechts nach links</b> gelesen, also von «hinten» nach «vorne». Arbeite mit dem Manga-Zeichenheft und bringe wenn möglich eigene Mangas mit.</p>
+      <ul class="ck" data-ck="k"><li>Lies im Zeichenheft die Seiten 2 und 3 («Lexikon») und erkläre die sieben Fachbegriffe im Dossier in eigenen Worten.</li></ul></div>
+      <img src="manga-und-co/frisur.jpg" width="480" height="663" alt="Bleistiftzeichnung: Manga-Kopf mit Fransen über einem Auge"></div>
+    <div class="lab" data-lab="Begriffe zuordnen"><h4>Begriffe zuordnen</h4><p>Hast du die Begriffe im Dossier erklärt? Dann teste dich: Wähle links einen Begriff und rechts die passende Erklärung.</p>
+      <div class="paar"><div id="beg"></div><div id="erk"></div></div><div class="r"><p class="m" id="m-beg" role="status"></p><button class="b" id="begneu">Nochmals mischen</button></div></div>
+  </article>
+  <article class="pan" data-st="Leserichtung"><h3>Leserichtung</h3>
+    <div class="lab" data-lab="Lies wie in Japan"><h4>Lies wie in Japan</h4><p>Klicke die fünf Bilder in der richtigen Reihenfolge an.</p>
+      <div class="manga" id="manga"></div><div class="r"><p class="m" id="m-lesen" role="status"></p><button class="b" id="lesneu">Neu beginnen</button></div></div>
+  </article>
+  <article class="pan" data-st="Vier Stile"><h3>Vier Stile</h3>
+    <ul class="ck" data-ck="k" data-ab="1"><li>Vergleiche die vier Stile im Zeichenheft auf Seite 4: Cartoon, Shojo, Shonen und Realismus. Woran erkennst du sie?</li><li>Schreibe im Dossier auf, was du über Mangas herausgefunden hast.</li></ul>
+    <p>Shonen, Shojo und weitere Stile kannst du auch als <a href="manga-figuren/index.html" target="_blank" rel="noopener">3D-Figuren</a> nebeneinander anschauen. Achte auf Augen, Haare und Körperbau.</p>
+  </article>
 </section>
 
 <!-- 2 -->
-<section class="auf a2" id="t2">
-  <div class="kopf"><div class="nr">2</div><h2>Üben im Skizzenheft</h2><span>Dossier S. 3–5</span></div>
-  <h3>Drei Bleistifte, drei Wirkungen</h3>
-  <div class="three"><div><h4>2H</h4><p>hart, hell: für Hilfslinien und erste Umrisse</p></div><div><h4>HB</h4><p>mittel: für die Skizze</p></div><div><h4>2B</h4><p>weich, dunkel: für Schatten und dunkle Flächen</p></div></div>
-  <div class="lab" id="l-stift"><h3><span class="tag">Ausprobieren</span>Bleistift-Labor</h3><p>Zeichne mit allen drei Stiften. Radiere danach: Welche Linien verschwinden leicht, welche nicht?</p>
-    <canvas id="stift" width="1200" height="480" aria-label="Zeichenfläche für das Bleistift-Labor"></canvas>
-    <div class="r" id="stifte"></div><label class="sl">Druck <input type="range" id="druck" min="30" max="100" value="65"></label></div>
-  <p class="tipp"><b>Tipp:</b> Beginne immer hell mit wenig Druck. Dunkle Linien lassen sich schlecht ausradieren.</p>
-
-  <h3>Meine Übungen</h3><p>Zeichne die sechs Pflichtübungen aus dem Zeichenheft ins Skizzenheft. Hake ab, was erledigt ist.</p>
-  <div class="two"><div><h4>Pflichtübungen</h4><ul class="ck" data-ck="p">
-    <li><b>Das freie Scribbling:</b> vor jeder Lektion (Heft S. 5)</li><li><b>Verschiedene Ansichten des Kopfes:</b> mindestens zwei Ansichten (S. 8)</li><li><b>Augenformen:</b> alle vier Stile (S. 10)</li><li><b>Mimiken:</b> mindestens vier Gefühle (S. 12)</li><li><b>Frisuren:</b> mindestens zwei Frisuren (S. 14)</li><li><b>Der Körper, Vorderansicht:</b> mit Raster (S. 22–29)</li></ul></div>
-  <div><h4>Freiwillig: wird separat bewertet</h4><ul class="ck" data-ck="f" data-frei>
-    <li><b>Geometrische Grundformen:</b> Kreis, Sechseck, Trapez, Dreieck (S. 6)</li><li><b>Die liegende Hand:</b> in vier Schritten (S. 16)</li><li><b>Der Fuss:</b> von der Seite und vorne (S. 18)</li><li><b>Der Körper, Seitenansicht:</b> mit Raster (S. 30–33)</li><li><b>Ein Chibi-Modell:</b> eigene Idee (S. 39)</li><li><b>Eigene Skizzen:</b> frei gewählt</li></ul></div></div>
-
-  <h3>So zeichnest du den Kopf von vorne</h3><div class="schritt" data-schritte="kopf"></div>
-  <h3>So zeichnest du ein Manga-Auge</h3><div class="schritt" data-schritte="auge"></div>
-  <p class="tipp"><b>Merke:</b> Zwischen den Augen hat etwa ein Auge Platz. Je grösser die Augen, desto jünger wirkt die Figur.</p>
-  <div class="lab" id="l-gesicht"><h3><span class="tag">Ausprobieren</span>Gesichts-Labor</h3><p>Verändere Augen und Gefühl. Wie wirkt die Figur? Zeichne dein bestes Gesicht ab.</p>
-    <div class="gl"><div id="ges"></div><div><div class="r" id="gef"></div><label class="sl">Augengrösse <input type="range" id="ag" min="60" max="135" value="100"></label><label class="sl">Augenabstand <input type="range" id="aa" min="32" max="64" value="47"></label><p class="m" id="m-ges" role="status"></p></div></div></div>
-  <ul class="ck" data-ck="j"><li>Jetzt du: Zeichne im Dossier auf Seite 4 einen Kopf und vier verschiedene Augen.</li></ul>
-
-  <h3>Proportionen der Manga-Figur</h3>
-  <p>Das Mass ist die <b>Kopflänge</b>. Eine erwachsene Manga-Figur ist etwa <b>sechs Kopflängen</b> gross, ein Kind etwa fünf. Zeichne die Figur im Dossier auf Seite 5 mit Kreisen für die Gelenke nach.</p>
-  <div class="lab" id="l-prop"><h3><span class="tag">Ausprobieren</span>Welches Feld?</h3>
-    <div class="gl glp"><div class="prop" id="prop"><img src="manga-und-co/proportionen.jpg" width="426" height="962" alt="Manga-Figur im Raster mit sechs Feldern"></div><div><p id="frage" style="font-size:20px;font-weight:600"></p><p class="m" id="m-prop" role="status"></p><ul class="p" id="gefunden"></ul><div class="r"><button class="b" id="propneu">Neu beginnen</button></div></div></div></div>
-  <p class="tipp"><b>Tipp:</b> Richte die Figur genau an der Mittellinie aus. Beide Seiten sollen gleich breit sein.</p>
-  <p>Stelle die <a href="manga-figuren/index.html#skelett" target="_blank" rel="noopener">Skelettpuppe im 3D-Tool</a> in verschiedene Posen und zeichne sie ab.</p>
-  <ul class="ck" data-ck="q"><li>Ich kann den Körper mit dem Raster in Kopflängen einteilen.</li><li>Ich zeichne Körperteile und Gelenke am richtigen Ort.</li></ul>
+<section class="kap a2" data-kap="2">
+  <div class="kh"><b>2</b><div><h2>Üben im Skizzenheft</h2><span>Dossier Seiten 3–5</span></div></div>
+  <div class="sprung"></div>
+  <article class="pan" data-st="Bleistifte"><h3>Drei Bleistifte, drei Wirkungen</h3>
+    <div class="three"><div><h4>2H</h4><p>hart, hell: für Hilfslinien und erste Umrisse</p></div><div><h4>HB</h4><p>mittel: für die Skizze</p></div><div><h4>2B</h4><p>weich, dunkel: für Schatten und dunkle Flächen</p></div></div>
+    <div class="lab" data-lab="Bleistifte testen"><h4>Bleistifte testen</h4><p>Zeichne mit allen drei Stiften. Radiere danach: Welche Linien verschwinden leicht, welche nicht?</p>
+      <canvas id="stift" width="1200" height="420" aria-label="Zeichenfläche zum Testen der Bleistifte"></canvas>
+      <div class="r" id="stifte"></div><label class="sl">Druck <input type="range" id="druck" min="30" max="100" value="65"></label></div>
+    <p class="tipp"><b>Tipp:</b> Beginne immer hell mit wenig Druck. Dunkle Linien lassen sich schlecht ausradieren.</p>
+    <ul class="ck" data-ck="b"><li>Fülle im Dossier auf Seite 3 jedes Feld mit dem passenden Bleistift: links ganz hell, nach rechts immer dunkler.</li></ul>
+  </article>
+  <article class="pan" data-st="Meine Übungen"><h3>Meine Übungen</h3><p>Zeichne die sechs Pflichtübungen aus dem Zeichenheft ins Skizzenheft. Hake ab, was erledigt ist.</p>
+    <div class="two"><div><h4>Pflichtübungen</h4><ul class="ck" data-ck="p"><li><b>Das freie Scribbling:</b> vor jeder Lektion (Heft S. 5)</li><li><b>Verschiedene Ansichten des Kopfes:</b> mindestens zwei Ansichten (S. 8)</li><li><b>Augenformen:</b> alle vier Stile (S. 10)</li><li><b>Mimiken:</b> mindestens vier Gefühle (S. 12)</li><li><b>Frisuren:</b> mindestens zwei Frisuren (S. 14)</li><li><b>Der Körper, Vorderansicht:</b> mit Raster (S. 22–29)</li></ul></div>
+    <div><h4>Freiwillig: wird separat bewertet</h4><ul class="ck" data-ck="f" data-frei><li><b>Geometrische Grundformen:</b> Kreis, Sechseck, Trapez, Dreieck (S. 6)</li><li><b>Die liegende Hand:</b> in vier Schritten (S. 16)</li><li><b>Der Fuss:</b> von der Seite und vorne (S. 18)</li><li><b>Der Körper, Seitenansicht:</b> mit Raster (S. 30–33)</li><li><b>Ein Chibi-Modell:</b> eigene Idee (S. 39)</li><li><b>Eigene Skizzen:</b> frei gewählt</li></ul></div></div>
+  </article>
+  <article class="pan" data-st="Kopf"><h3>So zeichnest du den Kopf von vorne</h3><div class="schritt" data-schritte="kopf"></div></article>
+  <article class="pan" data-st="Auge"><h3>So zeichnest du ein Manga-Auge</h3><div class="schritt" data-schritte="auge"></div>
+    <p class="tipp"><b>Merke:</b> Zwischen den Augen hat etwa ein Auge Platz. Je grösser die Augen, desto jünger wirkt die Figur.</p>
+    <div class="lab" data-lab="Gesichter verändern"><h4>Gesichter verändern</h4><p>Verändere Augen und Gefühl. Wie wirkt die Figur? Zeichne dein bestes Gesicht ab.</p>
+      <div class="gl"><div id="ges"></div><div><div class="r" id="gef"></div><label class="sl">Augengrösse <input type="range" id="ag" min="60" max="135" value="100"></label><label class="sl">Augenabstand <input type="range" id="aa" min="32" max="64" value="47"></label><p class="m" id="m-ges" role="status"></p></div></div></div>
+    <ul class="ck" data-ck="j"><li>Jetzt du: Zeichne im Dossier auf Seite 4 einen Kopf und vier verschiedene Augen.</li></ul>
+  </article>
+  <article class="pan" data-st="Proportionen"><h3>Proportionen der Manga-Figur</h3>
+    <p>Das Mass ist die <b>Kopflänge</b>. Eine erwachsene Manga-Figur ist etwa <b>sechs Kopflängen</b> gross, ein Kind etwa fünf. Zeichne die Figur im Dossier auf Seite 5 mit Kreisen für die Gelenke nach.</p>
+    <div class="lab" data-lab="Welches Feld?"><h4>Welches Feld?</h4>
+      <div class="gl glp"><div class="prop" id="prop"><img src="manga-und-co/proportionen.jpg" width="426" height="962" alt="Manga-Figur im Raster mit sechs Feldern"></div><div><p id="frage" class="gross" style="font-weight:600"></p><p class="m" id="m-prop" role="status"></p><ul class="p" id="gefunden"></ul><div class="r"><button class="b" id="propneu">Neu beginnen</button></div></div></div></div>
+    <p class="tipp"><b>Tipp:</b> Richte die Figur genau an der Mittellinie aus. Beide Seiten sollen gleich breit sein.</p>
+    <div class="lab" data-lab="Figur im Raster"><h4>Figur im Raster</h4><p>Probiere hier, bevor du ins Dossier zeichnest. Zuerst mit Vorlage, dann ohne. Mit «Spiegeln» werden beide Seiten gleich breit.</p>
+      <div class="gl"><div class="raster"><img id="rv" src="manga-und-co/proportionen.jpg" width="426" height="962" alt=""><svg id="rl" viewBox="0 0 426 962" aria-hidden="true"></svg><canvas id="rc" width="640" height="1445" aria-label="Zeichenfläche mit sechs Kopflängen und Mittellinie"></canvas></div>
+        <div><div class="r"><button class="b" id="rvor" aria-pressed="true">Vorlage zeigen</button><button class="b" id="rsp" aria-pressed="true">Spiegeln</button></div><div class="r"><button class="b" id="rz">Zurück</button><button class="b" id="rn">Leeren</button></div>
+          <ul class="p"><li><b>1. Feld:</b> Kopf</li><li><b>2. Feld:</b> Hals, Schultern, Brust</li><li><b>3. Feld:</b> Taille und Becken</li><li><b>Mitte:</b> Hier beginnen die Beine.</li><li><b>5. Feld:</b> Knie</li><li><b>6. Feld:</b> Unterschenkel und Füsse</li></ul></div></div></div>
+    <p>Stelle die <a href="manga-figuren/index.html#skelett" target="_blank" rel="noopener">Skelettpuppe im 3D-Tool</a> in verschiedene Posen und zeichne sie ab.</p>
+    <h4>Das kann ich</h4><ul class="ck" data-ck="q"><li>Ich kann den Körper mit dem Raster in Kopflängen einteilen.</li><li>Ich zeichne Körperteile und Gelenke am richtigen Ort.</li></ul>
+  </article>
 </section>
 
 <!-- 3 -->
-<section class="auf a3" id="t3">
-  <div class="kopf"><div class="nr">3</div><h2>Porträt zeichnen und colorieren</h2><span>Dossier S. 6–7</span></div>
-  <h3>Vorübung: auf dem Kopf zeichnen</h3><p>Zeichne die Vorlage im Dossier auf Seite 6 ab, ohne das Blatt zu drehen. Achte nur auf Linien, Abstände und Zwischenräume. So zeichnest du, was du siehst, und nicht, was du zu wissen glaubst.</p>
-  <div class="lab" id="l-kopf"><h3><span class="tag">Ausprobieren</span>Kopfüber-Labor</h3><p>Übe zuerst hier: Zeichne die Figur im leeren Feld so ab, wie du sie siehst. Drehe erst ganz am Schluss um.</p>
-    <div class="kopfueber"><img id="kv" class="um" src="manga-und-co/foto-3.jpg" width="356" height="453" alt="Vorlage: Manga-Kopf, auf dem Kopf stehend"><canvas id="kc" width="712" height="906" aria-label="Zeichenfläche für das Kopfüber-Labor"></canvas></div>
-    <div class="r"><button class="b go" id="kd" aria-pressed="false">Beide umdrehen</button><button class="b" id="kz">Zurück</button><button class="b" id="kl">Leeren</button></div></div>
-  <ul class="ck" data-ck="v"><li>Ich habe die Vorlage auf dem Kopf gezeichnet und mein Blatt erst am Schluss umgedreht.</li></ul>
-
-  <h3>Vom Foto zum Manga</h3><div class="schritt" data-schritte="foto"></div>
-  <h3>Arbeitsschritte</h3><ul class="ck" data-ck="s">
-    <li>Foto <b>ausdrucken</b> und die wichtigsten Umrisse am Fenster oder Leuchttisch <b>übertragen</b></li><li><b>Hilfslinien</b> einzeichnen: Mittellinie und Augenlinie</li><li><b>Augen</b> gross im Manga-Stil zeichnen, Nase und Mund vereinfachen</li><li><b>Frisur</b> in Strähnen aufteilen. Sie soll zu dir passen.</li><li><b>Persönliche Details</b> hervorheben: Brille, Schmuck, Sommersprossen, Kleidung</li><li>Skizze <b>kontrollieren lassen</b>, erst danach Outlines ziehen</li></ul>
-  <p class="tipp"><b>Wichtig:</b> Man soll dich noch erkennen. Behalte zwei oder drei typische Merkmale.</p>
-  <h3>So colorierst du mit Farbstift</h3><p><b>Colorieren</b> heisst: eine fertige Zeichnung farbig ausmalen. Fülle zuerst im Dossier auf Seite 7 «Mein Plan» aus.</p>
-  <div class="lab" id="l-farbe"><h3><span class="tag">Ausprobieren</span>Farb-Labor</h3><p>Klicke die fünf Schritte durch und teste deine Farben, bevor du mit dem Farbstift beginnst.</p>
-    <div class="gl"><div id="far"></div><div><div class="r" id="stufen"></div><p class="m" id="m-far" role="status"></p><div class="farb" id="farben"></div><div class="r"><button class="b" id="fzuf">Zufällige Farben</button></div></div></div></div>
-  <ul class="ck" data-ck="c">
-    <li>Bleistiftlinien mit dem schwarzen <b>Stabilo</b> ruhig nachziehen. Aussen etwas dicker, innen feiner.</li><li>Gut trocknen lassen, dann die Bleistiftlinien vorsichtig <b>ausradieren</b>.</li><li>Jede Fläche zuerst <b>hell und gleichmässig</b> ausmalen, immer in die gleiche Richtung.</li><li><b>Schatten</b> mit mehr Druck oder einer dunkleren Farbe ergänzen: unter den Haaren, am Hals, neben der Nase.</li><li><b>Lichtpunkte</b> in Augen und Haaren weiss lassen.</li></ul>
-  <h3>Check vor der Abgabe</h3><ul class="ck" data-ck="x"><li>Mein eigenes Foto ist noch sichtbar.</li><li>Ich habe Details hervorgehoben.</li><li>Das Porträt ist sauber ausgemalt.</li></ul>
+<section class="kap a3" data-kap="3">
+  <div class="kh"><b>3</b><div><h2>Porträt zeichnen und colorieren</h2><span>Dossier Seiten 6–7</span></div></div>
+  <div class="sprung"></div>
+  <article class="pan" data-st="Auf dem Kopf"><h3>Vorübung: auf dem Kopf zeichnen</h3>
+    <ul class="ck num" data-ck="u"><li>Lass die Vorlage auf dem Kopf stehen.</li><li>Zeichne sie so ab, wie du sie siehst, ohne das Blatt zu drehen.</li><li>Achte nur auf Linien, Abstände und Zwischenräume.</li><li>Drehe dein Blatt erst ganz am Schluss um.</li></ul>
+    <p><b>Warum?</b> So zeichnest du, was du siehst, und nicht, was du zu wissen glaubst.</p>
+    <div class="lab" data-lab="Kopfüber zeichnen"><h4>Kopfüber zeichnen</h4><p>Übe zuerst hier mit der Vorlage aus dem Dossier. Zeichne sie ins leere Feld und drehe am Schluss beide um.</p>
+      <div class="kopfueber"><img id="kv" src="manga-und-co/kopfueber.jpg" width="712" height="919" alt="Vorlage: Manga-Porträt, auf dem Kopf stehend"><canvas id="kc" width="712" height="919" aria-label="Zeichenfläche zum Kopfüber-Zeichnen"></canvas></div>
+      <div class="r"><button class="b go" id="kd" aria-pressed="false">Beide umdrehen</button><button class="b" id="kz">Zurück</button><button class="b" id="kl">Leeren</button></div></div>
+  </article>
+  <article class="pan" data-st="Inspiration"><h3>Lass dich inspirieren</h3><p>Vergleiche: Wie sind Augen, Haare und Schatten gezeichnet? Welche Figur wirkt mutig, welche schüchtern? Wähle ein Bild und gib ihm ein Wort.</p>
+    <div class="galerie" id="galerie"></div>
+    <div class="r" id="woerter"></div><p class="m" id="m-gal" role="status"></p>
+    <ul class="ck" data-ck="m"><li>Fülle im Dossier auf Seite 7 «Mein Plan» aus: Daran erkennt man mich, das verändere ich, meine Farben.</li></ul>
+  </article>
+  <article class="pan" data-st="Foto zu Manga"><h3>Vom Foto zum Manga</h3><div class="schritt" data-schritte="foto"></div>
+    <h4>Arbeitsschritte</h4><ul class="ck num" data-ck="s"><li>Foto <b>ausdrucken</b> und die wichtigsten Umrisse am Fenster oder Leuchttisch <b>übertragen</b></li><li><b>Hilfslinien</b> einzeichnen: Mittellinie und Augenlinie</li><li><b>Augen</b> gross im Manga-Stil zeichnen, Nase und Mund vereinfachen</li><li><b>Frisur</b> in Strähnen aufteilen. Sie soll zu dir passen.</li><li><b>Persönliche Details</b> hervorheben: Brille, Schmuck, Sommersprossen, Kleidung</li><li>Skizze <b>kontrollieren lassen</b>, erst danach Outlines ziehen</li></ul>
+    <p class="tipp"><b>Wichtig:</b> Man soll dich noch erkennen. Behalte zwei oder drei typische Merkmale.</p>
+  </article>
+  <article class="pan" data-st="Farbstift"><h3>So colorierst du mit Farbstift</h3><p><b>Colorieren</b> heisst: eine fertige Zeichnung farbig ausmalen.</p>
+    <div class="lab" data-lab="Farben testen"><h4>Farben testen</h4><p>Klicke die fünf Schritte durch und wähle deine Farben. Die Streifen zeigen jede Farbe von hell bis dunkel.</p>
+      <div class="gl"><div id="far"></div><div><div class="r" id="stufen"></div><p class="m" id="m-far" role="status"></p><div class="farb" id="farben"></div><div class="r"><button class="b" id="fzuf">Zufällige Farben</button></div></div></div></div>
+    <ul class="ck" data-ck="n"><li>Farbprobe im Dossier auf Seite 7: Teste die Farben für Haut, Haare, Augen und Kleidung von hell bis dunkel.</li></ul>
+    <h4>Arbeitsschritte</h4><ul class="ck num" data-ck="c"><li>Bleistiftlinien mit dem schwarzen <b>Stabilo</b> ruhig nachziehen. Aussen etwas dicker, innen feiner.</li><li>Gut trocknen lassen, dann die Bleistiftlinien vorsichtig <b>ausradieren</b>.</li><li>Jede Fläche zuerst <b>hell und gleichmässig</b> ausmalen, immer in die gleiche Richtung.</li><li><b>Schatten</b> mit mehr Druck oder einer dunkleren Farbe ergänzen: unter den Haaren, am Hals, neben der Nase.</li><li><b>Lichtpunkte</b> in Augen und Haaren weiss lassen.</li></ul>
+    <h4>Check vor der Abgabe</h4><ul class="ck" data-ck="x"><li>Mein eigenes Foto ist noch sichtbar.</li><li>Ich habe Details hervorgehoben.</li><li>Das Porträt ist sauber ausgemalt.</li></ul>
+  </article>
 </section>
 
 <!-- 4 -->
-<section class="auf a4" id="t4">
-  <div class="kopf"><div class="nr">4</div><h2>Eigene Figur zeichnen und colorieren</h2><span>Dossier S. 8–9</span></div>
-  <p>Nun verwandelst du dich vom Kopf bis zu den Füssen. Arbeite mit einem <b>Ganzkörperfoto</b> von dir oder mit dem Raster von Seite 5.</p>
-  <div class="lab" id="l-idee"><h3><span class="tag">Ausprobieren</span>Ideen-Mixer</h3><p>Dir fehlt eine Idee? Mische. Klicke auf ein Feld, um es zu behalten, und mische den Rest nochmals.</p>
-    <div class="idee" id="idee"></div><div class="r"><button class="b go" id="misch">Mischen</button><a class="b" href="manga-figuren/index.html" target="_blank" rel="noopener">Pose im 3D-Tool suchen</a></div></div>
-  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,220px)"><div><h3>Arbeitsschritte</h3><ul class="ck" data-ck="a">
-    <li><b>Raster</b> mit sechs Kopflängen und Mittellinie hell zeichnen (2H)</li><li><b>Körperteile und Gelenke</b> als einfache Formen einzeichnen</li><li>Pose deinem <b>Foto</b> anpassen, danach die Umrisse verbinden</li><li><b>Gesicht und Frisur</b> zeichnen, wie du es beim Porträt geübt hast</li><li><b>Kleidung</b> über den Körper zeichnen. Falten entstehen dort, wo sich der Körper biegt: an Ellbogen, Knien und Taille</li><li>Hilfslinien ausradieren und die Zeichnung <b>kontrollieren lassen</b></li></ul></div><img src="manga-und-co/figur.jpg" width="418" height="982" alt="Fertige Manga-Figur im Raster mit sechs Kopflängen"></div>
-  <h3>So colorierst du mit Wasserfarben</h3><ul class="ck" data-ck="w">
-    <li>Mit <b>hellen Farben</b> beginnen, viel Wasser und wenig Farbe nehmen.</li><li>Jede Fläche <b>trocknen lassen</b>, bevor du daneben weitermalst.</li><li><b>Schatten</b> in einer zweiten, dunkleren Schicht darüberlegen.</li><li>Erst wenn alles trocken ist, die <b>Outlines</b> schwarz nachziehen.</li></ul>
-  <p class="tipp"><b>Achtung:</b> Viele Fineliner verlaufen, wenn sie nass werden. Darum bei Wasserfarben immer zuerst malen und dann umranden.</p>
-  <h3>Check vor der Abgabe</h3><ul class="ck" data-ck="y"><li>Das Foto ist gut verändert, die Proportionen stimmen.</li><li>Die Kleidung wirkt gut und hat Falten.</li><li>Die Figur ist originell und persönlich.</li></ul>
+<section class="kap a4" data-kap="4">
+  <div class="kh"><b>4</b><div><h2>Eigene Figur zeichnen und colorieren</h2><span>Dossier Seiten 8–9</span></div></div>
+  <div class="sprung"></div>
+  <article class="pan" data-st="Ideen sammeln"><h3>Ideen sammeln</h3><p>Nun verwandelst du dich vom Kopf bis zu den Füssen. Arbeite mit einem <b>Ganzkörperfoto</b> von dir oder mit dem Raster von Seite 5.</p>
+    <div class="lab" data-lab="Steckbrief mischen"><h4>Steckbrief mischen</h4><p>Schreibe deine Ideen hinein oder lass mischen. Was dir gefällt, behältst du.</p>
+      <div class="brief" id="brief"></div>
+      <div class="r"><button class="b go" id="misch">Mischen</button><a class="b" href="manga-figuren/index.html" target="_blank" rel="noopener">Pose im 3D-Tool suchen</a></div>
+      <label class="feld">Name meiner Figur<input class="ein" id="figname" maxlength="60" autocomplete="off"></label></div>
+    <ul class="ck" data-ck="i"><li>Übertrage deine Ideen ins Dossier auf Seite 8.</li></ul>
+  </article>
+  <article class="pan" data-st="Figur zeichnen"><div class="mit"><div><h3>Figur zeichnen</h3>
+    <ul class="ck" data-ck="e"><li>Skizziere deine Figur im Raster auf Seite 9. Jede Zeile ist eine Kopflänge. Den definitiven Entwurf zeichnest du danach auf ein Zeichenblatt.</li></ul>
+    <h4>Arbeitsschritte</h4><ul class="ck num" data-ck="a"><li><b>Raster</b> mit sechs Kopflängen und Mittellinie hell zeichnen (2H)</li><li><b>Körperteile und Gelenke</b> als einfache Formen einzeichnen</li><li>Pose deinem <b>Foto</b> anpassen, danach die Umrisse verbinden</li><li><b>Gesicht und Frisur</b> zeichnen, wie du es beim Porträt geübt hast</li><li><b>Kleidung</b> über den Körper zeichnen. Falten entstehen dort, wo sich der Körper biegt: an Ellbogen, Knien und Taille</li><li>Hilfslinien ausradieren und die Zeichnung <b>kontrollieren lassen</b></li></ul></div>
+    <img src="manga-und-co/figur.jpg" width="418" height="982" alt="Fertige Manga-Figur im Raster mit sechs Kopflängen"></div>
+  </article>
+  <article class="pan" data-st="Wasserfarben"><h3>So colorierst du mit Wasserfarben</h3>
+    <div class="lab" data-lab="Outlines: wann?"><h4>Outlines: zuerst oder zuletzt?</h4><p>Wähle Material und Reihenfolge und schau, was mit den schwarzen Linien passiert.</p>
+      <div class="gl"><div id="nass"></div><div><div class="r" role="group" aria-label="Material"><button class="b" data-mat="farbstift">Farbstift</button><button class="b" data-mat="wasser">Wasserfarbe</button></div><div class="r" role="group" aria-label="Reihenfolge"><button class="b" data-rei="zuerst">Outlines zuerst</button><button class="b" data-rei="zuletzt">Outlines zuletzt</button></div><p class="m" id="m-nass" role="status"></p></div></div></div>
+    <p class="tipp"><b>Achtung:</b> Viele Fineliner verlaufen, wenn sie nass werden. Darum bei Wasserfarben immer zuerst malen und dann umranden.</p>
+    <h4>Arbeitsschritte</h4><ul class="ck num" data-ck="w"><li>Mit <b>hellen Farben</b> beginnen, viel Wasser und wenig Farbe nehmen.</li><li>Jede Fläche <b>trocknen lassen</b>, bevor du daneben weitermalst.</li><li><b>Schatten</b> in einer zweiten, dunkleren Schicht darüberlegen.</li><li>Erst wenn alles trocken ist, die <b>Outlines</b> schwarz nachziehen.</li></ul>
+    <h4>Check vor der Abgabe</h4><ul class="ck" data-ck="y"><li>Das Foto ist gut verändert, die Proportionen stimmen.</li><li>Die Kleidung wirkt gut und hat Falten.</li><li>Die Figur ist originell und persönlich.</li></ul>
+  </article>
 </section>
 
-<section class="auf a1" id="t5">
-  <div class="kopf"><div class="nr">✓</div><h2>Bewertung</h2><span>Dossier S. 10</span></div>
-  <p>Schätze deine Arbeit selber ein. Übertrage die Punkte danach in die Spalte «Ich» im Dossier.</p>
-  <div class="tw"><table><thead><tr><th>Kriterien</th><th>Meine Punkte</th></tr></thead><tbody id="bew"></tbody></table></div>
-  <p id="summe" style="font-size:20px;font-weight:600" role="status"></p>
-  <p style="color:var(--mu)">Mit den Pflichtaufgaben kannst du die volle Punktzahl erreichen. Freiwillige Übungen und Zusatzaufträge werden separat bewertet.</p>
+<!-- Bewertung -->
+<section class="kap a5" data-kap="5">
+  <div class="kh"><b>✓</b><div><h2>Bewertung</h2><span>Dossier Seite 10</span></div></div>
+  <article class="pan"><p>Schätze deine Arbeit selber ein. Übertrage die Punkte danach in die Spalte «Ich» im Dossier. Notiere dort auch, was dir gut gelungen ist und was du verbessern könntest.</p>
+    <table><thead><tr><th>Kriterien</th><th>Meine Punkte</th></tr></thead><tbody id="bew"></tbody></table>
+    <p class="summe" id="summe" role="status"></p>
+    <p class="seite">Mit den Pflichtaufgaben kannst du die volle Punktzahl erreichen. Freiwillige Übungen und Zusatzaufträge werden separat bewertet.</p></article>
 </section>
 
-<section class="auf a2" id="t6">
-  <div class="kopf"><div class="nr">★</div><h2>Zusatzaufträge für Schnelle</h2><span>Dossier S. 11–12</span></div>
-  <p>Bist du mit deinem Auftrag fertig oder wartest du auf eine Kontrolle? Dann wähle hier eine Aufgabe. Arbeite im <b>Skizzenheft</b>. Zusatzaufträge sind <b>freiwillig</b> und werden <b>separat bewertet</b>.</p>
-  <div class="r"><button class="b go" id="zzuf">Wähle für mich</button></div>
+<!-- Zusatz -->
+<section class="kap a2" data-kap="6">
+  <div class="kh"><b>★</b><div><h2>Zusatzaufträge für Schnelle</h2><span>Dossier Seiten 11–12</span></div></div>
+  <div class="sprung"></div>
+  <article class="pan" data-st="Auftrag wählen"><div class="mit"><div><h3>Auftrag wählen</h3><p>Bist du mit deinem Auftrag fertig oder wartest du auf eine Kontrolle? Dann wähle hier eine Aufgabe. Arbeite im <b>Skizzenheft</b>. Zusatzaufträge sind <b>freiwillig</b> und werden <b>separat bewertet</b>.</p>
+      <p>Wie viel Zeit hast du?</p><div class="r" id="zeit"></div><div class="r"><button class="b go" id="zzuf">Wähle für mich</button></div></div>
+      <img src="manga-und-co/tempo.jpg" width="440" height="408" alt="Entschlossenes Manga-Gesicht mit Tempolinien"></div></article>
   <div class="zus" id="zus"></div>
-  <p class="tipp"><b>Tipp:</b> Zeige deine Skizze jemandem und frage: Was wirkt schon gut? Was könnte noch stärker nach Manga aussehen?</p>
+  <article class="pan" data-st="Zeichen-Uhr"><h3>Zeichen-Uhr</h3><p>Für das Partnerporträt in 10 Minuten oder zum schnellen Skizzieren.</p>
+    <div class="r"><span class="uhr" id="uhr">10:00</span><span class="r" id="minuten"></span><button class="b go" id="start">Start</button></div><p class="m" id="m-uhr" role="status"></p>
+    <p class="tipp"><b>Tipp:</b> Zeige deine Skizze jemandem und frage: Was wirkt schon gut? Was könnte noch stärker nach Manga aussehen?</p></article>
+  <article class="pan" data-st="Mini-Manga"><h3>Mein Mini-Manga</h3><p>Plane hier deine Geschichte in Stichworten und zeichne sie danach im Dossier auf Seite 12. Gelesen wird von rechts nach links.</p>
+    <label class="feld">Titel<input class="ein" id="mt" data-mm="0" maxlength="80" autocomplete="off"></label>
+    <div class="mini"><label style="grid-area:1/8/2/21"><span>Wo sind wir?<b>1</b></span><textarea data-mm="1" maxlength="300"></textarea></label><label style="grid-area:1/1/2/8"><span>Wer kommt vor?<b>2</b></span><textarea data-mm="2" maxlength="300"></textarea></label><label style="grid-area:2/1/3/21"><span>Was passiert?<b>3</b></span><textarea data-mm="3" maxlength="300"></textarea></label><label style="grid-area:3/12/4/21"><span>Wie reagiert die Figur?<b>4</b></span><textarea data-mm="4" maxlength="300"></textarea></label><label style="grid-area:3/1/4/12"><span>Wie endet es?<b>5</b></span><textarea data-mm="5" maxlength="300"></textarea></label></div>
+    <p class="tipp"><b>Denk daran:</b> Lass Platz für Sprechblasen. Auch sie liest man von rechts nach links.</p></article>
+  <article class="pan" data-st="Punkte"><h3>Bewertung der Zusatzaufträge</h3>
+    <table><thead><tr><th>Kriterien</th><th>Meine Punkte</th></tr></thead><tbody id="zbew"></tbody></table><p class="summe" id="zsumme" role="status"></p>
+    <p class="seite">Diese Punkte sind separat. Sie verändern die 30 Punkte der Bewertung nicht.</p></article>
 </section>
+
+<div class="ende"><button class="b" id="vor">Zurück</button><button class="b go" id="nach">Weiter</button></div>
 </div>
 
 <script>
 {
-const $=i=>document.getElementById(i),KEY='manga-und-co.v1',zuf=a=>a[Math.random()*a.length|0],mische=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let S={ck:{},pt:{}};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ck&&s.pt)S=s}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}stand()};
+const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)],KEY='manga-und-co.v1',zuf=a=>a[Math.random()*a.length|0],mische=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const druck=(q,f)=>$$(q).forEach(b=>b.setAttribute('aria-pressed',f(b)));
+/* ck = Häkchen, pt = Punkte, kap = offenes Kapitel, brief/mm = Notizen, wirkt = Wörter zu den Bildern, col = Farben */
+const leer=()=>({ck:{},pt:{},kap:1,brief:{},name:'',mm:[],wirkt:{},col:null});
+let S=leer();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ck&&s.pt)S={...S,...s}}catch{}
+if(S.ck.v0){for(let i=0;i<4;i++)S.ck['u'+i]=true;delete S.ck.v0}
+const merke=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},save=()=>{merke();stand()};
 const melde=(id,t,c='')=>{$(id).textContent=t;$(id).className='m '+c};
-document.querySelectorAll('[data-ziel]').forEach(b=>b.onclick=()=>$(b.dataset.ziel).scrollIntoView({block:'start'}));
 
-/* ---------- Checklisten und Fortschritt ---------- */
-document.querySelectorAll('[data-ck]').forEach(u=>[...u.children].forEach((li,i)=>{const k=u.dataset.ck+i;li.innerHTML=`<label><input type="checkbox" data-k="${k}"><span>${li.innerHTML}</span></label>`;const c=li.querySelector('input');c.checked=!!S.ck[k];c.onchange=()=>{S.ck[k]=c.checked;save()}}));
-function stand(){const p=[...document.querySelectorAll('[data-ck]:not([data-frei]) input')],n=p.filter(c=>c.checked).length;$('balken').max=p.length;$('balken').value=n;$('standtext').textContent=`${n} von ${p.length} Schritten erledigt`}
-$('neu').onclick=()=>{if(confirm('Alle Häkchen und Punkte auf dieser Seite löschen?')){S={ck:{},pt:{}};document.querySelectorAll('[data-k]').forEach(c=>c.checked=false);save();bewerte();zusatz()}};
+/* ---------- Kapitel, Häkchen, Fortschritt ---------- */
+const KAP=$$('.kap'),TITEL=['Aufgabe 1','Aufgabe 2','Aufgabe 3','Aufgabe 4','Bewertung','Zusatzaufträge'],hin=e=>e.scrollIntoView({block:'start'});
+function zeig(n,ziel){S.kap=n;merke();KAP.forEach((k,i)=>k.hidden=i!==n-1);$$('[data-ziel]').forEach(b=>b.setAttribute('aria-current',+b.dataset.ziel===n));$('vor').hidden=n===1;$('nach').hidden=n===6;if(n>1)$('vor').textContent='Zurück: '+TITEL[n-2];if(n<6)$('nach').textContent='Weiter: '+TITEL[n];if(ziel)hin(ziel===true?KAP[n-1]:ziel)}
+$$('[data-ziel]').forEach(b=>b.onclick=()=>zeig(+b.dataset.ziel,true));$('vor').onclick=()=>zeig(S.kap-1,true);$('nach').onclick=()=>zeig(S.kap+1,true);
+$$('[data-ck]').forEach(u=>[...u.children].forEach((li,i)=>{const k=u.dataset.ck+(i+(+u.dataset.ab||0));li.innerHTML=`<label><input type="checkbox" data-k="${k}"><span>${li.innerHTML}</span></label>`;const c=li.querySelector('input');c.checked=!!S.ck[k];c.onchange=()=>{S.ck[k]=c.checked;save()}}));
+KAP.forEach(k=>{const s=k.querySelector('.sprung');if(s)k.querySelectorAll('[data-st]').forEach(p=>{const b=document.createElement('button');b.textContent=p.dataset.st;b.onclick=()=>hin(p);p.knopf=b;s.append(b)})});
+const PFL='[data-ck]:not([data-frei]) input';
+function stand(){let da=0,alle=0;KAP.slice(0,4).forEach((k,i)=>{const p=[...k.querySelectorAll(PFL)],n=p.filter(c=>c.checked).length;da+=n;alle+=p.length;$$('.nav small')[i].textContent=n===p.length?'✓ fertig':`${n} von ${p.length}`;k.querySelectorAll('[data-st]').forEach(s=>{const q=[...s.querySelectorAll(PFL)];s.knopf.classList.toggle('fertig',q.length>0&&q.every(c=>c.checked))})});
+$('balken').max=alle;$('balken').value=da;$('standtext').textContent=`${da} von ${alle} Schritten erledigt`;$('weiter').textContent=!da?'Loslegen':da===alle?'Zur Bewertung':'Weitermachen';
+$$('.nav small')[4].textContent=[...Array(12)].filter((_,i)=>S.pt[i+1]!==undefined).length+' von 12';$$('.nav small')[5].textContent=[...Array(9)].filter((_,i)=>S.ck['z'+i]).length+' von 9'}
+$('weiter').onclick=()=>{const c=$$(PFL).find(c=>!c.checked);if(!c)return zeig(5,true);zeig(+c.closest('.kap').dataset.kap,c.closest('.pan'))};
+let sicher=0;$('neu').onclick=()=>{const b=$('neu');if(!sicher){b.textContent='Wirklich alles löschen?';sicher=setTimeout(()=>{sicher=0;b.textContent='Alles zurücksetzen'},4000);return}clearTimeout(sicher);sicher=0;b.textContent='Alles zurücksetzen';S=leer();FA.col={...G.col};$$('[data-k]').forEach(c=>c.checked=false);$$('[data-mm],#figname,[data-bi]').forEach(e=>e.value='');druck('[data-halt]',()=>false);zusatz();save();bewerte();galerie();malF();malN();zeig(1)};
 
 /* ---------- 1: Begriffe ---------- */
 const BEG={Mangaka:'Person, die beruflich Mangas zeichnet',Anime:'Zeichentrickfilm oder -serie aus Japan',Otaku:'sehr grosser Fan, in Japan eher abwertend gemeint',Cosplay:'sich wie eine Lieblingsfigur verkleiden',Chibi:'niedliche Figur mit riesigem Kopf und kleinem Körper',Outlines:'Aussenlinien einer Zeichnung, meist schwarz nachgezogen',Colouring:'eine Zeichnung farbig ausmalen'};
@@ -206,29 +299,37 @@ function lesen(){let n=1;melde('m-lesen','Wo beginnst du?');$('manga').innerHTML
 [...$('manga').children].forEach((b,i)=>b.onclick=()=>{if(b.classList.contains('da'))return;if(PAN[i][0]!==n)return melde('m-lesen',n===1?'Fast! Im Manga beginnst du oben rechts.':'Noch nicht. In jeder Zeile liest du von rechts nach links, danach geht es unten weiter.','f');b.classList.add('da');b.textContent=n+' '+PAN[i][2];n++;melde('m-lesen',n>5?'Richtig gelesen! Auch Sprechblasen liest man von rechts nach links.':'Genau. Und jetzt?','g')})}
 $('lesneu').onclick=lesen;lesen();
 
-/* ---------- 2: Zeichenflächen ---------- */
+/* ---------- Zeichenflächen ---------- */
 const STIFT={'2H':{a:.2,r:1.5,c:'#6d6d70'},HB:{a:.36,r:2.4,c:'#414146'},'2B':{a:.6,r:4.6,c:'#1d1d21'}};
-function flaeche(c,werkzeug,davor){const g=c.getContext('2d',{willReadFrequently:true});let p=null;
-const pos=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,u=c.classList.contains('um');return[(u?1-x:x)*c.width,(u?1-y:y)*c.height]};
-const zug=(a,b)=>{const w=werkzeug(),d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/1.4));g.globalCompositeOperation=w.weg?'destination-out':'source-over';g.fillStyle=w.c||'#000';for(let i=0;i<n;i++){const t=(i+1)/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;g.globalAlpha=w.weg?.035:w.a*(.5+Math.random()*.5);const j=w.weg?0:w.r*.5;g.beginPath();g.arc(x+(Math.random()-.5)*j,y+(Math.random()-.5)*j,w.r,0,7);g.fill()}};
-c.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();davor&&davor(g);p=pos(e);try{c.setPointerCapture(e.pointerId)}catch{}zug(p,p)});
-c.addEventListener('pointermove',e=>{if(!p)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const b=pos(q);zug(p,b);p=b}});
-for(const t of['pointerup','pointercancel'])c.addEventListener(t,()=>p=null);return g}
+function flaeche(c,werkzeug,spiegel=()=>false){const g=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height,alt=[];let p=null;
+const pos=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,u=c.classList.contains('um');return[(u?1-x:x)*W,(u?1-y:y)*H]},sicherung=()=>{alt.push(g.getImageData(0,0,W,H));if(alt.length>12)alt.shift()};
+const zug=(a,b)=>{const w=werkzeug(),d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/1.4)),sp=spiegel();g.globalCompositeOperation=w.weg?'destination-out':'source-over';g.fillStyle=w.c||'#000';for(let i=0;i<n;i++){const t=(i+1)/n,j=w.weg?0:w.r*.5,x=a[0]+(b[0]-a[0])*t+(Math.random()-.5)*j,y=a[1]+(b[1]-a[1])*t+(Math.random()-.5)*j;g.globalAlpha=w.weg?.035:w.a*(.5+Math.random()*.5);for(const q of sp?[x,W-x]:[x]){g.beginPath();g.arc(q,y,w.r,0,7);g.fill()}}};
+c.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();sicherung();p=pos(e);try{c.setPointerCapture(e.pointerId)}catch{}zug(p,p)});
+c.addEventListener('pointermove',e=>{if(!p)return;const l=e.getCoalescedEvents?.()||[];for(const q of l.length?l:[e]){const b=pos(q);zug(p,b);p=b}});
+for(const t of['pointerup','pointercancel'])c.addEventListener(t,()=>p=null);
+return{zurueck(){const a=alt.pop();a&&g.putImageData(a,0,0)},leeren(){sicherung();g.clearRect(0,0,W,H)}}}
 let st='2H';const sg=flaeche($('stift'),()=>{const d=$('druck').value/65;return st==='weg'?{weg:1,r:20}:{...STIFT[st],a:Math.min(1,STIFT[st].a*d),r:STIFT[st].r*(.7+.3*d)}});
-$('stifte').innerHTML=[['2H','2H'],['HB','HB'],['2B','2B'],['weg','Radiergummi']].map(([k,n])=>`<button class="b" data-s="${k}">${n}</button>`).join('')+'<button class="b" id="stleer">Neues Blatt</button>';
-const stw=()=>document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st));document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st=b.dataset.s;stw()});stw();$('stleer').onclick=()=>sg.clearRect(0,0,1200,480);
+$('stifte').innerHTML=[['2H','2H'],['HB','HB'],['2B','2B'],['weg','Radiergummi']].map(([k,n])=>`<button class="b" data-s="${k}">${n}</button>`).join('')+'<button class="b" id="stz">Zurück</button><button class="b" id="stleer">Neues Blatt</button>';
+const stw=()=>druck('[data-s]',b=>b.dataset.s===st);$$('[data-s]').forEach(b=>b.onclick=()=>{st=b.dataset.s;stw()});stw();$('stleer').onclick=sg.leeren;$('stz').onclick=sg.zurueck;
+/* Raster */
+const an=b=>b.getAttribute('aria-pressed')==='true',um=b=>b.setAttribute('aria-pressed',!an(b));
+$('rl').innerHTML='<g stroke="#a65f7b" stroke-width="2" fill="none">'+[0,1,2,3,4,5,6].map(i=>`<path d="M8 ${11+i*156.5}H418"/>`).join('')+'<path d="M8 11V950M418 11V950"/><path d="M213 11V950" stroke-dasharray="9 7"/></g>';
+const rg=flaeche($('rc'),()=>({c:'#2b2b30',a:.55,r:2.4}),()=>an($('rsp')));$('rz').onclick=rg.zurueck;$('rn').onclick=rg.leeren;$('rsp').onclick=()=>um($('rsp'));$('rvor').onclick=()=>{um($('rvor'));$('rv').classList.toggle('weg',!an($('rvor')))};
+/* Kopfüber */
+const kg=flaeche($('kc'),()=>({c:'#2b2b30',a:.5,r:2.4}));$('kz').onclick=kg.zurueck;$('kl').onclick=kg.leeren;
+$('kd').onclick=()=>{const u=$('kc').classList.toggle('um');$('kv').classList.toggle('um',u);$('kd').setAttribute('aria-pressed',u);$('kd').textContent=u?'Zurückdrehen':'Beide umdrehen'};
 
 /* ---------- Schritt für Schritt ---------- */
 const SCH={kopf:[['Kreis','Zeichne mit 2H einen hellen Kreis.'],['Fadenkreuz','Mittellinie nach unten verlängern. Die Augenlinie liegt in der unteren Hälfte.'],['Kinn, Ohren','Zwei Bögen treffen sich auf der Mittellinie.'],['Gesicht','Augen, Nase, Mund und Haaransatz markieren.'],['Haare','Haare über dem Schädel zeichnen, Hilfslinien ausradieren.']],
 auge:[['Lider','Oben ein hoher Bogen, unten eine kurze Linie.'],['Iris','Hohes Oval, Pupille und zwei Lichtpunkte.'],['Schatten','Oben dunkel, unten hell. Lichtpunkte bleiben weiss.'],['Details','Wimpern, Lidfalte und Augenbraue ergänzen.']],
 foto:[['Foto','Porträtfoto von vorne, gutes Licht, ruhiger Hintergrund.'],['Umriss','Kopfform, Haare und Augenlinie mit 2H übertragen.'],['Verwandeln','Augen gross, Nase und Mund klein, Kinn spitz.'],['Colorieren','Outlines ziehen, dann mit Farbstift ausmalen.']]};
-document.querySelectorAll('[data-schritte]').forEach(d=>{const k=d.dataset.schritte,L=SCH[k];let i=0;const wh={kopf:[290,356],auge:[252,204],foto:[356,453]}[k];
-d.innerHTML=`<img width="${wh[0]}" height="${wh[1]}"><div class="txt"><div class="r">${L.map((s,n)=>`<button class="b">${n+1} ${s[0]}</button>`).join('')}</div><p style="font-size:20px;min-height:3em" role="status"></p><div class="r"><button class="b" data-z>Zurück</button><button class="b go" data-w>Weiter</button></div></div>`;
+$$('[data-schritte]').forEach(d=>{const k=d.dataset.schritte,L=SCH[k],wh={kopf:[290,356],auge:[252,204],foto:[356,453]}[k];let i=0;
+d.innerHTML=`<img width="${wh[0]}" height="${wh[1]}" alt=""><div class="txt"><div class="r">${L.map((s,n)=>`<button class="b">${n+1} ${s[0]}</button>`).join('')}</div><p class="gross" role="status"></p><div class="r"><button class="b" data-z>Zurück</button><button class="b go" data-w>Weiter</button></div></div>`;
 L.forEach((_,n)=>new Image().src=`manga-und-co/${k}-${n+1}.jpg`);const B=[...d.querySelectorAll('.r:first-child .b')],z=d.querySelector('[data-z]'),w=d.querySelector('[data-w]');
-const zeig=n=>{i=n;const m=d.querySelector('img');m.src=`manga-und-co/${k}-${n+1}.jpg`;m.alt=`Schritt ${n+1}: ${L[n][0]}`;d.querySelector('p').textContent=L[n][1];B.forEach((b,x)=>b.setAttribute('aria-pressed',x===n));z.disabled=!n;w.disabled=n===L.length-1};
-B.forEach((b,n)=>b.onclick=()=>zeig(n));z.onclick=()=>zeig(i-1);w.onclick=()=>zeig(i+1);zeig(0)});
+const geh=n=>{i=n;const m=d.querySelector('img');m.src=`manga-und-co/${k}-${n+1}.jpg`;m.alt=`Schritt ${n+1}: ${L[n][0]}`;d.querySelector('p').textContent=L[n][1];B.forEach((b,x)=>b.setAttribute('aria-pressed',x===n));z.disabled=!n;w.disabled=n===L.length-1};
+B.forEach((b,n)=>b.onclick=()=>geh(n));z.onclick=()=>geh(i-1);w.onclick=()=>geh(i+1);geh(0)});
 
-/* ---------- Gesicht (selber gezeichnet, für Gesichts- und Farb-Labor) ---------- */
+/* ---------- Gesicht (selber gezeichnet, für die Labore) ---------- */
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mix=(a,b,t)=>'#'+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
 const GEF={ruhig:['Ruhig',1,0,'M136 236Q150 241 164 236'],froh:['Fröhlich',1,2,'M128 230Q150 254 172 230'],traurig:['Traurig',.8,-9,'M134 242Q150 230 166 242'],wut:['Wütend',.78,11,'M130 242L142 234L158 234L170 242'],schreck:['Erschrocken',1.2,-5,'M141 238a9 11 0 1 0 18 0a9 11 0 1 0 -18 0'],muede:['Müde',.42,-2,'M140 238L160 238']};
 function gesicht(o){const I='#2b1c23',e=o.stufe,c=o.col,an=e>2,hell=k=>an?(e>3?c[k]:mix(c[k],'#ffffff',.3)):'#ffffff',du=k=>mix(c[k],'#2b1c23',.28),[,auf,br,mund]=GEF[o.gef],p=o.id;
@@ -252,36 +353,64 @@ function prop(){let n=0,L=mische(FR),da=[];const B=[...document.querySelectorAll
 B.forEach(b=>b.onclick=()=>{if(n>5)return;const f=+b.dataset.f;if(f!==L[n][1])return melde('m-prop',`Das ist das ${f}. Feld. Schau weiter ${f<L[n][1]?'unten':'oben'}.`,'f');b.classList.add('da');da.push(L[n]);$('gefunden').innerHTML=da.sort((a,b)=>a[1]-b[1]).map(x=>`<li><b>${x[1]}. Feld:</b> ${x[2]}</li>`).join('');n++;$('frage').textContent=n>5?'Alle sechs Felder gefunden!':L[n][0];melde('m-prop',n>5?'Jetzt zeichnest du die Figur selber ins Raster.':'Richtig!','g')})}
 $('propneu').onclick=prop;prop();
 
-/* ---------- 3: Kopfüber ---------- */
-const alt=[],kg=flaeche($('kc'),()=>({c:'#2b2b30',a:.5,r:2.4}),g=>{alt.push(g.getImageData(0,0,712,906));if(alt.length>15)alt.shift()});
-$('kz').onclick=()=>{const a=alt.pop();a&&kg.putImageData(a,0,0)};$('kl').onclick=()=>{alt.push(kg.getImageData(0,0,712,906));kg.clearRect(0,0,712,906)};
-$('kd').onclick=()=>{const u=$('kc').classList.toggle('um');$('kv').classList.toggle('um',!u);$('kd').setAttribute('aria-pressed',u);$('kd').textContent=u?'Zurückdrehen':'Beide umdrehen'};
+/* ---------- 3: Inspiration ---------- */
+const BILD=['Kopf mit spitzen Ohren und kurzem Haar','Gesicht mit Fransen über einem Auge','Kopf im Halbprofil mit stacheligem Haar','Gesicht von vorne mit dunklen Brauen','Geneigter Kopf mit langem, wehendem Haar','Porträt mit zwei Zöpfen und Blumen'],WORT=['mutig','schüchtern','frech','verträumt','ernst','fröhlich'];let bi=0;
+$('galerie').innerHTML=BILD.map((t,i)=>`<button data-g6="${i}"><img src="manga-und-co/idee-${i+1}.jpg" width="452" height="696" alt="${t}"><span></span></button>`).join('');$('woerter').innerHTML=WORT.map(w=>`<button class="b" data-wo="${w}">${w}</button>`).join('');
+function galerie(){$$('[data-g6]').forEach((b,i)=>{b.setAttribute('aria-pressed',i===bi);b.querySelector('span').textContent=S.wirkt[i]||''});druck('[data-wo]',b=>S.wirkt[bi]===b.dataset.wo);melde('m-gal',S.wirkt[bi]?`Bild ${bi+1} wirkt ${S.wirkt[bi]}. Woran liegt das? Schau auf Brauen, Augen, Mund und Haare.`:`Wie wirkt Bild ${bi+1}?`)}
+$$('[data-g6]').forEach((b,i)=>b.onclick=()=>{bi=i;galerie()});$$('[data-wo]').forEach(b=>b.onclick=()=>{S.wirkt[bi]=b.dataset.wo;merke();galerie()});galerie();
 
 /* ---------- 3: Farben ---------- */
-const FA={...G,id:'f',gr:1,ab:47,stufe:1,col:{...G.col}},ST=[['Outlines','Outlines schwarz nachziehen: aussen dicker, innen feiner. Die Bleistiftlinien sind noch da.'],['Radieren','Alles ist trocken, die Bleistiftlinien sind weg.'],['Hell','Jede Fläche ist hell und gleichmässig ausgemalt.'],['Schatten','Schatten unter den Haaren, am Hals und neben der Nase.'],['Lichtpunkte','Weisse Lichtpunkte in Augen und Haaren. Auf Papier lässt du sie von Anfang an weiss.']];
-$('stufen').innerHTML=ST.map((s,i)=>`<button class="b" data-u="${i+1}">${i+1} ${s[0]}</button>`).join('');$('farben').innerHTML=[['haut','Haut'],['haare','Haare'],['augen','Augen'],['kleidung','Kleidung']].map(([k,n])=>`<label><input type="color" data-c="${k}">${n}</label>`).join('');
-function malF(){$('far').innerHTML=gesicht(FA);document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.u===FA.stufe));document.querySelectorAll('[data-c]').forEach(c=>c.value=FA.col[c.dataset.c]);melde('m-far',ST[FA.stufe-1][1])}
-document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{FA.stufe=+b.dataset.u;malF()});document.querySelectorAll('[data-c]').forEach(c=>c.oninput=()=>{FA.col[c.dataset.c]=c.value;if(FA.stufe<3)FA.stufe=5;malF()});
-$('fzuf').onclick=()=>{FA.col={haut:zuf(['#fde5d8','#fbdcc6','#f0c5a3','#d9a47c','#a97450','#7a4e35']),haare:zuf(['#2c2a3a','#7a4636','#d9683c','#e8b85a','#5a86c4','#a65f7b','#6fb7a2','#8a6fc0']),augen:zuf(['#2f8f7a','#9a5a24','#4a7fb0','#7a5bb5','#b0456c','#59656e']),kleidung:zuf(['#783d53','#3d4663','#f0b83c','#c4423f','#6fb7a2','#5a5a66'])};if(FA.stufe<3)FA.stufe=5;malF()};malF();
+const FA={...G,id:'f',gef:'froh',stufe:1,col:{...G.col}},ST=[['Outlines','Outlines schwarz nachziehen: aussen dicker, innen feiner. Die Bleistiftlinien sind noch da.'],['Radieren','Alles ist trocken, die Bleistiftlinien sind weg.'],['Hell','Jede Fläche ist hell und gleichmässig ausgemalt.'],['Schatten','Schatten unter den Haaren, am Hals und neben der Nase.'],['Lichtpunkte','Weisse Lichtpunkte in Augen und Haaren. Auf Papier lässt du sie von Anfang an weiss.']];
+for(const k in FA.col)if(/^#[0-9a-f]{6}$/i.test(S.col?.[k]))FA.col[k]=S.col[k];
+$('stufen').innerHTML=ST.map((s,i)=>`<button class="b" data-u="${i+1}">${i+1} ${s[0]}</button>`).join('');$('farben').innerHTML=[['haut','Haut'],['haare','Haare'],['augen','Augen'],['kleidung','Kleidung']].map(([k,n])=>`<label><input type="color" data-c="${k}">${n}<i data-strip="${k}" aria-hidden="true"></i></label>`).join('');
+function malF(){$('far').innerHTML=gesicht(FA);druck('[data-u]',b=>+b.dataset.u===FA.stufe);$$('[data-c]').forEach(c=>c.value=FA.col[c.dataset.c]);$$('[data-strip]').forEach(s=>{const c=FA.col[s.dataset.strip];s.innerHTML=[mix(c,'#ffffff',.65),mix(c,'#ffffff',.35),c,mix(c,'#2b1c23',.25),mix(c,'#2b1c23',.5)].map(x=>`<span style="background:${x}"></span>`).join('')});melde('m-far',ST[FA.stufe-1][1])}
+const farbeNeu=()=>{S.col={...FA.col};merke();if(FA.stufe<3)FA.stufe=5;malF();malN()};
+$$('[data-u]').forEach(b=>b.onclick=()=>{FA.stufe=+b.dataset.u;malF()});$$('[data-c]').forEach(c=>c.oninput=()=>{FA.col[c.dataset.c]=c.value;farbeNeu()});
+$('fzuf').onclick=()=>{FA.col={haut:zuf(['#fde5d8','#fbdcc6','#f0c5a3','#d9a47c','#a97450','#7a4e35']),haare:zuf(['#2c2a3a','#7a4636','#d9683c','#e8b85a','#5a86c4','#a65f7b','#6fb7a2','#8a6fc0']),augen:zuf(['#2f8f7a','#9a5a24','#4a7fb0','#7a5bb5','#b0456c','#59656e']),kleidung:zuf(['#783d53','#3d4663','#f0b83c','#c4423f','#6fb7a2','#5a5a66'])};farbeNeu()};
 
-/* ---------- 4: Ideen-Mixer ---------- */
+/* ---------- 4: Outlines zuerst oder zuletzt ---------- */
+let mat='wasser',rei='zuerst';
+const NASS={farbstiftzuerst:['Passt! Trockene Farbstifte verwischen die Outlines nicht, und du siehst beim Ausmalen klare Grenzen.','g'],farbstiftzuletzt:['Das geht auch. Im Dossier ziehst du beim Porträt die Outlines zuerst: So kannst du die Bleistiftlinien ausradieren, bevor Farbe darüberliegt.',''],wasserzuerst:['Oje, der Fineliner verläuft! Die schwarze Farbe fliesst in die nassen Flächen.','f'],wasserzuletzt:['Passt! Zuerst malen, gut trocknen lassen, dann umranden. Die Outlines bleiben scharf.','g']};
+/* Filter: nur die dunklen Linien herauslösen, verzerren, verwischen und über das Bild legen */
+const FLUSS='<filter id="fluss" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .22 -1.9 -1.9 -1.9 1.5 0" result="l"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="t"/><feMorphology in="l" operator="dilate" radius="2.4"/><feDisplacementMap in2="t" scale="26" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2.6" result="v"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="v"/></feMerge></filter>';
+function malN(){const w=mat==='wasser',col=Object.fromEntries(Object.entries(FA.col).map(([k,v])=>[k,w?mix(v,'#ffffff',.25):v]));let s=gesicht({...FA,id:'n',stufe:5,col});if(w&&rei==='zuerst')s=s.replace(/^(<svg[^>]*>)([\s\S]*)<\/svg>$/,`$1${FLUSS}<g filter="url(#fluss)">$2</g></svg>`);$('nass').innerHTML=s;druck('[data-mat]',b=>b.dataset.mat===mat);druck('[data-rei]',b=>b.dataset.rei===rei);melde('m-nass',...NASS[mat+rei])}
+$$('[data-mat]').forEach(b=>b.onclick=()=>{mat=b.dataset.mat;malN()});$$('[data-rei]').forEach(b=>b.onclick=()=>{rei=b.dataset.rei;malN()});malF();malN();
+
+/* ---------- 4: Steckbrief ---------- */
 const ID={Charakter:['mutig und laut','verträumt','frech','schüchtern, aber schlau','immer müde','ernst und geheimnisvoll','hilfsbereit','tollpatschig'],Stil:['Cartoon','Shojo','Shonen','Realismus','Chibi'],Kleidung:['Alltag: Hoodie und weite Hose','Uniform mit Krawatte','Kampfanzug mit Gürtel','langer Mantel','Sportkleidung mit Streifen','Kostüm mit Sternenmuster','Regenjacke und Stiefel'],Besonderes:['ein sprechendes Haustier','riesige Kopfhörer','kann fliegen','eine auffällige Frisur','ein magischer Bleistift','kann die Zeit anhalten','ein Skateboard','ein geheimnisvoller Rucksack']};
-$('idee').innerHTML=Object.keys(ID).map(k=>`<button data-i="${k}" aria-pressed="false"><small>${k}</small><span></span></button>`).join('');const IB=[...$('idee').children];IB.forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
-$('misch').onclick=()=>IB.forEach(b=>{if(b.getAttribute('aria-pressed')==='true')return;const s=b.querySelector('span');s.textContent=zuf(ID[b.dataset.i].filter(x=>x!==s.textContent))});$('misch').onclick();
+const FRAGE={Charakter:'Mutig, verträumt, frech …?',Stil:'Cartoon, Shojo, Shonen …?',Kleidung:'Alltag, Uniform, Kostüm?',Besonderes:'Gegenstand, Tier, Fähigkeit?'};
+$('brief').innerHTML=Object.keys(ID).map(k=>`<div><label for="bi-${k}">${k}</label><div class="r"><input class="ein" id="bi-${k}" data-bi="${k}" maxlength="80" placeholder="${FRAGE[k]}" autocomplete="off"><button class="b" data-halt="${k}" aria-pressed="false" aria-label="${k} behalten">Behalten</button></div></div>`).join('');
+$$('[data-bi]').forEach(e=>{e.value=S.brief[e.dataset.bi]||'';e.oninput=()=>{S.brief[e.dataset.bi]=e.value;merke();$$('[data-halt]').find(b=>b.dataset.halt===e.dataset.bi).setAttribute('aria-pressed',!!e.value)}});
+$$('[data-halt]').forEach(b=>{b.setAttribute('aria-pressed',!!S.brief[b.dataset.halt]);b.onclick=()=>um(b)});
+$('misch').onclick=()=>{const frei=$$('[data-halt]').filter(b=>!an(b));$('misch').textContent=frei.length?'Mischen':'Alles behalten: Löse ein Feld zum Mischen';frei.forEach(b=>{const e=$('bi-'+b.dataset.halt);e.value=S.brief[b.dataset.halt]=zuf(ID[b.dataset.halt].filter(x=>x!==e.value))});merke()};
+$('figname').value=S.name;$('figname').oninput=e=>{S.name=e.target.value;merke()};
+$$('[data-mm]').forEach(e=>{const i=+e.dataset.mm;e.value=S.mm[i]||'';e.oninput=()=>{S.mm[i]=e.value;merke()}});
 
 /* ---------- Bewertung ---------- */
 const BW=[['Dossier und Skizzenheft (30 %)',3,['Alle Pflichtaufgaben sind erledigt','Proportionen der Manga-Figur','Dossier und Skizzenheft sind sorgfältig gestaltet']],['Manga-Porträt (30 %)',3,['Eigenes Foto ist sichtbar','Details wurden hervorgehoben','Porträt wurde schön ausgemalt']],['Manga-Figur (30 %)',3,['Eigenes Foto wurde gut verändert','Kleidung wirkt gut','Figur originell und persönlich gestaltet']],['Techniken (10 %)',1,['Skizzieren (Heft)','Malen mit Farbstiften (Porträt)','Malen mit Wasserfarben (Figur)']],['Arbeitsverhalten (Bonuspunkte)',1,['Ordnung am Arbeitsplatz','Umgang mit Materialien','Selbständiges Arbeiten']]];
-{let n=0;$('bew').innerHTML=BW.map(([t,m,L])=>`<tr class="grp"><td colspan="2">${t}</td></tr>`+L.map(x=>{n++;return`<tr><td>${n}. ${x}</td><td class="pt" role="group" aria-label="${x}">${[...Array(m+1)].map((_,v)=>`<button class="b" data-n="${n}" data-v="${v}">${v}</button>`).join('')}</td></tr>`}).join('')).join('')}
-function bewerte(){document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',S.pt[b.dataset.n]===+b.dataset.v));let s=0,o=0,f=0;for(let i=1;i<16;i++){const v=S.pt[i];if(i<13){v===undefined?f++:s+=v}else o+=v||0}$('summe').textContent=`${s} von 30 Punkten`+(o?` + ${o} Bonus`:'')+(f?` · noch ${f} Kriterien offen`:'')}
-document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.pt[b.dataset.n]=+b.dataset.v;save();bewerte()});
+const ZW=['Ich habe mindestens zwei Zusatzaufträge gemacht.','Die Zeichnungen sind sorgfältig.','Meine Ideen sind eigen und fantasievoll.'];
+const zeile=(k,t,m)=>`<tr><td>${t}</td><td class="pt" role="group" aria-label="${t}">${[...Array(m+1)].map((_,v)=>`<button class="b" data-n="${k}" data-v="${v}">${v}</button>`).join('')}</td></tr>`;
+{let n=0;$('bew').innerHTML=BW.map(([t,m,L])=>`<tr class="grp"><td colspan="2">${t}</td></tr>`+L.map(x=>{n++;return zeile(n,n+'. '+x,m)}).join('')).join('');$('zbew').innerHTML=ZW.map((t,i)=>zeile('z'+(i+1),t,3)).join('')}
+function bewerte(){druck('[data-n]',b=>S.pt[b.dataset.n]===+b.dataset.v);let s=0,o=0,f=0;for(let i=1;i<16;i++){const v=S.pt[i];if(i<13){v===undefined?f++:s+=v}else o+=v||0}$('summe').textContent=`${s} von 30 Punkten`+(o?` + ${o} Bonus`:'')+(f?` · noch ${f} ${f===1?'Kriterium':'Kriterien'} offen`:'');$('zsumme').textContent=(S.pt.z1||0)+(S.pt.z2||0)+(S.pt.z3||0)+' von 9 Punkten'}
+$$('[data-n]').forEach(b=>b.onclick=()=>{S.pt[b.dataset.n]=+b.dataset.v;save();bewerte()});
 
 /* ---------- Zusatzaufträge ---------- */
 const ZU=[['Chibi-Ich',1,'Zeichne dich als Chibi: riesiger Kopf, kleiner Körper, einfache Formen. Tipps findest du im Zeichenheft auf Seite 39.'],['Gefühlsreihe',1,'Zeichne dasselbe Gesicht viermal. Verändere nur Augen, Brauen und Mund. Ergänze passende Bildzeichen.'],['Lebendiger Gegenstand',1,'Gib einem Gegenstand aus deinem Etui Manga-Augen, Arme und einen Charakter.'],['Neue Frisur',1,'Zeichne deinen Kopf dreimal mit ganz verschiedenen Frisuren. Welche passt am besten zu deiner Figur?'],['Tier als Manga',2,'Verwandle dein Haustier oder dein Lieblingstier in eine Manga-Figur.'],['Partnerporträt',2,'Zeichne jemanden aus der Klasse in 10 Minuten im Manga-Stil. Frage zuerst, ob das in Ordnung ist.'],['Bewegung',2,'Zeichne deine Figur beim Rennen, Springen oder Fallen. Setze Tempolinien ein.'],['Titelblatt',3,'Gestalte das Titelblatt für deinen eigenen Manga mit Titel, Figur und Hintergrund.'],['Mini-Manga',3,'Erzähle im Dossier auf Seite 12 eine kurze Geschichte in fünf Bildern. Lies von rechts nach links!']];
-$('zus').innerHTML=ZU.map((z,i)=>`<label><input type="checkbox" data-k="z${i}"><b>${i+1} ${z[0]}</b><small>${['','kurz, etwa 15 Minuten','mittel, etwa 30 Minuten','länger, eine Lektion oder mehr'][z[1]]}</small><p>${z[2]}</p></label>`).join('');const ZB=[...$('zus').children];
-function zusatz(){ZB.forEach(l=>l.classList.remove('w'))}
+const ZEIT=['','etwa 15 Minuten','etwa 30 Minuten','eine Lektion oder mehr'];let zeit=0;
+$('zus').innerHTML=ZU.map((z,i)=>`<label data-zeit="${z[1]}"><span class="kz"><input type="checkbox" data-k="z${i}" aria-label="${z[0]} erledigt"><b>${i+1}</b><i aria-hidden="true">${'★'.repeat(z[1])}<u>${'★'.repeat(3-z[1])}</u></i></span><h4>${z[0]}</h4><p>${z[2]}</p><small class="seite">${ZEIT[z[1]]}</small></label>`).join('');const ZB=[...$('zus').children];
+$('zeit').innerHTML=['Alle','15 Minuten','30 Minuten','Eine Lektion'].map((t,i)=>`<button class="b" data-ze="${i}">${t}</button>`).join('');
+function zusatz(){druck('[data-ze]',b=>+b.dataset.ze===zeit);ZB.forEach(l=>{l.hidden=!!zeit&&+l.dataset.zeit!==zeit;l.classList.remove('w')})}
+$$('[data-ze]').forEach(b=>b.onclick=()=>{zeit=+b.dataset.ze;zusatz()});
 ZB.forEach((l,i)=>{const c=l.querySelector('input');c.checked=!!S.ck['z'+i];c.onchange=()=>{S.ck['z'+i]=c.checked;save()}});
-$('zzuf').onclick=()=>{const f=ZB.filter(l=>!l.querySelector('input').checked&&!l.classList.contains('w'));zusatz();if(f.length)zuf(f).classList.add('w')};
+$('zzuf').onclick=()=>{const f=ZB.filter(l=>!l.hidden&&!l.querySelector('input').checked&&!l.classList.contains('w'));if(!f.length)return;zusatz();const l=zuf(f);l.classList.add('w');l.scrollIntoView({block:'center'})};zusatz();
+/* Uhr */
+let min=10,ende=0,takt=0;const mmss=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;$('minuten').innerHTML=[1,5,10,15].map(m=>`<button class="b" data-min="${m}">${m} Min.</button>`).join('');
+function halt(t,c){clearInterval(takt);takt=0;$('start').textContent='Start';$('uhr').textContent=mmss(min*60);druck('[data-min]',b=>+b.dataset.min===min);melde('m-uhr',t||'',c)}
+$$('[data-min]').forEach(b=>b.onclick=()=>{min=+b.dataset.min;halt()});halt();
+$('start').onclick=()=>{if(takt)return halt();ende=Date.now()+min*6e4;$('start').textContent='Stopp';melde('m-uhr','Los, zeichne!');takt=setInterval(()=>{const r=Math.max(0,Math.ceil((ende-Date.now())/1000));$('uhr').textContent=mmss(r);if(!r)halt('Zeit um! Stift weg und anschauen.','g')},250)};
+
 bewerte();stand();
+{const h={'#aufgabe-1':1,'#aufgabe-2':2,'#aufgabe-3':3,'#aufgabe-4':4,'#bewertung':5,'#zusatz':6}[location.hash];zeig(h||(KAP[S.kap-1]?S.kap:1),!!h)}
 if(window.parent!==window)new ResizeObserver(()=>window.parent.postMessage({projectGuideHeight:document.body.getBoundingClientRect().height},'*')).observe(document.body);
 }
 </script>
