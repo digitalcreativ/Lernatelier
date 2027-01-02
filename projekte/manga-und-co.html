@@ -35,6 +35,7 @@ img{display:block;max-width:100%;height:auto;background:#fff}
 .nav button b{font-size:30px;line-height:1;font-weight:700}.nav button small{margin-top:auto;font-size:15px;font-weight:500}
 .nav button.klein{grid-column:span 2;min-height:0;flex-direction:row;align-items:center;gap:12px;background:var(--sf);color:var(--fg)}.nav button.klein b{font-size:22px;color:var(--ac)}.nav button.klein small{margin:0 0 0 auto}
 .nav button[aria-current=true]{outline:4px solid #a65f7b;outline-offset:2px}
+.nav .tool{grid-column:1/-1;border:3px solid var(--ink);background:var(--ac);color:var(--on);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;text-decoration:none;font-weight:500;line-height:1.25}.nav .tool b{font-size:20px}.nav .tool i{margin-left:auto;font-style:normal;font-weight:600}.nav .tool:hover{background:#a65f7b;color:#fff}
 .stand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.stand progress{flex:1 1 160px;height:14px;accent-color:#a65f7b}
 
 /* Felder */
@@ -107,6 +108,7 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--li);paddi
   <button class="a4" data-ziel="4"><b>4</b>Eigene Figur zeichnen und colorieren<small></small></button>
   <button class="klein" data-ziel="5"><b aria-hidden="true">✓</b>Bewertung<small></small></button>
   <button class="klein" data-ziel="6"><b aria-hidden="true">★</b>Zusatzaufträge<small></small></button>
+  <a class="tool" href="manga-figuren/index.html" target="_blank" rel="noopener"><b>Mangafiguren zum Abzeichnen</b>3D-Figuren in jede Pose stellen<i>Tool öffnen</i></a>
 </nav>
 
 <section class="pan">
@@ -135,7 +137,8 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--li);paddi
   </article>
   <article class="pan" data-st="Vier Stile"><h3>Vier Stile</h3>
     <ul class="ck" data-ck="k" data-ab="1"><li>Vergleiche die vier Stile im Zeichenheft auf Seite 4: Cartoon, Shojo, Shonen und Realismus. Woran erkennst du sie?</li><li>Schreibe im Dossier auf, was du über Mangas herausgefunden hast.</li></ul>
-    <p>Shonen, Shojo und weitere Stile kannst du auch als <a href="manga-figuren/index.html" target="_blank" rel="noopener">3D-Figuren</a> nebeneinander anschauen. Achte auf Augen, Haare und Körperbau.</p>
+    <p>Shonen, Shojo und weitere Stile kannst du auch als 3D-Figuren anschauen. Achte auf Augen, Haare und Körperbau.</p>
+    <div class="r"><a class="b go" href="manga-figuren/index.html" target="_blank" rel="noopener">Mangafiguren zum Abzeichnen öffnen</a></div>
   </article>
 </section>
 
@@ -171,7 +174,8 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--li);paddi
       <div class="gl"><div class="raster"><img id="rv" src="manga-und-co/proportionen.jpg" width="426" height="962" alt=""><svg id="rl" viewBox="0 0 426 962" aria-hidden="true"></svg><canvas id="rc" width="640" height="1445" aria-label="Zeichenfläche mit sechs Kopflängen und Mittellinie"></canvas></div>
         <div><div class="r"><button class="b" id="rvor" aria-pressed="true">Vorlage zeigen</button><button class="b" id="rsp" aria-pressed="true">Spiegeln</button></div><div class="r"><button class="b" id="rz">Zurück</button><button class="b" id="rn">Leeren</button></div>
           <ul class="p"><li><b>1. Feld:</b> Kopf</li><li><b>2. Feld:</b> Hals, Schultern, Brust</li><li><b>3. Feld:</b> Taille und Becken</li><li><b>Mitte:</b> Hier beginnen die Beine.</li><li><b>5. Feld:</b> Knie</li><li><b>6. Feld:</b> Unterschenkel und Füsse</li></ul></div></div></div>
-    <p>Stelle die <a href="manga-figuren/index.html#skelett" target="_blank" rel="noopener">Skelettpuppe im 3D-Tool</a> in verschiedene Posen und zeichne sie ab.</p>
+    <p>Stelle die Skelettpuppe in verschiedene Posen und zeichne sie ab.</p>
+    <div class="r"><a class="b go" href="manga-figuren/index.html#skelett" target="_blank" rel="noopener">Skelettpuppe in 3D öffnen</a></div>
     <h4>Das kann ich</h4><ul class="ck" data-ck="q"><li>Ich kann den Körper mit dem Raster in Kopflängen einteilen.</li><li>Ich zeichne Körperteile und Gelenke am richtigen Ort.</li></ul>
   </article>
 </section>
@@ -212,9 +216,11 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--li);paddi
   <article class="pan" data-st="Ideen sammeln"><h3>Ideen sammeln</h3><p>Nun verwandelst du dich vom Kopf bis zu den Füssen. Arbeite mit einem <b>Ganzkörperfoto</b> von dir oder mit dem Raster von Seite 5.</p>
     <div class="lab" data-lab="Steckbrief mischen"><h4>Steckbrief mischen</h4><p>Schreibe deine Ideen hinein oder lass mischen. Was dir gefällt, behältst du.</p>
       <div class="brief" id="brief"></div>
-      <div class="r"><button class="b go" id="misch">Mischen</button><a class="b" href="manga-figuren/index.html" target="_blank" rel="noopener">Pose im 3D-Tool suchen</a></div>
+      <div class="r"><button class="b go" id="misch">Mischen</button></div>
       <label class="feld">Name meiner Figur<input class="ein" id="figname" maxlength="60" autocomplete="off"></label></div>
     <ul class="ck" data-ck="i"><li>Übertrage deine Ideen ins Dossier auf Seite 8.</li></ul>
+    <p>Dir fehlt eine Pose? Stelle eine Mangafigur so hin, wie du sie brauchst, und nimm sie als Zeichenvorlage.</p>
+    <div class="r"><a class="b go" href="manga-figuren/index.html" target="_blank" rel="noopener">Mangafiguren zum Abzeichnen öffnen</a></div>
   </article>
   <article class="pan" data-st="Figur zeichnen"><div class="mit"><div><h3>Figur zeichnen</h3>
     <ul class="ck" data-ck="e"><li>Skizziere deine Figur im Raster auf Seite 9. Jede Zeile ist eine Kopflänge. Den definitiven Entwurf zeichnest du danach auf ein Zeichenblatt.</li></ul>

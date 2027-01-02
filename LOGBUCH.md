@@ -5,6 +5,7 @@
 ### Bildnerisches Gestalten · Manga & Co.
 - **Interaktive Anleitung** neu gestaltet (`projekte/manga-und-co.html`), im Aufbau einer Manga-Seite mit Feldern und Sprechblasen. Die vier Aufgaben, die Bewertung und die Zusatzaufträge sind jetzt einzelne Kapitel mit eigenem Zähler. «Weitermachen» springt zum nächsten offenen Schritt. Der Knopf auf der Projektkarte heisst neu «Interaktive Anleitung».
 - Neu aus dem Dossier übernommen: Inspirationsbilder, Kopfüber-Vorlage, Farbprobe, Steckbrief zum Ausfüllen, Mini-Manga-Planer und Bewertung der Zusatzaufträge. Neue Labore: «Figur im Raster» (mit Spiegeln), «Outlines: zuerst oder zuletzt?» und eine Zeichen-Uhr. Zehn neue Zeichnungen in `projekte/manga-und-co/`.
+- Das 3D-Tool **«Mangafiguren zum Abzeichnen»** ist mit Knöpfen im Auftrag verbunden: bei der Kapitelwahl, bei «Vier Stile», «Proportionen» (öffnet die Skelettpuppe) und «Ideen sammeln». Der Knopf auf der Projektkarte heisst jetzt gleich wie das Tool.
 - Bisherige Häkchen und Punkte im Browser bleiben erhalten. Das **Dossier-PDF** war bereits auf dem neusten Stand und ist gleich geblieben.
 
 ### Textiles Gestalten · «Unsere Nähmaschine»
