@@ -17,6 +17,11 @@
 - **38 neue Lernbilder** eingebaut: Pannenhilfe, Einstellen (Differenzial, Stichlänge, Schnittbreite, mtc, Rollsaum, Fadenspannung), Nadeln und Zubehör. Bei den Nahtbildern Fadenfarben und Stoffkante an die Schemas angepasst. Die 16 Stichbilder und die Entwürfe zu Einfädeln, Nadel- und Nähfusswechsel sind noch nicht drin, sie müssen zuerst an der Maschine geprüft werden.
 - Foto der Gesamtansicht durch die überarbeitete Version ersetzt (gerade Fäden, saubere Ränder bei Stange und Garnkonen).
 
+### Textiles Gestalten · Wimpelkette nähen
+- Neues **Dossier (4 Seiten A4)** als `projekte/pdf/Wimpelkette_naehen.pdf` eingesetzt, der Knopf heisst neu **«Dossier als PDF»**. Das PDF wird nicht mehr aus der Webseite erzeugt.
+- **Interaktive Anleitung** neu aufgebaut (`projekte/wimpelkette.html`, Zeichnungen aus dem Dossier in `projekte/wimpelkette/`): 12 Schritte zum Abhaken, Ansicht «Ein Schritt aufs Mal», Zähler für fertige Wimpel und Links zur Hilfe an der B 455.
+- **Fünf Labore**: Stoff sparen (Schritt 2), Naht-Labor (Schritt 6), Ecken-Labor (Schritt 7), Ketten-Planer mit Schrägband-Rechner (Schritt 11) und Pannen-Check. Häkchen und Kette bleiben nur im Browser.
+
 ### Projektordner verkleinert
 - Ordner `projekte/archiv/` gelöscht: 9 doppelte Dateien (Originale der Kartenwerkstatt, Academy-Bild, Auftrag «Namensschild») und 3 frühere Word-Pläne. Keine Seite hat darauf verwiesen, im Git-Verlauf sind sie noch vorhanden.
 - 14 grosse PNG-Bilder im **Digital Lab** und in der **Kartenwerkstatt** durch JPG in gleicher Pixelgrösse ersetzt (23,3 auf 7,4 MB), Links angepasst.
