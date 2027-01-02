@@ -15,6 +15,11 @@
 - **38 neue Lernbilder** eingebaut: Pannenhilfe, Einstellen (Differenzial, Stichlänge, Schnittbreite, mtc, Rollsaum, Fadenspannung), Nadeln und Zubehör. Bei den Nahtbildern Fadenfarben und Stoffkante an die Schemas angepasst. Die 16 Stichbilder und die Entwürfe zu Einfädeln, Nadel- und Nähfusswechsel sind noch nicht drin, sie müssen zuerst an der Maschine geprüft werden.
 - Foto der Gesamtansicht durch die überarbeitete Version ersetzt (gerade Fäden, saubere Ränder bei Stange und Garnkonen).
 
+### Projektordner verkleinert
+- Ordner `projekte/archiv/` gelöscht: 9 doppelte Dateien (Originale der Kartenwerkstatt, Academy-Bild, Auftrag «Namensschild») und 3 frühere Word-Pläne. Keine Seite hat darauf verwiesen, im Git-Verlauf sind sie noch vorhanden.
+- 14 grosse PNG-Bilder im **Digital Lab** und in der **Kartenwerkstatt** durch JPG in gleicher Pixelgrösse ersetzt (23,3 auf 7,4 MB), Links angepasst.
+- PDFs **«Manga und Co»** (8,9 auf 3,8 MB) und **«Grossstadt von oben»** (7,8 auf 4,1 MB) mit stärker komprimierten Bildern ersetzt. Text, Seiten und Dateinamen sind gleich geblieben.
+
 ## 01.01.2027
 
 ### Textiles Gestalten · «Unsere Nähmaschine»
