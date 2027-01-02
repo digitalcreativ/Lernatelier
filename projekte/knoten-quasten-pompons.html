@@ -143,6 +143,15 @@ body[data-f=b]{--accent:#a0607a;--accent-ink:#7d3c50;--accent-tint:#f7eff2;--lin
 .dossierliste{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .dossierliste .weiterlink{border-left:6px solid var(--kf)}.dossierliste small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
 @media (max-width:640px){.dossierliste{grid-template-columns:1fr}}
+body[data-f=c]{--accent:#A18C69;--accent-ink:#645B49;--accent-tint:#F5F1E7;--line:#E2D5B3}
+body[data-f=v]{--accent:#82768F;--accent-ink:#575062;--accent-tint:#F3F0F6;--line:#D3CEE0}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) body[data-f=c]{--accent:#C7B48D;--accent-ink:#E2D5B3;--accent-tint:#302D25;--line:#464134}
+  :root:not([data-theme="light"]) body[data-f=v]{--accent:#AA9FB9;--accent-ink:#D3CEE0;--accent-tint:#2E2B35;--line:#444050}
+}
+:root[data-theme="dark"] body[data-f=c]{--accent:#C7B48D;--accent-ink:#E2D5B3;--accent-tint:#302D25;--line:#464134}
+:root[data-theme="dark"] body[data-f=v]{--accent:#AA9FB9;--accent-ink:#D3CEE0;--accent-tint:#2E2B35;--line:#444050}
+.kf-c{--kf:#A18C69}.kf-v{--kf:#82768F}
 @media (max-width:760px){
   .hero,.step,.two,.pannen{grid-template-columns:1fr}
   .step,.card{padding:16px}.lab{padding:12px}
@@ -206,11 +215,11 @@ const zahl=x=>String(Math.round(x*10)/10).replace(".",",");
 const html=(t,c)=>{const d=document.createElement("div");d.innerHTML=t;if(c)d.className=c;return d};
 const schrift={"font-family":"Inter,sans-serif","font-weight":600,"font-size":15,fill:"#3d4a66"};
 /* Bildgrössen der Zeichnungen im gleichnamigen Ordner */
-const G={"pompon-0":[295,476],"pompon-1":[500,557],"pompon-2":[545,554],"pompon-3":[433,550],"pompon-4":[700,558],"pompon-5":[700,594],"pompon-6":[404,660],"garnquaste-0":[204,473],"garnquaste-1":[367,332],"garnquaste-2":[539,333],"garnquaste-3":[516,337],"garnquaste-4":[436,328],"lederquaste-0":[265,475],"lederquaste-1":[700,266],"lederquaste-2":[611,335],"lederquaste-3":[547,335],"lederquaste-4":[193,331],"kordelquaste-0":[261,473],"kordelquaste-1":[490,333],"kordelquaste-2":[450,332],"kordelquaste-3":[481,331],"kordelquaste-4":[189,328],"paracord-0":[149,489],"paracord-1":[141,341],"paracord-2":[151,341],"paracord-3":[129,337],"paracord-4":[111,334],"diamant-0":[190,488],"diamant-1":[641,334],"diamant-2":[547,335],"diamant-3":[700,328],"diamant-4":[139,336],"achter-0":[144,488],"achter-1":[88,341],"achter-2":[131,341],"achter-3":[131,337],"achter-4":[106,334],"takling-0":[213,478],"takling-1":[162,341],"takling-2":[167,340],"takling-3":[184,335],"takling-4":[156,334],"perlen-0":[139,475],"perlen-1":[700,300],"perlen-2":[125,335],"perlen-3":[91,332],"perlen-4":[104,330],"diamant-foto1":[700,463],"diamant-foto2":[700,463],"diamant-foto3":[700,463],"diamant-foto4":[383,577]};
+const G={"pompon-0":[295,476],"pompon-1":[500,557],"pompon-2":[545,554],"pompon-3":[433,550],"pompon-4":[700,558],"pompon-5":[700,594],"pompon-6":[404,660],"garnquaste-0":[204,473],"garnquaste-1":[367,332],"garnquaste-2":[539,333],"garnquaste-3":[516,337],"garnquaste-4":[436,328],"lederquaste-0":[265,475],"lederquaste-1":[700,266],"lederquaste-2":[611,335],"lederquaste-3":[547,335],"lederquaste-4":[193,331],"kordelquaste-0":[261,473],"kordelquaste-1":[490,333],"kordelquaste-2":[450,332],"kordelquaste-3":[481,331],"kordelquaste-4":[189,328],"paracord-0":[150,488],"paracord-1":[141,341],"paracord-2":[151,341],"paracord-3":[129,337],"paracord-4":[111,334],"diamant-0":[190,488],"diamant-1":[641,334],"diamant-2":[547,335],"diamant-3":[700,328],"diamant-4":[139,336],"achter-0":[144,488],"achter-1":[88,341],"achter-2":[131,341],"achter-3":[131,337],"achter-4":[106,334],"takling-0":[213,478],"takling-1":[162,341],"takling-2":[167,340],"takling-3":[184,335],"takling-4":[156,334],"perlen-0":[140,474],"perlen-1":[700,300],"perlen-2":[125,335],"perlen-3":[91,332],"perlen-4":[104,330],"diamant-foto1":[700,463],"diamant-foto2":[700,463],"diamant-foto3":[700,463],"diamant-foto4":[383,577]};
 const bild=(n,alt)=>`<img src="knoten-quasten-pompons/${n}.webp" width="${G[n][0]}" height="${G[n][1]}" alt="${alt}">`;
 
 /* ---------- Techniken: Texte aus den Dossiers (pdf/werkstatt/) ----------
-   f = Farbe (a Blau, g Grün, b Bordeaux), g = Gruppe, s = Schritte [Titel, Text, Bildbeschreibung], k = Kontrolle, q = Frage [Frage, Antworten, richtig, Erklärung] */
+   f = Farbe (a Blau, g Grün, b Bordeaux, c Karamell, v Violett), g = Gruppe, s = Schritte [Titel, Text, Bildbeschreibung], k = Kontrolle, q = Frage [Frage, Antworten, richtig, Erklärung] */
 const TECHNIKEN=[
 {id:"pompon",n:"Gabelpompon",t:"Gabelpompon herstellen",f:"a",g:"q",w:"Wickeln und Abbinden",pdf:"02_Gabelpompon",
  l:"Mit einer Gabel und etwas Wolle stellst du einen kleinen, runden Pompon her. Die beiden Bindefäden dienen später zum Aufhängen.",
@@ -241,7 +250,7 @@ const TECHNIKEN=[
   ["Quaste fertigstellen","Lass den Klebstoff <b>vollständig trocknen</b>. Führe einen Schlüsselring durch die Lederschlaufe. Richte die Fransen aus und kontrolliere die Klebestelle.","Fertige Lederquaste am Schlüsselring"]],
  k:["Alle Fransen sind sauber geschnitten.","Die Rolle ist fest.","Die Schlaufe hält sicher."],
  q:["Wie weit schneidest du die Fransen ein?",["Ganz durch bis zur oberen Kante","Nur bis zur Hälfte","Bis zum markierten Rand"],2,"Der obere Rand bleibt durchgehend verbunden. Ihn rollst du nachher auf."]},
-{id:"kordelquaste",n:"Quaste mit Schlaufe",t:"Quaste mit Schlaufe",f:"a",g:"q",w:"Kordeln und Umwickeln",pdf:"05_Quaste_mit_Schlaufe",
+{id:"kordelquaste",n:"Quaste mit Schlaufe",t:"Quaste mit Schlaufe",f:"c",g:"q",w:"Kordeln und Umwickeln",pdf:"05_Quaste_mit_Schlaufe",
  l:"Mehrere Kordelstücke werden am Schlüsselring zusammengefasst und mit einem farbigen Quastenhals verziert.",
  m:["5–6 gleich lange Kordelstücke","Dünnes Wickelgarn","Schlüsselring"],z:["Schere"],
  s:[["Kordeln vorbereiten","Schneide <b>fünf bis sechs</b> gleich lange Kordelstücke ab. Lege sie bündig nebeneinander, führe sie durch den Schlüsselring und falte sie <b>in der Mitte</b>.","Sechs gleich lange Kordelstücke und ein Schlüsselring"],
@@ -250,7 +259,7 @@ const TECHNIKEN=[
   ["Fransen ausrichten","Streiche die Kordelenden glatt. Schneide sie auf <b>gleiche Länge</b>. Kontrolliere, ob alle Kordeln fest am Ring sitzen und sich die Wicklung nicht verschiebt.","Fertige Quaste am Ring mit gleich langen Fransen"]],
  k:["Die Kordeln hängen gleichmässig.","Der Wickelhals ist kompakt.","Die Enden sind sauber geschnitten."],
  q:["Wo verknotest du das Wickelgarn?",["Am Schlüsselring","Auf der Rückseite","Ganz unten bei den Fransen"],1,"Auf der Rückseite sieht man den Knoten nicht."]},
-{id:"paracord",n:"Paracord-Schlaufe",t:"Paracord-Schlaufe",f:"g",g:"k",w:"Zierknoten und Wickeln",pdf:"06_Paracord_Schlaufe",
+{id:"paracord",n:"Paracord-Schlaufe",t:"Paracord-Schlaufe",f:"v",g:"k",w:"Zierknoten und Wickeln",pdf:"06_Paracord_Schlaufe",
  l:"Mit einer kurzen Kordelschlaufe und einer kompakten Wicklung entsteht ein handlicher Schmuckanhänger.",
  m:["Paracord (ca. 35–50 cm)","Schlüsselring bei Bedarf"],z:["Schere"],
  s:[["Schlaufen legen","Lege die Kordel zu einer kleinen <b>Hauptschlaufe</b>. Lege das freie Ende zurück nach oben und dann wieder nach unten, sodass parallel zur Kordel ein kurzer <b>Hilfsbogen</b> entsteht.","Kordel mit Hauptschlaufe unten und Hilfsbogen oben"],
@@ -288,7 +297,7 @@ const TECHNIKEN=[
   ["Fadenenden einziehen","Ziehe vorsichtig am <b>kurzen Fadenende</b>, bis die Hilfsschlaufe samt langem Fadenende unter der Wicklung verschwindet. Schneide die überstehenden dünnen Fadenenden ab.","Fertiger Takling ohne sichtbare Fadenenden"]],
  k:["Die Wicklung ist dicht und gleichmässig.","Beide Garnenden sind unter dem Takling gesichert."],
  q:["An welchem Faden ziehst du am Schluss?",["Am kurzen Fadenende","Am langen Fadenende","An der Kordel"],0,"So verschwindet die Hilfsschlaufe samt langem Fadenende unter der Wicklung."]},
-{id:"perlen",n:"Perlenanhänger",t:"Perlenanhänger gestalten",f:"b",g:"k",w:"Auffädeln und Knoten",pdf:"10_Perlenanhaenger",
+{id:"perlen",n:"Perlenanhänger",t:"Perlenanhänger gestalten",f:"c",g:"k",w:"Auffädeln und Knoten",pdf:"10_Perlenanhaenger",
  l:"Gestalte einen kleinen Anhänger aus einer ausgewählten Perlenfolge. Die Kordel und die Perlenlöcher müssen zueinander passen.",
  m:["Perlen mit ausreichend grossen Löchern","Dünne reissfeste Kordel","Schlüsselring"],z:["Schere"],
  s:[["Perlenfolge planen","Wähle passende Perlen aus und lege sie in der gewünschten Reihenfolge auf den Tisch. Prüfe, ob <b>zwei Kordelstränge</b> durch die Löcher passen.","Sechs Perlen, eine doppelt gelegte Kordel und ein Schlüsselring"],

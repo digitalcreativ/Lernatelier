@@ -140,6 +140,18 @@ body[data-f=b]{--accent:#a0607a;--accent-ink:#7d3c50;--accent-tint:#f7eff2;--lin
 .kacheln.zwei{grid-template-columns:1fr 1fr}.kacheln.zwei .kb{height:250px}
 .weiterlink{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent-ink);font-weight:600;text-decoration:none}
 .weiterlink:hover{border-color:var(--accent)}.plan .weiterlink{display:block}
+.dossierliste{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.dossierliste .weiterlink{border-left:6px solid var(--kf)}.dossierliste small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+@media (max-width:640px){.dossierliste{grid-template-columns:1fr}}
+body[data-f=c]{--accent:#A18C69;--accent-ink:#645B49;--accent-tint:#F5F1E7;--line:#E2D5B3}
+body[data-f=v]{--accent:#82768F;--accent-ink:#575062;--accent-tint:#F3F0F6;--line:#D3CEE0}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) body[data-f=c]{--accent:#C7B48D;--accent-ink:#E2D5B3;--accent-tint:#302D25;--line:#464134}
+  :root:not([data-theme="light"]) body[data-f=v]{--accent:#AA9FB9;--accent-ink:#D3CEE0;--accent-tint:#2E2B35;--line:#444050}
+}
+:root[data-theme="dark"] body[data-f=c]{--accent:#C7B48D;--accent-ink:#E2D5B3;--accent-tint:#302D25;--line:#464134}
+:root[data-theme="dark"] body[data-f=v]{--accent:#AA9FB9;--accent-ink:#D3CEE0;--accent-tint:#2E2B35;--line:#444050}
+.kf-c{--kf:#A18C69}.kf-v{--kf:#82768F}
 @media (max-width:760px){
   .hero,.step,.two,.pannen{grid-template-columns:1fr}
   .step,.card{padding:16px}.lab{padding:12px}
@@ -218,7 +230,7 @@ const G={"kombi-0":[262,700],"kombi-1":[613,537],"kombi-2":[227,545],"kombi-3":[
 const bild=(n,alt)=>`<img src="anhaenger-gestalten/${n}.webp" width="${G[n][0]}" height="${G[n][1]}" alt="${alt}">`;
 
 /* ---------- Techniken: Texte aus den Dossiers (pdf/werkstatt/) ----------
-   f = Farbe (a Blau, g Grün, b Bordeaux), g = Gruppe, s = Schritte [Titel, Text, Bildbeschreibung], k = Kontrolle, q = Frage [Frage, Antworten, richtig, Erklärung] */
+   f = Farbe (a Blau, g Grün, b Bordeaux, c Karamell, v Violett), g = Gruppe, s = Schritte [Titel, Text, Bildbeschreibung], k = Kontrolle, q = Frage [Frage, Antworten, richtig, Erklärung] */
 const TECHNIKEN=[
 {id:"kombi",n:"Pompon-Quasten-Anhänger",t:"Pompon-Quasten-Anhänger",f:"a",g:"x",w:"Techniken kombinieren",pdf:"11_Pompon_Quasten_Anhaenger",
  l:"Kombiniere einen selbst hergestellten Gabelpompon, eine Garnquaste und Perlen zu einem eigenen Anhänger.",
