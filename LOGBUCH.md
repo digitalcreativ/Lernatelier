@@ -1,5 +1,12 @@
 # Logbuch Lernatelier
 
+## 02.01.2027
+
+### Textiles Gestalten · «Unsere Nähmaschine»
+- Tool `projekte/naehmaschine-b455/` durch **Version 7** ersetzt. Neu hat es zwei Bereiche: **Nachschlagen** (Anleitungen Schritt für Schritt, Nutzstiche, Nähfüsse, Nadeln, Pannenhilfe) und **Lernen** (acht Stationen mit Führerschein). Der bisherige Fortschritt im Browser bleibt erhalten.
+- Auf der Projektkarte ersetzen zwei Knöpfe, **«Nachschlagen»** und **«Lernen»**, den Knopf «Lernstationen starten». Sie führen direkt in den jeweiligen Bereich. Die Kachel unter **Werkzeuge** öffnet die Startseite des Tools mit beiden Bereichen zur Auswahl. Texte von Karte und Kachel angepasst.
+- In der Fusszeile des Tools steht weiterhin nur «Quellen», ohne die Hinweise zum Einsatz.
+
 ## 01.01.2027
 
 ### Textiles Gestalten · «Unsere Nähmaschine»
