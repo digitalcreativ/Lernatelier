@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhänger gestalten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Werkstatt mit Übersicht und einer Seite pro Technik. Texte und Zeichnungen stammen aus den Dossiers (pdf/werkstatt/, Bilder im gleichnamigen Ordner).
+   Die Übungen haben immer einen hellen Grund. */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#1a1d24; --muted:#596275; --line:#d5dbe6;
+  --accent:#62738e; --accent-ink:#3d4a66; --accent-tint:#eff2f8;
+  --ok:#25734a; --warn:#a33a24; --on:#ffffff;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14171e; --surface:#1d212b; --fg:#eef1f7; --muted:#a8b1c3; --line:#363d4d;
+  --accent:#97a5bf; --accent-ink:#b9c6de; --accent-tint:#262d3b; --ok:#6fcf9b; --warn:#f0967e; --on:#14171e; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#14171e; --surface:#1d212b; --fg:#eef1f7; --muted:#a8b1c3; --line:#363d4d;
+  --accent:#97a5bf; --accent-ink:#b9c6de; --accent-tint:#262d3b; --ok:#6fcf9b; --warn:#f0967e; --on:#14171e; color-scheme:dark }
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+img{max-width:100%;height:auto}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(30px,5.4vw,44px)} h2{font-size:21px} h3{font-size:18px}
+p,ul,figure{margin:0} b{font-weight:600}
+a{color:var(--accent-ink)}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
+.hero>*{min-width:0}
+.lead{color:var(--muted);margin-top:10px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--muted);background:var(--surface)}
+.card,.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card>h2{margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bild{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;justify-content:center;align-items:center;gap:14px;color:#1a1d24}
+.bild img{display:block;max-height:270px;width:auto;min-width:0;object-fit:contain}
+.bild figure{flex:1 1 0;min-width:0;text-align:center;font-size:13px;font-weight:600;line-height:1.35}
+.bild figure img{margin:0 auto 6px;max-height:200px}
+.legende{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* Häkchen */
+ul.check{list-style:none;padding:0;display:flex;flex-direction:column}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+
+/* Knöpfe */
+button{font:600 15px var(--f-body);border:1px solid var(--accent);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--accent-tint)}
+button.haupt,button[aria-pressed=true]{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Fortschritt */
+.balken{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 14px}
+.balken i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+
+/* Teile A–D */
+.teil{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--tf);padding-bottom:10px;margin-top:12px;scroll-margin-top:12px}
+.teil span:last-child{margin-left:auto;font-size:14px;color:var(--muted);text-align:right}
+.teil h2{font-size:24px}.teil small{font:500 14px var(--f-body);color:var(--muted)}
+
+/* Schritt */
+.step{display:grid;grid-template-columns:1fr 1.05fr;gap:16px 24px;align-items:start;scroll-margin-top:12px}
+.step>div{min-width:0}
+.step.fertig{border-color:var(--ok)}
+.kopf{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin-bottom:10px}
+.kopf input{width:24px;height:24px}
+.kopf .nr{color:var(--accent);margin-right:8px}
+.step p+p,.step p+ul,.step ul+p{margin-top:8px}
+.tip{margin-top:12px;font-size:15px;color:var(--muted);border-left:4px solid var(--accent);padding-left:10px}
+.tip.warn{border-left-color:var(--warn);color:var(--fg)}
+
+/* Labore */
+.lab{grid-column:1/-1;background:var(--accent-tint);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.tag{display:inline-block;background:var(--accent-ink);color:var(--on);font:600 12px var(--f-body);padding:3px 9px;border-radius:4px;margin-right:6px;vertical-align:2px}
+.lab svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;user-select:none;-webkit-user-select:none}
+.lab .meldung+p,.lab p+p{margin:0}
+.meldung{font-weight:500;min-height:3.2em}
+.meldung.g{color:var(--ok);font-weight:600}.meldung.f{color:var(--warn);font-weight:600}
+.feld{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);width:min(320px,100%);height:32px}
+.klick{cursor:pointer}
+.stoffe{display:flex;flex-wrap:wrap;gap:8px}
+.stoffe button{padding:3px;width:48px;height:48px;background:var(--surface)}
+.stoffe button[aria-pressed=true]{outline:3px solid var(--accent-ink);outline-offset:1px}
+.stoffe svg{width:100%;height:100%;border:0;border-radius:5px}
+
+/* Pannen */
+.pannen{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panne{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.panne button{text-align:left;font-weight:500}
+.panne button.r{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:600}.panne button.x{border-color:var(--warn);color:var(--warn);opacity:1}
+
+/* Werkstatt: Übersicht und Technikseiten */
+body[data-f=g]{--accent:#74825e;--accent-ink:#49543a;--accent-tint:#f2f4ec;--line:#d9ddcc}
+body[data-f=b]{--accent:#a0607a;--accent-ink:#7d3c50;--accent-tint:#f7eff2;--line:#e2d3d9}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) body[data-f=g]{--accent:#aab890;--accent-ink:#ccd8b6;--accent-tint:#2b3026;--line:#40463a}
+  :root:not([data-theme="light"]) body[data-f=b]{--accent:#c995a9;--accent-ink:#e5bccb;--accent-tint:#33282e;--line:#463840}
+}
+:root[data-theme="dark"] body[data-f=g]{--accent:#aab890;--accent-ink:#ccd8b6;--accent-tint:#2b3026;--line:#40463a}
+:root[data-theme="dark"] body[data-f=b]{--accent:#c995a9;--accent-ink:#e5bccb;--accent-tint:#33282e;--line:#463840}
+.ansicht{display:flex;flex-direction:column;gap:24px}
+.kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.kachel{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);border-top:6px solid var(--kf);border-radius:10px;background:var(--surface);line-height:1.35}
+.kachel:hover{border-color:var(--kf);background:var(--surface)}
+.kachel .kb{display:flex;justify-content:center;align-items:center;background:#fff;height:170px;padding:12px;width:100%}
+.kachel img{max-height:100%;width:auto;object-fit:contain}
+.kachel .kt{padding:12px 14px;display:block;width:100%}
+.kachel b{display:block;font:700 17px/1.25 var(--f-display)}
+.kachel small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
+.kachel .ks{font-weight:600;color:var(--accent-ink)}.kachel .ks.g{color:var(--ok)}
+.kf-a{--kf:#62738c}.kf-g{--kf:#74825e}.kf-b{--kf:#a0607a}
+.step .bild img{max-height:260px}
+.titelbild img{max-height:230px}
+.kontrolle{background:var(--accent-tint);border-radius:10px;padding:16px 18px}
+.ordnen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.ordnen button{position:relative;padding:8px;background:#fff;height:170px;display:flex;justify-content:center;align-items:center}
+.ordnen img{max-height:100%;width:auto;object-fit:contain}
+.ordnen button:disabled{opacity:1;border:3px solid #25734a}
+.ordnen i{position:absolute;left:6px;top:6px;width:30px;height:30px;border-radius:50%;background:#25734a;color:#fff;display:grid;place-items:center;font:700 16px var(--f-display)}
+.quiz{display:flex;flex-direction:column;gap:8px}
+.quiz button{text-align:left;font-weight:500}
+.quiz button.r{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:600}.quiz button.x{border-color:var(--warn);color:var(--warn);opacity:1}
+.plan{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.plan button{width:100%;text-align:left}
+@media (max-width:640px){.kacheln{grid-template-columns:1fr 1fr}.kachel .kb{height:140px}.kachel .kt{padding:10px}.kachel b{font-size:15px}}
+.reihum{display:flex;flex-direction:row;justify-content:center;align-items:flex-end;gap:16px}
+.titelbild.reihum img{max-height:200px;width:auto;min-width:0;max-width:30%;object-fit:contain}
+.kacheln.zwei{grid-template-columns:1fr 1fr}.kacheln.zwei .kb{height:250px}
+.weiterlink{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent-ink);font-weight:600;text-decoration:none}
+.weiterlink:hover{border-color:var(--accent)}.plan .weiterlink{display:block}
+@media (max-width:760px){
+  .hero,.step,.two,.pannen{grid-template-columns:1fr}
+  .step,.card{padding:16px}.lab{padding:12px}
+  .teil span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:12mm}
+@media print{.lab,.stand{display:none}.step,.card{break-inside:avoid}.teil{break-after:avoid}html{zoom:.8}body{padding:0;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap" id="oben">
+
+<div class="ansicht" id="uebersicht">
+<header class="hero">
+  <div>
+    <div class="eyebrow">Textiles und Technisches Gestalten · Werkstatt</div>
+    <h1>Anhänger gestalten</h1>
+    <p class="lead">Kombiniere deine Pompons, Quasten, Knoten und Perlen zu einem eigenen Schlüssel- oder Taschenanhänger.</p>
+    <div class="meta"><span class="chip">Zyklus 3</span><span class="chip">2 Aufgaben</span><span class="chip">Techniken kombinieren</span></div>
+  </div>
+  <div class="bild titelbild"><img src="anhaenger-gestalten/spezial-0.webp" width="556" height="700" alt="Schlüsselanhänger mit Lederquaste, Kordelschlaufe und Perlenstrang"></div>
+</header>
+
+<section class="card stand">
+  <h2>Mein Stand</h2>
+  <p id="standtext" role="status"></p>
+  <div class="balken"><i id="balken"></i></div>
+  <div class="reihe"><button type="button" id="zumplaner">Anhänger planen</button><button type="button" id="zupannen">Pannen-Check</button><button type="button" id="loeschen">Häkchen löschen</button></div>
+  <p class="legende">Deine Häkchen und dein Entwurf bleiben nur auf diesem Gerät gespeichert.</p>
+</section>
+
+<section class="card" id="techniken">
+  <h2>Wähle deine Aufgabe</h2>
+  <div class="kacheln zwei" id="kacheln"></div>
+</section>
+
+<section class="card" id="planer" style="scroll-margin-top:12px">
+  <h2>Mein Anhänger</h2>
+  <p>Entwirf einen persönlichen Anhänger aus mehreren selbst hergestellten Elementen. Kombiniere <b>mindestens drei Techniken</b>.</p>
+  <div class="lab" style="margin-top:14px">
+    <h3><span class="tag">Planen</span> Anhänger-Planer</h3>
+    <p>Wähle bis zu fünf Elemente. Wähle dann eine Farbe und tippe in der Zeichnung auf ein Element.</p>
+    <div class="reihe" id="auswahl" role="group" aria-label="Elemente wählen"></div>
+    <svg id="plansvg" viewBox="0 0 640 330" role="group" aria-label="Vorschau deines Anhängers"></svg>
+    <div class="stoffe" id="planfarben" role="group" aria-label="Farbe wählen"></div>
+    <p id="plantext" class="meldung" role="status"></p>
+    <div id="arbeitsplan"></div>
+  </div>
+</section>
+
+<section class="card"><h2>Dir fehlt noch ein Element?</h2><p>In der Werkstatt findest du die Anleitungen zu allen neun Techniken.</p><div class="reihe" style="margin-top:12px"><a class="weiterlink" href="knoten-quasten-pompoms.html">Knoten, Quasten und Pompoms →</a></div></section>
+
+<section class="card" id="pannencheck" style="scroll-margin-top:12px">
+  <h2>Pannen-Check</h2>
+  <p style="margin-bottom:14px">Was ist hier schiefgelaufen? Wähle die Ursache. So vermeidest du die häufigsten Fehler.</p>
+  <div class="pannen" id="pannen"></div>
+</section>
+</div>
+
+<div class="ansicht" id="technik" hidden></div>
+
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.append(e);return e};
+const klick=(e,f)=>{e.addEventListener("click",f);e.addEventListener("keydown",v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();f()}})};
+const melde=(e,t,a)=>{e.textContent=t;e.className="meldung"+(a?" "+a:"")};
+const zahl=x=>String(Math.round(x*10)/10).replace(".",",");
+const html=(t,c)=>{const d=document.createElement("div");d.innerHTML=t;if(c)d.className=c;return d};
+const schrift={"font-family":"Inter,sans-serif","font-weight":600,"font-size":15,fill:"#3d4a66"};
+/* Bildgrössen der Zeichnungen im gleichnamigen Ordner */
+const G={"kombi-0":[262,700],"kombi-1":[613,537],"kombi-2":[227,545],"kombi-3":[466,546],"kombi-4":[206,541],"spezial-0":[556,700],"spezial-1":[699,537],"spezial-2":[211,540],"spezial-3":[546,541],"spezial-4":[431,540]};
+const bild=(n,alt)=>`<img src="anhaenger-gestalten/${n}.webp" width="${G[n][0]}" height="${G[n][1]}" alt="${alt}">`;
+
+/* ---------- Techniken: Texte aus den Dossiers (pdf/werkstatt/) ----------
+   f = Farbe (a Blau, g Grün, b Bordeaux), g = Gruppe, s = Schritte [Titel, Text, Bildbeschreibung], k = Kontrolle, q = Frage [Frage, Antworten, richtig, Erklärung] */
+const TECHNIKEN=[
+{id:"kombi",n:"Pompon-Quasten-Anhänger",t:"Pompon-Quasten-Anhänger",f:"a",g:"x",w:"Techniken kombinieren",pdf:"11_Pompon_Quasten_Anhaenger",
+ l:"Kombiniere einen selbst hergestellten Gabelpompon, eine Garnquaste und Perlen zu einem eigenen Anhänger.",
+ m:["Fertiger Pompon mit Bindefäden","Garnquaste mit Aufhängung","Passende Perlen","Schlüsselring","Reissfester Bindefaden"],z:["Schere"],vor:["pompon","garnquaste"],
+ s:[["Kombination planen","Lege deinen Pompon, deine Quaste und die Perlen nebeneinander. Probiere <b>unterschiedliche Reihenfolgen</b> und entscheide dich für eine stimmige Anordnung.","Pompon, Quaste, Ring und drei Perlen liegen nebeneinander"],
+  ["Perlen und Quaste verbinden","Fädle passende Perlen auf den <b>Bindefaden der Quaste</b>. Achte darauf, dass die Perlenlöcher zu deinem Garn passen.","Perlen werden auf den blauen Bindefaden der Quaste gefädelt"],
+  ["Pompon befestigen","Verbinde den Pompon mit dem Bindefaden des Perlen-Quasten-Elements. <b>Verknote die Fäden fest.</b> Befestige die freien Enden am Schlüsselring.","Pompon und Perlen-Quaste sind am Ring verknotet"],
+  ["Anhänger fertigstellen","<b>Kontrolliere alle Knoten</b>, kürze nur überflüssige Fadenenden und bringe den Pompon und die Quaste in Form.","Fertiger Anhänger mit Ring, Pompon, Perlen und Quaste"]],
+ k:["Der Pompon ist rund.","Die Quaste ist sauber gearbeitet.","Die Perlen sind sicher befestigt."],
+ q:["Worauf fädelst du die Perlen auf?",["Auf den Schlüsselring","Auf die Fransen der Quaste","Auf den Bindefaden der Quaste"],2,"Die Perlenlöcher müssen deshalb zu deinem Garn passen."]},
+{id:"spezial",n:"Schlüsselanhänger Spezial",t:"Schlüsselanhänger Spezial",f:"g",g:"x",w:"Eigenes Design",pdf:"12_Schluesselanhaenger_Spezial",
+ l:"Entwirf einen persönlichen Schlüssel- oder Taschenanhänger aus mehreren selbst hergestellten Elementen. Kombiniere <b>mindestens drei Techniken</b> aus der Sammlung.",
+ m:["Schlüsselring oder kleiner Karabiner","Kordeln, Garn, Leder oder Kunstleder","Perlen und selbst gefertigte Elemente","Bei Bedarf passende Verbindungsringe"],z:["Schere"],
+ s:[["Elemente auswählen","Wähle <b>mindestens drei unterschiedliche Elemente</b>, zum Beispiel eine Paracord-Schlaufe, eine Quaste und einen Perlenanhänger. Überlege dir eine passende Farb- und Materialkombination.","Karabiner, Ring, Kordeln, Quaste und Perlenstrang"],
+  ["Grundelement herstellen","Fertige die Elemente nach den entsprechenden Anleitungen an. Befestige <b>zuerst die Kordelschlaufe</b> am Schlüsselring oder Karabiner.","Die Kordelschlaufe hängt am Ring mit Karabiner"],
+  ["Weitere Elemente verbinden","Befestige Quaste, Perlenstrang oder weitere Schmuckelemente mit ihren Aufhängeschlaufen <b>am gleichen Ring</b>. Achte darauf, dass sich alle Teile frei bewegen können.","Quaste und Perlenstrang werden am gleichen Ring befestigt"],
+  ["Gestaltung überprüfen","Betrachte deinen Anhänger von allen Seiten. <b>Kontrolliere alle Verbindungen</b> und kürze überstehende Fäden nur dort, wo sie stören. Passe bei Bedarf Länge und Anordnung an.","Fertiger Anhänger mit Quaste, Schlaufe und Perlenstrang"]],
+ k:["Mindestens drei Techniken sind sichtbar.","Die Kombination ist stimmig.","Der Anhänger ist sauber gearbeitet.","Alle Teile halten fest."],
+ q:["Was befestigst du zuerst am Ring?",["Den Perlenstrang","Die Quaste","Die Kordelschlaufe"],2,"Die Kordelschlaufe ist das Grundelement. Alle weiteren Teile kommen an den gleichen Ring."]}
+];
+const NACH=Object.fromEntries(TECHNIKEN.map(t=>[t.id,t]));
+/* Die neun Techniken stehen auf der Seite knoten-quasten-pompoms.html: Kürzel, Name, Anzahl Schritte */
+const WERKSTATT="knoten-quasten-pompoms.html",EINZELN=[["pompon","Gabelpompon",6],["garnquaste","Garnquaste",4],["lederquaste","Lederquaste",4],["kordelquaste","Quaste mit Schlaufe",4],["paracord","Paracord-Schlaufe",4],["diamant","Diamantknoten",4],["achter","Achterknoten",4],["takling","Takling",4],["perlen","Perlenanhänger",4]],NAME=Object.fromEntries(EINZELN);
+/* Häkchen aus der Werkstatt, hier nur gelesen */
+const dort=id=>{let c={};try{c=JSON.parse(localStorage.getItem("werkstatt_v1")).ck||{}}catch(e){}const n=EINZELN.find(x=>x[0]===id)[2];let f=0;for(let i=1;i<=n;i++)if(c[id+"-s"+i])f++;return f===n?"fertig ✓":f?f+" von "+n+" Schritten":"Anleitung öffnen"};
+
+/* ---------- Gespeicherter Stand ---------- */
+const KEY="anhaenger_v1",FARBEN=[["Naturweiss","#f4efe4"],["Gelb","#f2c94c"],["Orange","#e88b45"],["Rot","#cf4a4a"],["Rosa","#eaa6bb"],["Violett","#8c7bb8"],["Blau","#4f79b8"],["Türkis","#4bb0b0"],["Grün","#6a9c62"],["Braun","#9a6b45"],["Schwarz","#3b3b42"]];
+let S={ck:{},plan:[["lederquaste",9],["paracord",6],["perlen",1]],perlen:[[1,6],[0,1],[2,3],[0,1],[1,6]]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ck&&Array.isArray(s.plan)&&Array.isArray(s.perlen))S=s}catch(e){}
+const farbe=i=>FARBEN[i]?i:0;
+S.plan=S.plan.filter(p=>Array.isArray(p)&&NAME[p[0]]).slice(0,5).map(([a,b])=>[a,farbe(b)]);
+S.perlen=S.perlen.filter(p=>Array.isArray(p)&&[0,1,2].includes(p[0])).slice(0,9).map(([a,b])=>[a,farbe(b)]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const erledigt=t=>t.s.filter((_,i)=>S.ck[t.id+"-s"+(i+1)]).length,fertig=t=>erledigt(t)===t.s.length;
+
+/* Farbknöpfe */
+function farbknoepfe(ort,start,wenn){
+  const B=FARBEN.map(([n,f],i)=>{const b=document.createElement("button");b.type="button";b.title=n;b.setAttribute("aria-label",n);const s=el("svg",{viewBox:"0 0 40 40","aria-hidden":"true"},b);el("rect",{width:40,height:40,fill:f},s);b.onclick=()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));wenn(i)};b.setAttribute("aria-pressed",i===start);ort.append(b);return b});
+}
+/* Zwei Bildschirmübungen sehen auf jeder Technikseite gleich aus: Bilder ordnen und Kurz-Frage */
+function frage(ort,[f,A,r,e]){
+  const d=html("","quiz"),p=document.createElement("p"),m=document.createElement("p");p.innerHTML="<b>"+f+"</b>";m.className="meldung";m.setAttribute("role","status");
+  const B=A.map((a,i)=>{const b=document.createElement("button");b.type="button";b.textContent=a;b.onclick=()=>{if(i===r){B.forEach(x=>{x.disabled=true});b.className="r";melde(m,"Richtig! "+e,"g")}else{b.className="x";b.disabled=true;melde(m,"Das stimmt nicht. Versuche es nochmals.","f")}};return b});
+  d.append(p,...B,m);ort.append(d);
+}
+function ordnen(ort,t){
+  const n=t.s.length,d=html("","ordnen"),m=document.createElement("p"),neu=document.createElement("button"),r=html("","reihe");m.setAttribute("role","status");neu.type="button";neu.textContent="Neu mischen";r.append(neu);
+  const los=()=>{
+    let F,dran=0;do{F=t.s.map((_,i)=>i);for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[F[i],F[j]]=[F[j],F[i]]}}while(F.every((x,i)=>x===i));
+    d.replaceChildren(...F.map((x,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=bild(t.id+"-"+(x+1),"Bild "+(i+1)+": "+t.s[x][2]);
+      b.onclick=()=>{if(x!==dran)return melde(m,"Dieses Bild kommt noch nicht. Was passiert vorher?","f");dran++;b.disabled=true;const z=document.createElement("i");z.textContent=dran;b.append(z);
+        melde(m,dran===n?"Super, die Reihenfolge stimmt!":"Richtig: «"+t.s[x][0]+"». Was kommt danach?","g")};return b}));
+    melde(m,"Tippe zuerst auf das Bild von Schritt 1.")};
+  neu.onclick=los;ort.append(d,m,r);los();
+}
+
+/* ---------- Perlen-Planer ---------- */
+const perle=(g,x,y,r,f)=>{el("circle",{cx:x,cy:y,r,fill:f,stroke:"#1f2532","stroke-width":1.8},g);el("circle",{cx:x-r*.32,cy:y-r*.35,r:r*.24,fill:"#fff","fill-opacity":.65},g)};
+const PR=[10,15,20];
+function perlenPlaner(ort){
+  let gr=1,fa=3;
+  ort.append(html(`<h3><span class="tag">Planen</span> Perlen-Planer</h3><p>Stelle deine Perlenfolge zusammen. Tippe auf eine Perle in der Zeichnung, um sie wieder zu entfernen.</p>`));
+  const groesse=html("","reihe"),fb=html("","stoffe"),kn=html("","reihe");
+  const GB=["klein","mittel","gross"].map((n,i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",i===gr);b.onclick=()=>{gr=i;GB.forEach((x,j)=>x.setAttribute("aria-pressed",j===i))};groesse.append(b);return b});
+  farbknoepfe(fb,fa,i=>{fa=i});
+  const plus=document.createElement("button");plus.type="button";plus.className="haupt";plus.textContent="Perle auffädeln";const weg=document.createElement("button");weg.type="button";weg.textContent="Alle entfernen";kn.append(plus,weg);
+  const svg=el("svg",{viewBox:"0 0 640 130",role:"group","aria-label":"Deine Perlenfolge, vom Ring nach rechts"});ort.append(groesse,fb,kn,svg);
+  const m=document.createElement("p");m.className="legende";m.setAttribute("role","status");ort.append(m);
+  const male=()=>{
+    svg.replaceChildren();let x=92;const l=S.perlen.reduce((s,p)=>s+PR[p[0]]*2+1,0);
+    [60,70].forEach(y=>el("path",{d:`M62 65L92 ${y}H${x+l+14}L${x+l+74} ${y===60?50:80}`,stroke:"#8b6a55","stroke-width":4,fill:"none"},svg));
+    el("circle",{cx:38,cy:65,r:25,fill:"none",stroke:"#1f2532","stroke-width":8},svg);el("circle",{cx:38,cy:65,r:25,fill:"none",stroke:"#cfd4dc","stroke-width":4.5},svg);
+    S.perlen.forEach(([g,f],i)=>{x+=PR[g];const b=el("g",{class:"klick",tabindex:0,role:"button","aria-label":`Perle ${i+1}: ${["klein","mittel","gross"][g]}, ${FARBEN[f][0]}, entfernen`},svg);perle(b,x,65,PR[g],FARBEN[f][1]);klick(b,()=>{S.perlen.splice(i,1);save();male()});x+=PR[g]+1});
+    if(S.perlen.length)el("ellipse",{cx:x+8,cy:65,rx:9,ry:11,fill:"#8b6a55",stroke:"#1f2532","stroke-width":1.8},svg);
+    plus.disabled=S.perlen.length>=9;weg.disabled=!S.perlen.length;m.textContent=S.perlen.length?S.perlen.length+(S.perlen.length===1?" Perle":" Perlen")+" auf der Kordel. Am Schluss kommt der Knoten.":"Noch keine Perle aufgefädelt.";
+  };
+  plus.onclick=()=>{S.perlen.push([gr,fa]);save();male()};weg.onclick=()=>{S.perlen=[];save();male()};male();
+}
+/* ---------- Anhänger-Planer: Elemente als einfache Zeichnungen, Aufhängung bei 0,0 ---------- */
+const dunkel="#1f2532",schnur=(g,d,f,b=7)=>{el("path",{d,stroke:dunkel,"stroke-width":b+3,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"},g);el("path",{d,stroke:f,"stroke-width":b,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"},g)};
+const form=(g,d,f)=>el("path",{d,fill:f,stroke:dunkel,"stroke-width":2,"stroke-linejoin":"round"},g),hell="#d9dce3";
+const fransen=(g,y0,y1,b0,b1,n,f)=>{form(g,`M${-b0} ${y0}H${b0}L${b1} ${y1}H${-b1}Z`,f);for(let i=1;i<n;i++){const q=i/n*2-1;el("path",{d:`M${q*b0} ${y0}L${q*b1} ${y1}`,stroke:dunkel,"stroke-width":1.2},g)}};
+const MAL={
+ pompon(g,f){schnur(g,"M0 0V60",hell,3);const p=[];for(let i=0;i<44;i++){const a=i/44*6.283,r=i%2?40:34;p.push([Math.cos(a)*r,92+Math.sin(a)*r])}form(g,"M"+p.join("L")+"Z",f);for(let j=1;j<4;j++)for(let i=0;i<j*9;i++){const a=i/(j*9)*6.283+j,r=j*9;el("path",{d:`M${Math.cos(a)*r} ${92+Math.sin(a)*r}L${Math.cos(a+.2)*(r+8)} ${92+Math.sin(a+.2)*(r+8)}`,stroke:dunkel,"stroke-width":1.2},g)}},
+ garnquaste(g,f){schnur(g,"M0 0V44",hell,3);form(g,"M-12 66C-24 40 24 40 12 66Z",f);fransen(g,74,150,11,27,10,f);form(g,"M-13 63H13V76H-13Z",hell);el("path",{d:"M-13 67H13M-13 71H13",stroke:dunkel,"stroke-width":1},g)},
+ lederquaste(g,f){schnur(g,"M-4 40V4Q0 -4 4 4V40",f,4);fransen(g,58,150,14,30,7,f);form(g,"M-15 36H15V60H-15Z",f)},
+ kordelquaste(g,f){[-15,-9,-3,3,9,15].forEach(x=>schnur(g,`M${x*.5} 2C${x*.6} 20 ${x*.7} 30 ${x*.8} 40C${x} 80 ${x*1.5} 110 ${x*1.9} 146`,f,4.5));form(g,"M-16 26H16V44H-16Z",hell);el("path",{d:"M-16 30H16M-16 35H16M-16 40H16",stroke:dunkel,"stroke-width":1},g)},
+ paracord(g,f){schnur(g,"M0 0V34",f);schnur(g,"M-3 78C-34 122 -16 152 0 152S34 122 3 78",f);[36,44,52,60,68,76].forEach(y=>schnur(g,`M-11 ${y+2}L11 ${y-2}`,f,6))},
+ diamant(g,f){schnur(g,"M-5 0V58M5 0V58",f);schnur(g,"M-5 88V146M5 88V146",f);form(g,"M0 50C26 50 28 96 0 96S-26 50 0 50Z",f);schnur(g,"M-17 64C-6 52 10 60 16 78",f,6);schnur(g,"M17 64C10 84 -4 90 -16 82",f,6);schnur(g,"M-8 90C-14 74 0 62 8 58",f,6)},
+ achter(g,f){schnur(g,"M0 0C-22 18 -20 34 -4 48M0 0C22 18 20 34 4 48",f);schnur(g,"M-4 48C24 58 24 82 0 80S-24 104 0 112",f);schnur(g,"M4 48C-24 58 -24 82 0 80S24 104 0 112",f);schnur(g,"M-5 112V150M5 112V150",f)},
+ takling(g,f){schnur(g,"M0 0V118",hell,20);[14,30,86,102].forEach(y=>el("path",{d:`M-10 ${y+8}L10 ${y-6}`,stroke:dunkel,"stroke-width":1.3},g));[-9,-4,1,6,10].forEach((x,i)=>schnur(g,`M${x*.8} 118L${x*1.5} ${138+i%2*7}`,hell,2.5));[46,53,60,67,74].forEach(y=>schnur(g,`M-13 ${y}H13`,f,4.5))},
+ perlen(g,f){schnur(g,"M0 0V132",hell,3);[[20,9],[43,13],[72,15],[100,11],[120,8]].forEach(([y,r],i)=>perle(g,0,y,r,i%2?f:f));schnur(g,"M-3 134L-8 150M3 134L8 150",hell,3);el("ellipse",{cx:0,cy:134,rx:7,ry:6,fill:hell,stroke:dunkel,"stroke-width":1.8},g)}
+};
+let pinsel=3;
+const WB=EINZELN.map(([id,n])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{const i=S.plan.findIndex(p=>p[0]===id);if(i>=0)S.plan.splice(i,1);else if(S.plan.length<5)S.plan.push([id,pinsel]);save();planMalen()};$("auswahl").append(b);return b});
+farbknoepfe($("planfarben"),pinsel,i=>{pinsel=i});
+function planMalen(fokus){
+  const svg=$("plansvg"),n=S.plan.length,T=$("plantext");svg.replaceChildren();
+  WB.forEach((b,i)=>{const an=S.plan.some(p=>p[0]===EINZELN[i][0]);b.setAttribute("aria-pressed",an);b.disabled=!an&&n>=5});
+  form(svg,"M312 40L306 14Q306 2 320 2T334 14L328 40Z","#cfd4dc");
+  S.plan.forEach(([id,f],i)=>{const q=n>1?i/(n-1)*2-1:0,w=q*Math.min(52,16*(n-1)),X=320+Math.sin(q*58*Math.PI/180)*36,Y=74+Math.cos(q*58*Math.PI/180)*36;
+    const g=el("g",{transform:`translate(${X},${Y}) rotate(${-w}) scale(1.22)`,class:"klick",tabindex:0,role:"button","aria-label":NAME[id]+", Farbe ändern"},svg);el("rect",{x:-30,y:0,width:60,height:154,fill:"#fff","fill-opacity":0},g);MAL[id](g,FARBEN[f][1]);klick(g,()=>{S.plan[i][1]=pinsel;save();planMalen(i)});if(fokus===i)g.focus({preventScroll:true})});
+  el("circle",{cx:320,cy:74,r:36,fill:"none",stroke:dunkel,"stroke-width":9},svg);el("circle",{cx:320,cy:74,r:36,fill:"none",stroke:"#cfd4dc","stroke-width":5},svg);
+  if(!n)melde(T,"Der Ring ist noch leer. Wähle dein erstes Element.");
+  else if(n<3)melde(T,n===1?"Eine Technik gewählt. Es fehlen noch mindestens zwei.":"Zwei Techniken gewählt. Es fehlt noch mindestens eine.");
+  else melde(T,n+" Techniken: Dein Entwurf erfüllt die Aufgabe. Passen auch Farben und Materialien zusammen?","g");
+  const o=$("arbeitsplan");o.replaceChildren();if(n<3)return;
+  /* Zuerst die Kordelschlaufe, dann die übrigen Elemente, am Schluss zusammensetzen */
+  const R=S.plan.map(p=>p[0]).sort((a,b)=>(b==="paracord")-(a==="paracord"));
+  o.append(html("<h3 style='margin-bottom:10px'>Mein Arbeitsplan</h3>"));const ul=document.createElement("ol");ul.className="plan";
+  ul.innerHTML=R.map((id,i)=>`<li><a class="weiterlink" href="${WERKSTATT}#${id}">${i+1}. ${NAME[id]} · ${dort(id)}</a></li>`).join("")+`<li><button type="button">${R.length+1}. Alles am Ring befestigen</button></li>`;
+  ul.querySelector("button").onclick=()=>oeffne("spezial");o.append(ul);
+}
+
+/* ---------- Übersicht ---------- */
+const KB=TECHNIKEN.map(t=>{const b=document.createElement("button");b.type="button";b.className="kachel kf-"+(t.f==="a"?"a":t.f);b.innerHTML=`<span class="kb">${bild(t.id+"-0","")}</span><span class="kt"><b>${t.n}</b><small>${t.w}</small><small class="ks"></small></span>`;b.onclick=()=>oeffne(t.id);$("kacheln").append(b);return b});
+function uebersicht(){
+  KB.forEach((b,i)=>{const t=TECHNIKEN[i],s=b.querySelector(".ks"),e=erledigt(t);s.textContent=fertig(t)?"Fertig ✓":e?e+" von "+t.s.length+" Schritten":t.s.length+" Schritte";s.className="ks"+(fertig(t)?" g":"")});
+  const f=TECHNIKEN.filter(fertig).length;$("standtext").textContent=f+" von "+TECHNIKEN.length+" Aufgaben fertig"+(f===TECHNIKEN.length?" · Super gemacht!":"");$("balken").style.width=f/TECHNIKEN.length*100+"%";planMalen();
+}
+$("zumplaner").onclick=()=>$("planer").scrollIntoView({block:"start"});$("zupannen").onclick=()=>$("pannencheck").scrollIntoView({block:"start"});
+let sicher=0;
+$("loeschen").onclick=()=>{const b=$("loeschen");if(!sicher){b.textContent="Wirklich löschen?";sicher=setTimeout(()=>{sicher=0;b.textContent="Häkchen löschen"},4000);return}
+  clearTimeout(sicher);sicher=0;b.textContent="Häkchen löschen";S.ck={};save();uebersicht()};
+
+/* ---------- Technikseite ---------- */
+const punkte=(t,A,z)=>A.map((x,i)=>{const id=t.id+"-"+z+(i+1);return `<li><label><input type="checkbox" data-ck="${id}"><span>${x}</span></label></li>`}).join("");
+function technik(t){
+  const o=$("technik"),n=TECHNIKEN.indexOf(t),vor=TECHNIKEN[n-1],nach=TECHNIKEN[n+1];
+  o.innerHTML=`<div class="reihe"><button type="button" data-zu="">← Beide Aufgaben</button></div>
+<header class="hero"><div><div class="eyebrow">Werkstatt · ${t.w}</div><h1>${t.t}</h1><p class="lead">${t.l}</p>
+<div class="reihe" style="margin-top:16px"><a class="chip" style="font-size:15px;padding:8px 14px" href="pdf/werkstatt/${t.pdf}.pdf" download>Dossier als PDF</a></div></div><div class="bild titelbild">${bild(t.id+"-0",t.n)}</div></header>
+${t.vor?`<p class="tip">Das brauchst du zuerst: ${t.vor.map(v=>`<a class="weiterlink" href="${WERKSTATT}#${v}">${NAME[v]}</a>`).join(" ")}</p>`:""}
+<section class="card two"><div><h2>Material</h2><ul class="check">${punkte(t,t.m,"m")}</ul></div><div><h2>Werkzeug</h2><ul class="check">${punkte(t,t.z,"z")}</ul></div></section>
+<div class="teil"><h2>So gehst du vor</h2><span id="tstand" role="status"></span></div>
+${t.s.map((s,i)=>`<section class="step" data-s="${i+1}"><div><label class="kopf"><input type="checkbox" data-ck="${t.id}-s${i+1}"><h3><span class="nr">${i+1}</span>${s[0]}</h3></label><p>${s[1]}</p>${t.id==="spezial"&&!i?`<p><button type="button" data-plan>Zum Anhänger-Planer</button></p>`:""}</div><div class="bild">${bild(t.id+"-"+(i+1),s[2])}</div></section>`).join("")}
+<section class="kontrolle"><h2 style="margin-bottom:6px">Kontrolliere dein Ergebnis</h2><ul class="check">${punkte(t,t.k,"k")}</ul>${t.v?`<p class="tip warn"><b>${t.v}</b></p>`:""}</section>
+<div id="labore" class="ansicht"></div>
+<div class="reihe">${vor?`<button type="button" data-zu="${vor.id}">← ${vor.n}</button>`:""}<button type="button" data-zu="" class="haupt">Übersicht</button>${nach?`<button type="button" data-zu="${nach.id}">${nach.n} →</button>`:""}</div>`;
+  o.querySelector(".teil").style.setProperty("--tf","var(--accent)");
+  const stand=()=>{const e=erledigt(t);$("tstand").textContent=e===t.s.length?"Fertig ✓":e+" von "+t.s.length+" Schritten erledigt";o.querySelectorAll(".step").forEach(s=>s.classList.toggle("fertig",!!S.ck[t.id+"-s"+s.dataset.s]))};
+  o.querySelectorAll("[data-ck]").forEach(c=>{c.checked=!!S.ck[c.dataset.ck];c.onchange=()=>{S.ck[c.dataset.ck]=c.checked;save();stand()}});stand();
+  o.querySelectorAll("[data-zu]").forEach(b=>{b.onclick=()=>oeffne(b.dataset.zu)});
+  const pl=o.querySelector("[data-plan]");if(pl)pl.onclick=()=>{oeffne("");$("planer").scrollIntoView({block:"start"})};
+  const L=$("labore"),lab=f=>{const d=html("","lab");f(d);L.append(d)};
+  if(t.id==="kombi")lab(perlenPlaner);
+  lab(d=>{d.append(html(`<h3><span class="tag">Üben</span> Was kommt zuerst?</h3>`));ordnen(d,t)});
+  lab(d=>{d.append(html(`<h3><span class="tag">Testen</span> Kurz-Frage</h3>`));frage(d,t.q)});
+}
+/* Jede Technik hat eine eigene Adresse, zum Beispiel #takling. So funktioniert auch «Zurück» im Browser. */
+function zeige(rollen){
+  const t=NACH[location.hash.slice(1)];document.body.dataset.f=t?t.f:"a";$("uebersicht").hidden=!!t;$("technik").hidden=!t;
+  if(t)technik(t);else{$("technik").replaceChildren();uebersicht()}
+  if(rollen)$("oben").scrollIntoView({block:"start"});
+}
+let eigen=false;
+function oeffne(id){if(location.hash.slice(1)!==id){eigen=true;location.hash=id}zeige(true)}
+/* Zurück aus der Werkstatt: Arbeitsplan auffrischen */
+addEventListener("pageshow",e=>{if(e.persisted)planMalen()});
+addEventListener("hashchange",()=>{if(eigen){eigen=false;return}zeige(true)});
+
+/* ---------- Pannen-Check ---------- */
+[["Perle passt nicht","Die Perle lässt sich nicht auf den Bindefaden schieben.",["Der Schlüsselring ist zu gross.","Das Loch der Perle ist zu klein für dein Garn.","Die Perle ist zu schwer."],1,"Eine Perle mit grösserem Loch oder dünneres Garn nehmen. Immer zuerst testen."],
+ ["Kein Faden zum Aufhängen","Der Pompon lässt sich nicht befestigen.",["Die Bindefäden sind zu kurz abgeschnitten.","Der Pompon ist zu rund.","Die Quaste ist zu lang."],0,"Die langen Bindefäden stehen lassen. Erst ganz am Schluss überflüssige Enden kürzen."],
+ ["Teile verhaken sich","Der Anhänger hängt schief und nichts bewegt sich frei.",["Es hat zu viele Farben.","Die Fransen sind gleich lang.","Die Teile hängen aneinander statt am gleichen Ring."],2,"Jedes Element mit seiner Aufhängeschlaufe am gleichen Ring befestigen."]
+].forEach(([t,p,o,r,l])=>{
+  const d=document.createElement("div");d.className="panne";const add=(n,x,c)=>{const e=document.createElement(n);e.textContent=x;if(c)e.className=c;d.append(e);return e};
+  add("h3",t);add("p",p);
+  const B=o.map((x,i)=>{const b=add("button",x);b.type="button";b.onclick=()=>{if(i===r){B.forEach(y=>{y.disabled=true});b.className="r";melde(m,"Richtig! Lösung: "+l,"g")}else{b.className="x";b.disabled=true;melde(m,"Das ist nicht die Ursache. Versuche es nochmals.","f")}};return b});
+  const m=add("p","","meldung");m.setAttribute("role","status");$("pannen").append(d);
+});
+zeige(false);
+})();
+</script>
+<script>
+if (window.parent !== window) {
+  const reportHeight = () => {
+    window.parent.postMessage({ projectGuideHeight: document.body.getBoundingClientRect().height }, "*");
+  };
+  new ResizeObserver(reportHeight).observe(document.body);
+}
+</script>
+</body>
+</html>
+

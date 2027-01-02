@@ -27,6 +27,15 @@
 - **Interaktive Anleitung** neu aufgebaut wie bei der Wimpelkette (`projekte/schmetterling.html`, Zeichnungen aus dem Dossier in `projekte/schmetterling/`): 11 Schritte zum Abhaken, Ansicht «Ein Schritt aufs Mal» und Schlusskontrolle.
 - **Fünf Übungen**: Falt-Labor (Schritte 1–4), Ziehharmonika-Labor (Schritt 5), Knick-Labor (Schritt 6), Schmetterling gestalten und Pannen-Check. Häkchen und Farben bleiben nur im Browser.
 
+### Textiles Gestalten · Knoten, Quasten und Pompoms
+- Ersetzt das Projekt «Quasten und Pompoms». Die Adressen heissen neu `projekte/knoten-quasten-pompoms.html` und `projekte/pdf/Knoten_Quasten_Pompoms.pdf` (neun Dossiers, 11 Seiten). Die einzelnen Dossiers liegen in `projekte/pdf/werkstatt/`.
+- **Interaktive Werkstatt** mit Übersicht und neun Techniken (Dossiers 02–10), Zeichnungen in `projekte/knoten-quasten-pompoms/`. Jede Technik hat eine eigene Adresse, zum Beispiel `#takling`, mit Material, Schritten zum Abhaken, Kontrolle, Bilder ordnen und Kurz-Frage.
+- Dazu Wickel-Labor (Gabelpompon, Garnquaste), Loch-Test und Perlen-Planer (Perlenanhänger), Fotos zum Umschalten (Diamantknoten) und Pannen-Check.
+
+### Textiles Gestalten · Anhänger gestalten
+- Neues Projekt mit den Dossiers 11 und 12 (`projekte/anhaenger-gestalten.html`, `projekte/pdf/Anhaenger_gestalten.pdf`, Zeichnungen in `projekte/anhaenger-gestalten/`): **Pompon-Quasten-Anhänger** und **Schlüsselanhänger Spezial**.
+- **Anhänger-Planer**: bis zu fünf Elemente wählen und einfärben. Ab drei Techniken entsteht ein Arbeitsplan mit Links in die Werkstatt. Häkchen und Entwurf bleiben nur im Browser.
+
 ### Projektordner verkleinert
 - Ordner `projekte/archiv/` gelöscht: 9 doppelte Dateien (Originale der Kartenwerkstatt, Academy-Bild, Auftrag «Namensschild») und 3 frühere Word-Pläne. Keine Seite hat darauf verwiesen, im Git-Verlauf sind sie noch vorhanden.
 - 14 grosse PNG-Bilder im **Digital Lab** und in der **Kartenwerkstatt** durch JPG in gleicher Pixelgrösse ersetzt (23,3 auf 7,4 MB), Links angepasst.

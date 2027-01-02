@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knoten, Quasten und Pompoms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Werkstatt mit Übersicht und einer Seite pro Technik. Texte und Zeichnungen stammen aus den Dossiers (pdf/werkstatt/, Bilder im gleichnamigen Ordner).
+   Die Übungen haben immer einen hellen Grund. */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#1a1d24; --muted:#596275; --line:#d5dbe6;
+  --accent:#62738e; --accent-ink:#3d4a66; --accent-tint:#eff2f8;
+  --ok:#25734a; --warn:#a33a24; --on:#ffffff;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14171e; --surface:#1d212b; --fg:#eef1f7; --muted:#a8b1c3; --line:#363d4d;
+  --accent:#97a5bf; --accent-ink:#b9c6de; --accent-tint:#262d3b; --ok:#6fcf9b; --warn:#f0967e; --on:#14171e; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#14171e; --surface:#1d212b; --fg:#eef1f7; --muted:#a8b1c3; --line:#363d4d;
+  --accent:#97a5bf; --accent-ink:#b9c6de; --accent-tint:#262d3b; --ok:#6fcf9b; --warn:#f0967e; --on:#14171e; color-scheme:dark }
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+img{max-width:100%;height:auto}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(30px,5.4vw,44px)} h2{font-size:21px} h3{font-size:18px}
+p,ul,figure{margin:0} b{font-weight:600}
+a{color:var(--accent-ink)}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
+.hero>*{min-width:0}
+.lead{color:var(--muted);margin-top:10px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--muted);background:var(--surface)}
+.card,.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card>h2{margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bild{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;justify-content:center;align-items:center;gap:14px;color:#1a1d24}
+.bild img{display:block;max-height:270px;width:auto;min-width:0;object-fit:contain}
+.bild figure{flex:1 1 0;min-width:0;text-align:center;font-size:13px;font-weight:600;line-height:1.35}
+.bild figure img{margin:0 auto 6px;max-height:200px}
+.legende{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* Häkchen */
+ul.check{list-style:none;padding:0;display:flex;flex-direction:column}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+
+/* Knöpfe */
+button{font:600 15px var(--f-body);border:1px solid var(--accent);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--accent-tint)}
+button.haupt,button[aria-pressed=true]{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Fortschritt */
+.balken{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 14px}
+.balken i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+
+/* Teile A–D */
+.teil{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--tf);padding-bottom:10px;margin-top:12px;scroll-margin-top:12px}
+.teil span:last-child{margin-left:auto;font-size:14px;color:var(--muted);text-align:right}
+.teil h2{font-size:24px}.teil small{font:500 14px var(--f-body);color:var(--muted)}
+
+/* Schritt */
+.step{display:grid;grid-template-columns:1fr 1.05fr;gap:16px 24px;align-items:start;scroll-margin-top:12px}
+.step>div{min-width:0}
+.step.fertig{border-color:var(--ok)}
+.kopf{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin-bottom:10px}
+.kopf input{width:24px;height:24px}
+.kopf .nr{color:var(--accent);margin-right:8px}
+.step p+p,.step p+ul,.step ul+p{margin-top:8px}
+.tip{margin-top:12px;font-size:15px;color:var(--muted);border-left:4px solid var(--accent);padding-left:10px}
+.tip.warn{border-left-color:var(--warn);color:var(--fg)}
+
+/* Labore */
+.lab{grid-column:1/-1;background:var(--accent-tint);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.tag{display:inline-block;background:var(--accent-ink);color:var(--on);font:600 12px var(--f-body);padding:3px 9px;border-radius:4px;margin-right:6px;vertical-align:2px}
+.lab svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;user-select:none;-webkit-user-select:none}
+.lab .meldung+p,.lab p+p{margin:0}
+.meldung{font-weight:500;min-height:3.2em}
+.meldung.g{color:var(--ok);font-weight:600}.meldung.f{color:var(--warn);font-weight:600}
+.feld{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);width:min(320px,100%);height:32px}
+.klick{cursor:pointer}
+.stoffe{display:flex;flex-wrap:wrap;gap:8px}
+.stoffe button{padding:3px;width:48px;height:48px;background:var(--surface)}
+.stoffe button[aria-pressed=true]{outline:3px solid var(--accent-ink);outline-offset:1px}
+.stoffe svg{width:100%;height:100%;border:0;border-radius:5px}
+
+/* Pannen */
+.pannen{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panne{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.panne button{text-align:left;font-weight:500}
+.panne button.r{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:600}.panne button.x{border-color:var(--warn);color:var(--warn);opacity:1}
+
+/* Werkstatt: Übersicht und Technikseiten */
+body[data-f=g]{--accent:#74825e;--accent-ink:#49543a;--accent-tint:#f2f4ec;--line:#d9ddcc}
+body[data-f=b]{--accent:#a0607a;--accent-ink:#7d3c50;--accent-tint:#f7eff2;--line:#e2d3d9}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) body[data-f=g]{--accent:#aab890;--accent-ink:#ccd8b6;--accent-tint:#2b3026;--line:#40463a}
+  :root:not([data-theme="light"]) body[data-f=b]{--accent:#c995a9;--accent-ink:#e5bccb;--accent-tint:#33282e;--line:#463840}
+}
+:root[data-theme="dark"] body[data-f=g]{--accent:#aab890;--accent-ink:#ccd8b6;--accent-tint:#2b3026;--line:#40463a}
+:root[data-theme="dark"] body[data-f=b]{--accent:#c995a9;--accent-ink:#e5bccb;--accent-tint:#33282e;--line:#463840}
+.ansicht{display:flex;flex-direction:column;gap:24px}
+.kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.kachel{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);border-top:6px solid var(--kf);border-radius:10px;background:var(--surface);line-height:1.35}
+.kachel:hover{border-color:var(--kf);background:var(--surface)}
+.kachel .kb{display:flex;justify-content:center;align-items:center;background:#fff;height:170px;padding:12px;width:100%}
+.kachel img{max-height:100%;width:auto;object-fit:contain}
+.kachel .kt{padding:12px 14px;display:block;width:100%}
+.kachel b{display:block;font:700 17px/1.25 var(--f-display)}
+.kachel small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
+.kachel .ks{font-weight:600;color:var(--accent-ink)}.kachel .ks.g{color:var(--ok)}
+.kf-a{--kf:#62738c}.kf-g{--kf:#74825e}.kf-b{--kf:#a0607a}
+.step .bild img{max-height:260px}
+.titelbild img{max-height:230px}
+.kontrolle{background:var(--accent-tint);border-radius:10px;padding:16px 18px}
+.ordnen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.ordnen button{position:relative;padding:8px;background:#fff;height:170px;display:flex;justify-content:center;align-items:center}
+.ordnen img{max-height:100%;width:auto;object-fit:contain}
+.ordnen button:disabled{opacity:1;border:3px solid #25734a}
+.ordnen i{position:absolute;left:6px;top:6px;width:30px;height:30px;border-radius:50%;background:#25734a;color:#fff;display:grid;place-items:center;font:700 16px var(--f-display)}
+.quiz{display:flex;flex-direction:column;gap:8px}
+.quiz button{text-align:left;font-weight:500}
+.quiz button.r{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:600}.quiz button.x{border-color:var(--warn);color:var(--warn);opacity:1}
+.plan{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.plan button{width:100%;text-align:left}
+@media (max-width:640px){.kacheln{grid-template-columns:1fr 1fr}.kachel .kb{height:140px}.kachel .kt{padding:10px}.kachel b{font-size:15px}}
+.reihum{display:flex;flex-direction:row;justify-content:center;align-items:flex-end;gap:16px}
+.titelbild.reihum img{max-height:200px;width:auto;min-width:0;max-width:30%;object-fit:contain}
+.kacheln.zwei{grid-template-columns:1fr 1fr}.kacheln.zwei .kb{height:250px}
+.weiterlink{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent-ink);font-weight:600;text-decoration:none}
+.weiterlink:hover{border-color:var(--accent)}.plan .weiterlink{display:block}
+@media (max-width:760px){
+  .hero,.step,.two,.pannen{grid-template-columns:1fr}
+  .step,.card{padding:16px}.lab{padding:12px}
+  .teil span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:12mm}
+@media print{.lab,.stand{display:none}.step,.card{break-inside:avoid}.teil{break-after:avoid}html{zoom:.8}body{padding:0;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap" id="oben">
+
+<div class="ansicht" id="uebersicht">
+<header class="hero">
+  <div>
+    <div class="eyebrow">Textiles und Technisches Gestalten · Werkstatt</div>
+    <h1>Knoten, Quasten und Pompoms</h1>
+    <p class="lead">Wickeln, abbinden, knüpfen: Lerne neun Techniken kennen. Daraus kannst du später eigene Anhänger gestalten.</p>
+    <div class="meta"><span class="chip">Zyklus 3</span><span class="chip">9 Techniken</span><span class="chip">mit Übungen</span></div>
+  </div>
+  <div class="bild titelbild reihum"><img src="knoten-quasten-pompoms/garnquaste-0.webp" width="204" height="473" alt="Garnquaste"><img src="knoten-quasten-pompoms/diamant-0.webp" width="190" height="488" alt="Diamantknoten"><img src="knoten-quasten-pompoms/pompon-0.webp" width="295" height="476" alt="Gabelpompon"></div>
+</header>
+
+<section class="card stand">
+  <h2>Mein Stand</h2>
+  <p id="standtext" role="status"></p>
+  <div class="balken"><i id="balken"></i></div>
+  <div class="reihe"><button type="button" id="zupannen">Pannen-Check</button><button type="button" id="loeschen">Häkchen löschen</button></div>
+  <p class="legende">Deine Häkchen bleiben nur auf diesem Gerät gespeichert.</p>
+</section>
+
+<section class="card" id="techniken">
+  <h2>Techniken</h2>
+  <div class="reihe" id="filter" role="group" aria-label="Techniken filtern"></div>
+  <div class="kacheln" id="kacheln"></div>
+</section>
+
+<section class="card"><h2>Und jetzt?</h2><p>Mit deinen Quasten, Knoten und Pompons kannst du einen eigenen Anhänger gestalten.</p><div class="reihe" style="margin-top:12px"><a class="weiterlink" href="anhaenger-gestalten.html">Anhänger gestalten →</a></div></section>
+
+<section class="card" id="pannencheck" style="scroll-margin-top:12px">
+  <h2>Pannen-Check</h2>
+  <p style="margin-bottom:14px">Was ist hier schiefgelaufen? Wähle die Ursache. So vermeidest du die häufigsten Fehler.</p>
+  <div class="pannen" id="pannen"></div>
+</section>
+</div>
+
+<div class="ansicht" id="technik" hidden></div>
+
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.append(e);return e};
+const klick=(e,f)=>{e.addEventListener("click",f);e.addEventListener("keydown",v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();f()}})};
+const melde=(e,t,a)=>{e.textContent=t;e.className="meldung"+(a?" "+a:"")};
+const zahl=x=>String(Math.round(x*10)/10).replace(".",",");
+const html=(t,c)=>{const d=document.createElement("div");d.innerHTML=t;if(c)d.className=c;return d};
+const schrift={"font-family":"Inter,sans-serif","font-weight":600,"font-size":15,fill:"#3d4a66"};
+/* Bildgrössen der Zeichnungen im gleichnamigen Ordner */
+const G={"pompon-0":[295,476],"pompon-1":[500,557],"pompon-2":[545,554],"pompon-3":[433,550],"pompon-4":[700,558],"pompon-5":[700,594],"pompon-6":[404,660],"garnquaste-0":[204,473],"garnquaste-1":[367,332],"garnquaste-2":[539,333],"garnquaste-3":[516,337],"garnquaste-4":[436,328],"lederquaste-0":[265,475],"lederquaste-1":[700,266],"lederquaste-2":[611,335],"lederquaste-3":[547,335],"lederquaste-4":[193,331],"kordelquaste-0":[261,473],"kordelquaste-1":[490,333],"kordelquaste-2":[450,332],"kordelquaste-3":[481,331],"kordelquaste-4":[189,328],"paracord-0":[149,489],"paracord-1":[141,341],"paracord-2":[151,341],"paracord-3":[129,337],"paracord-4":[111,334],"diamant-0":[190,488],"diamant-1":[641,334],"diamant-2":[547,335],"diamant-3":[700,328],"diamant-4":[139,336],"achter-0":[144,488],"achter-1":[88,341],"achter-2":[131,341],"achter-3":[131,337],"achter-4":[106,334],"takling-0":[213,478],"takling-1":[162,341],"takling-2":[167,340],"takling-3":[184,335],"takling-4":[156,334],"perlen-0":[139,475],"perlen-1":[700,300],"perlen-2":[125,335],"perlen-3":[91,332],"perlen-4":[104,330],"diamant-foto1":[700,463],"diamant-foto2":[700,463],"diamant-foto3":[700,463],"diamant-foto4":[383,577]};
+const bild=(n,alt)=>`<img src="knoten-quasten-pompoms/${n}.webp" width="${G[n][0]}" height="${G[n][1]}" alt="${alt}">`;
+
+/* ---------- Techniken: Texte aus den Dossiers (pdf/werkstatt/) ----------
+   f = Farbe (a Blau, g Grün, b Bordeaux), g = Gruppe, s = Schritte [Titel, Text, Bildbeschreibung], k = Kontrolle, q = Frage [Frage, Antworten, richtig, Erklärung] */
+const TECHNIKEN=[
+{id:"pompon",n:"Gabelpompon",t:"Gabelpompon herstellen",f:"a",g:"q",w:"Wickeln und Abbinden",pdf:"02_Gabelpompon",
+ l:"Mit einer Gabel und etwas Wolle stellst du einen kleinen, runden Pompon her. Die beiden Bindefäden dienen später zum Aufhängen.",
+ m:["Wolle","Hilfsfaden (mind. 40 cm)"],z:["Gabel mit vier Zinken","Kleine Stoffschere"],
+ s:[["Hilfsfaden einlegen","Schneide mindestens <b>40 cm</b> Garn ab und lege es zur Hälfte zusammen. Führe die Schlaufe <b>zwischen den beiden mittleren Gabelzinken</b> hindurch. Die Schlaufe und beide langen Enden hängen frei.","Der blaue Hilfsfaden liegt zwischen den mittleren Zinken der Gabel"],
+  ["Wolle aufwickeln","Befestige den Anfang der Wolle in der Mitte. Wickle sie mehrmals um <b>alle vier Zinken</b>, bis ein dichtes Wollbündel von mindestens <b>1 cm Höhe</b> entsteht. Schneide den Arbeitsfaden ab.","Ein dichtes Wollbündel ist um alle vier Zinken gewickelt"],
+  ["Wollbündel abbinden","Führe die beiden Enden des Hilfsfadens um die Mitte des Bündels nach vorn und ziehe sie <b>durch die Schlaufe</b>. Ziehe den Hilfsfaden möglichst fest an.","Die Enden des Hilfsfadens gehen durch die Schlaufe"],
+  ["Bündel von der Gabel lösen","Schiebe das Wollbündel vorsichtig von der Gabel. Verknote die beiden langen Fadenenden mit einem <b>festen Doppelknoten</b>. Lass sie zum Aufhängen stehen. Arbeitet bei Bedarf zu zweit.","Das abgebundene Bündel sieht aus wie eine Masche"],
+  ["Schlaufen aufschneiden","Schneide mit der kleinen Stoffschere alle Wollschlaufen auf beiden Seiten auf. Halte die <b>langen Bindefäden</b> zur Seite, damit du sie nicht versehentlich abschneidest.","Eine Schere schneidet die Wollschlaufen auf"],
+  ["Pompon in Form bringen","Rolle den Pompon zwischen den Händen. Trimme überstehende Wollenden mit der Schere, bis er <b>rund und gleichmässig</b> ist.","Runder Pompon mit zwei blauen Bindefäden"]],
+ k:["Der Pompon ist dicht und rund.","Der Bindefaden sitzt fest.","Der Bindefaden ist lang genug zum Aufhängen."],
+ q:["Was darfst du beim Aufschneiden auf keinen Fall abschneiden?",["Die Wollschlaufen auf beiden Seiten","Die langen Bindefäden","Überstehende Wollenden"],1,"An den langen Bindefäden hängst du den Pompon später auf."]},
+{id:"garnquaste",n:"Garnquaste",t:"Garnquaste herstellen",f:"g",g:"q",w:"Wickeln und Abbinden",pdf:"03_Garnquaste",
+ l:"Aus Garn entsteht eine weiche Quaste. Mit einer Kartonschablone bleiben alle Fäden gleich lang.",
+ m:["Wolle oder Baumwollgarn","Fester Karton","Zusätzlicher Bindefaden"],z:["Schere"],
+ s:[["Garn aufwickeln","Schneide einen Karton in der gewünschten <b>Quastenlänge</b> zu. Wickle das Garn längs um den Karton, bis ein dichtes, gleichmässiges Bündel entsteht.","Garn ist längs um einen Karton gewickelt, daneben das Knäuel"],
+  ["Oben abbinden","Schiebe einen zusätzlichen Faden unter die Wicklungen am <b>oberen Kartonrand</b>. Verknote die Enden fest. Lass genügend Faden zum Aufhängen stehen.","Ein grüner Faden bindet die Wicklungen am oberen Kartonrand ab"],
+  ["Untere Schlaufen schneiden","Schneide alle Wickelschlaufen am <b>unteren Kartonrand</b> durch. Entferne den Karton und streiche die Fäden glatt.","Eine Schere schneidet die Schlaufen unten auf, rechts die Fäden ohne Karton"],
+  ["Quastenhals formen","Wickle einen neuen Faden mehrmals knapp <b>unterhalb der oberen Bindung</b> um das Bündel. Verknote ihn fest und schneide die unteren Fransen auf gleiche Länge.","Ein grüner Faden wird um den Quastenhals gewickelt, rechts die fertige Quaste"]],
+ k:["Die Bindungen halten fest.","Die Fransen sind gleich lang.","Die Quaste besitzt eine Aufhängung."],
+ q:["Was bestimmt, wie lang deine Quaste wird?",["Die Länge des Kartons","Die Dicke des Garns","Die Länge des Bindefadens"],0,"Darum schneidest du den Karton zuerst in der gewünschten Quastenlänge zu."]},
+{id:"lederquaste",n:"Lederquaste",t:"Lederquaste herstellen",f:"b",g:"q",w:"Schneiden und Aufrollen",pdf:"04_Lederquaste",
+ l:"Aus einem Stück dünnem Leder oder Kunstleder entsteht eine dekorative Fransenquaste mit Aufhängeschlaufe.",
+ m:["Dünnes Leder oder Kunstleder","Materialverträglicher Klebstoff","Schlüsselring"],z:["Lineal und Markierstift","Geeignete Schere"],
+ s:[["Leder vorbereiten","Schneide ein rechteckiges Stück Leder zu. Markiere an einer langen Kante einen etwa <b>1 cm breiten Rand</b>. Zeichne auf der Rückseite gleichmässige Fransenlinien bis zu diesem Rand.","Lederstück mit gestricheltem Rand und gezeichneten Fransenlinien"],
+  ["Fransen einschneiden","Schneide entlang der Linien bis zur Markierung. Der <b>obere Rand bleibt durchgehend verbunden</b>. Arbeite ruhig und achte auf gleich breite Fransen.","Eine Schere schneidet Fransen bis zum Rand ein"],
+  ["Schlaufe ankleben und rollen","Schneide einen schmalen Lederstreifen zu und falte ihn zur Schlaufe. Klebe beide Enden auf die <b>Innenseite des ungeschnittenen Randes</b>. Rolle den Fransenstreifen von dort eng auf und klebe den Rand fest.","Zwei Hände rollen den Fransenstreifen mit der Schlaufe auf"],
+  ["Quaste fertigstellen","Lass den Klebstoff <b>vollständig trocknen</b>. Führe einen Schlüsselring durch die Lederschlaufe. Richte die Fransen aus und kontrolliere die Klebestelle.","Fertige Lederquaste am Schlüsselring"]],
+ k:["Alle Fransen sind sauber geschnitten.","Die Rolle ist fest.","Die Schlaufe hält sicher."],
+ q:["Wie weit schneidest du die Fransen ein?",["Ganz durch bis zur oberen Kante","Nur bis zur Hälfte","Bis zum markierten Rand"],2,"Der obere Rand bleibt durchgehend verbunden. Ihn rollst du nachher auf."]},
+{id:"kordelquaste",n:"Quaste mit Schlaufe",t:"Quaste mit Schlaufe",f:"a",g:"q",w:"Kordeln und Umwickeln",pdf:"05_Quaste_mit_Schlaufe",
+ l:"Mehrere Kordelstücke werden am Schlüsselring zusammengefasst und mit einem farbigen Quastenhals verziert.",
+ m:["5–6 gleich lange Kordelstücke","Dünnes Wickelgarn","Schlüsselring"],z:["Schere"],
+ s:[["Kordeln vorbereiten","Schneide <b>fünf bis sechs</b> gleich lange Kordelstücke ab. Lege sie bündig nebeneinander, führe sie durch den Schlüsselring und falte sie <b>in der Mitte</b>.","Sechs gleich lange Kordelstücke und ein Schlüsselring"],
+  ["Quastenhals umwickeln","Schiebe alle Kordeln zusammen. Wickle dünnes Garn unmittelbar <b>unter dem Schlüsselring</b> mehrmals fest und dicht um das Bündel.","Die Kordeln hängen am Ring, rechts mit blauem Quastenhals"],
+  ["Wicklung befestigen","Verknote den Anfang und das Ende des Wickelgarns auf der <b>Rückseite</b>. Ziehe den Knoten fest und kürze nur die überschüssigen Wickelfäden.","Der Wickelfaden wird verknotet, rechts kürzt eine Schere"],
+  ["Fransen ausrichten","Streiche die Kordelenden glatt. Schneide sie auf <b>gleiche Länge</b>. Kontrolliere, ob alle Kordeln fest am Ring sitzen und sich die Wicklung nicht verschiebt.","Fertige Quaste am Ring mit gleich langen Fransen"]],
+ k:["Die Kordeln hängen gleichmässig.","Der Wickelhals ist kompakt.","Die Enden sind sauber geschnitten."],
+ q:["Wo verknotest du das Wickelgarn?",["Am Schlüsselring","Auf der Rückseite","Ganz unten bei den Fransen"],1,"Auf der Rückseite sieht man den Knoten nicht."]},
+{id:"paracord",n:"Paracord-Schlaufe",t:"Paracord-Schlaufe",f:"g",g:"k",w:"Zierknoten und Wickeln",pdf:"06_Paracord_Schlaufe",
+ l:"Mit einer kurzen Kordelschlaufe und einer kompakten Wicklung entsteht ein handlicher Schmuckanhänger.",
+ m:["Paracord (ca. 35–50 cm)","Schlüsselring bei Bedarf"],z:["Schere"],
+ s:[["Schlaufen legen","Lege die Kordel zu einer kleinen <b>Hauptschlaufe</b>. Lege das freie Ende zurück nach oben und dann wieder nach unten, sodass parallel zur Kordel ein kurzer <b>Hilfsbogen</b> entsteht.","Kordel mit Hauptschlaufe unten und Hilfsbogen oben"],
+  ["Wicklung beginnen","Führe das freie Ende um die <b>parallel liegenden Kordelstücke</b>. Halte Hauptschlaufe und Hilfsbogen fest, damit sie ihre Form behalten.","Das freie Ende ist einmal um die Kordelstücke gewickelt"],
+  ["Gleichmässig umwickeln","Wickle das freie Ende mehrere Male eng nebeneinander um das Bündel <b>in Richtung des Hilfsbogens</b>. Lasse oben eine kleine Öffnung frei.","Mehrere enge Wicklungen, das Ende geht oben durch den Hilfsbogen"],
+  ["Wicklung sichern","Führe das freie Ende <b>durch den Hilfsbogen</b>. Ziehe die gegenüberliegende Kordel vorsichtig an, bis die Öffnung in die Wicklung rutscht. Kontrolliere den Halt und kürze überstehende Enden erst <b>nach</b> der Kontrolle.","Fertige Wicklung mit kleiner Schlaufe unten"]],
+ k:["Die kurze Schmuckschlaufe ist kompakt.","Die Wicklung ist kompakt."],
+ v:"Nur für dekorative Anhänger, nicht für tragende oder sicherheitsrelevante Anwendungen.",
+ q:["Wann kürzt du die überstehenden Enden?",["Bevor du mit Wickeln beginnst","Sobald das Ende im Hilfsbogen steckt","Erst nachdem du den Halt kontrolliert hast"],2,"Ist das Ende zu früh gekürzt, kannst du nichts mehr nachziehen."]},
+{id:"diamant",n:"Diamantknoten",t:"Diamantknoten knüpfen",f:"b",g:"k",w:"Zierknoten",pdf:"07_Diamantknoten",
+ l:"Der Diamantknoten bildet einen kompakten, dekorativen Abschluss. Übe den Fadenverlauf zuerst mit zwei gut unterscheidbaren Kordelenden.",
+ m:["Paracord oder Baumwollkordel","Zwei gut unterscheidbare Fadenenden","Schlüsselring bei Bedarf"],z:["Schere"],
+ s:[["Trossenstek vorbereiten","Lege die Kordel zu einer Schlaufe mit zwei freien Enden. Forme mit beiden Enden den <b>lockeren Trossenstek</b> wie in der Zeichnung. Achte bei jeder Kreuzung auf <b>oben und unten</b>.","Lockerer Trossenstek aus zwei Kordelenden"],
+  ["Enden aussen herumführen","Führe nacheinander beide freien Enden um die <b>Aussenseite der Hauptschlaufe</b> herum. Ziehe noch nichts fest, damit die Mitte gut sichtbar bleibt.","Beide Enden laufen aussen um den Knoten herum"],
+  ["Durch die Mitte stecken","Führe jedes freie Ende <b>von unten</b> durch die zentrale Öffnung des Trossensteks. Beide Enden zeigen nach oben, weg von der Schlaufe.","Ein Pfeil zeigt von unten durch die Mitte des Knotens"],
+  ["Knoten festziehen","Ziehe die Kordelstränge <b>abwechselnd und schrittweise</b> an. Ordne die Windungen, bis der Diamantknoten gleichmässig und kompakt ist. Lass ausreichend lange Enden stehen.","Fertiger, festgezogener Diamantknoten"]],
+ foto:["Trossenstek","Rundrum","Von unten durch die Mitte","Fertig"],
+ k:["Alle Stränge liegen geordnet.","Der Knoten ist symmetrisch."],v:"Der Diamantknoten dient hier ausschliesslich als Zierknoten.",
+ q:["Wie steckst du die Enden durch die Mitte?",["Von unten nach oben","Von oben nach unten","Ein Ende von oben, eines von unten"],0,"Am Schluss zeigen beide Enden nach oben, weg von der Schlaufe."]},
+{id:"achter",n:"Achterknoten",t:"Achterknoten stecken",f:"a",g:"k",w:"Zierknoten",pdf:"08_Achterknoten",
+ l:"Mit einem nachgesteckten Achterknoten befestigst du eine kleine Kordelschlaufe dekorativ an einem Schlüsselring.",
+ m:["Paracord oder dickere Kordel","Schlüsselring"],z:["Schere"],
+ s:[["Lockere Acht legen","Forme mit dem freien Kordelende eine Schlaufe. Führe es um den stehenden Strang herum und anschliessend durch die erste Schlaufe. Ziehe die Acht <b>noch nicht fest</b>.","Lockerer Achterknoten in einer Kordel"],
+  ["Schlüsselring einfädeln","Führe das freie Ende <b>durch den Schlüsselring</b> und zurück in Richtung des lockeren Achterknotens.","Das Ende geht durch den Ring und zurück zum Knoten"],
+  ["Acht nachstecken","Fahre mit dem freien Ende genau den ursprünglichen Verlauf der Acht <b>in Gegenrichtung</b> nach. Beide Kordelstränge sollen nebeneinander und ohne zusätzliche Kreuzung liegen.","Das freie Ende folgt dem Verlauf der Acht"],
+  ["Knoten ordnen","Ziehe alle Kordelstränge <b>nach und nach</b> an. Kontrolliere den doppelten Achterknoten und die Schlaufe am Ring. Lass ein deutlich überstehendes freies Ende stehen.","Fertiger doppelter Achterknoten am Ring"]],
+ k:["Die Stränge liegen parallel.","Ein freies Ende steht deutlich über."],v:"Diese Anleitung dient nur für einen Schmuckanhänger, nicht zum Klettern oder zur Sicherung.",
+ q:["Wie liegen die beiden Stränge beim Nachstecken?",["Sie kreuzen sich möglichst oft","Nebeneinander, ohne zusätzliche Kreuzung","Der zweite Strang ist um den ersten gewickelt"],1,"Folge mit dem freien Ende genau dem Verlauf der ersten Acht."]},
+{id:"takling",n:"Takling",t:"Takling anbringen",f:"g",g:"k",w:"Seilenden umwickeln",pdf:"09_Takling",
+ l:"Ein Takling ist eine dichte Wicklung aus dünnerem Garn. Er fasst Kordelenden zusammen und kann einen dekorativen Akzent setzen.",
+ m:["Dickere Kordel oder Seil","Dünnes, reissfestes Wickelgarn","Klebeband bei Bedarf"],z:["Schere"],
+ s:[["Hilfsschlaufe legen","Lege das Wickelgarn <b>U-förmig</b> längs an die Kordel. Der kurze Faden zeigt nach unten, die Hilfsschlaufe nach oben. Halte beides gut fest.","Grünes Garn liegt als Schlaufe längs am Seil"],
+  ["Wicklungen beginnen","Wickle das lange Ende des Garns um die Kordel und über <b>beide Schenkel</b> der Hilfsschlaufe. Beginne am unteren Ende und arbeite gleichmässig <b>nach oben</b>.","Die erste Wicklung liegt über beiden Schenkeln der Schlaufe"],
+  ["Wicklung abschliessen","Lege die Wicklungen dicht nebeneinander. Sobald der Takling die gewünschte Länge hat, führe das lange Fadenende <b>durch die noch sichtbare Hilfsschlaufe</b>.","Dichte Wicklung, das lange Ende steckt oben in der Hilfsschlaufe"],
+  ["Fadenenden einziehen","Ziehe vorsichtig am <b>kurzen Fadenende</b>, bis die Hilfsschlaufe samt langem Fadenende unter der Wicklung verschwindet. Schneide die überstehenden dünnen Fadenenden ab.","Fertiger Takling ohne sichtbare Fadenenden"]],
+ k:["Die Wicklung ist dicht und gleichmässig.","Beide Garnenden sind unter dem Takling gesichert."],
+ q:["An welchem Faden ziehst du am Schluss?",["Am kurzen Fadenende","Am langen Fadenende","An der Kordel"],0,"So verschwindet die Hilfsschlaufe samt langem Fadenende unter der Wicklung."]},
+{id:"perlen",n:"Perlenanhänger",t:"Perlenanhänger gestalten",f:"b",g:"k",w:"Auffädeln und Knoten",pdf:"10_Perlenanhaenger",
+ l:"Gestalte einen kleinen Anhänger aus einer ausgewählten Perlenfolge. Die Kordel und die Perlenlöcher müssen zueinander passen.",
+ m:["Perlen mit ausreichend grossen Löchern","Dünne reissfeste Kordel","Schlüsselring"],z:["Schere"],
+ s:[["Perlenfolge planen","Wähle passende Perlen aus und lege sie in der gewünschten Reihenfolge auf den Tisch. Prüfe, ob <b>zwei Kordelstränge</b> durch die Löcher passen.","Sechs Perlen, eine doppelt gelegte Kordel und ein Schlüsselring"],
+  ["Kordel am Ring befestigen","Lege die Kordel <b>mittig</b> zusammen. Führe die Schlaufe durch den Schlüsselring und ziehe beide freien Enden durch die Schlaufe. Ziehe die Befestigung fest.","Die Kordel ist mit einer Schlaufe am Ring befestigt"],
+  ["Perlen auffädeln","Führe <b>beide Kordelenden gemeinsam</b> durch die Löcher. Fädle die Perlen in deiner geplanten Reihenfolge auf.","Fünf Perlen sind auf beide Kordelstränge aufgefädelt"],
+  ["Enden verknoten","Verknote die beiden Kordelenden unter der letzten Perle <b>fest</b>. Prüfe, dass der Knoten nicht durch das Perlenloch rutschen kann. Kürze die Enden mit etwas Abstand zum Knoten.","Unter der letzten Perle sitzt ein Knoten"]],
+ k:["Die Perlenfolge entspricht deinem Entwurf.","Der Abschlussknoten hält.","Alle Perlen sind gesichert."],
+ q:["Was prüfst du, bevor du die Perlen auffädelst?",["Ob alle Perlen gleich gross sind","Ob zwei Kordelstränge durch die Löcher passen","Ob die Kordel länger als 40 cm ist"],1,"Du führst beide Kordelenden gemeinsam durch jede Perle."]}
+];
+const NACH=Object.fromEntries(TECHNIKEN.map(t=>[t.id,t]));
+
+/* ---------- Gespeicherter Stand ---------- */
+const KEY="werkstatt_v1",FARBEN=[["Naturweiss","#f4efe4"],["Gelb","#f2c94c"],["Orange","#e88b45"],["Rot","#cf4a4a"],["Rosa","#eaa6bb"],["Violett","#8c7bb8"],["Blau","#4f79b8"],["Türkis","#4bb0b0"],["Grün","#6a9c62"],["Braun","#9a6b45"],["Schwarz","#3b3b42"]];
+let S={ck:{},perlen:[[1,6],[0,1],[2,3],[0,1],[1,6]]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ck&&Array.isArray(s.perlen))S=s}catch(e){}
+const farbe=i=>FARBEN[i]?i:0;
+S.perlen=S.perlen.filter(p=>Array.isArray(p)&&[0,1,2].includes(p[0])).slice(0,9).map(([a,b])=>[a,farbe(b)]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const erledigt=t=>t.s.filter((_,i)=>S.ck[t.id+"-s"+(i+1)]).length,fertig=t=>erledigt(t)===t.s.length;
+
+/* Farbknöpfe */
+function farbknoepfe(ort,start,wenn){
+  const B=FARBEN.map(([n,f],i)=>{const b=document.createElement("button");b.type="button";b.title=n;b.setAttribute("aria-label",n);const s=el("svg",{viewBox:"0 0 40 40","aria-hidden":"true"},b);el("rect",{width:40,height:40,fill:f},s);b.onclick=()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));wenn(i)};b.setAttribute("aria-pressed",i===start);ort.append(b);return b});
+}
+/* Zwei Bildschirmübungen sehen auf jeder Technikseite gleich aus: Bilder ordnen und Kurz-Frage */
+function frage(ort,[f,A,r,e]){
+  const d=html("","quiz"),p=document.createElement("p"),m=document.createElement("p");p.innerHTML="<b>"+f+"</b>";m.className="meldung";m.setAttribute("role","status");
+  const B=A.map((a,i)=>{const b=document.createElement("button");b.type="button";b.textContent=a;b.onclick=()=>{if(i===r){B.forEach(x=>{x.disabled=true});b.className="r";melde(m,"Richtig! "+e,"g")}else{b.className="x";b.disabled=true;melde(m,"Das stimmt nicht. Versuche es nochmals.","f")}};return b});
+  d.append(p,...B,m);ort.append(d);
+}
+function ordnen(ort,t){
+  const n=t.s.length,d=html("","ordnen"),m=document.createElement("p"),neu=document.createElement("button"),r=html("","reihe");m.setAttribute("role","status");neu.type="button";neu.textContent="Neu mischen";r.append(neu);
+  const los=()=>{
+    let F,dran=0;do{F=t.s.map((_,i)=>i);for(let i=n-1;i;i--){const j=Math.floor(Math.random()*(i+1));[F[i],F[j]]=[F[j],F[i]]}}while(F.every((x,i)=>x===i));
+    d.replaceChildren(...F.map((x,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=bild(t.id+"-"+(x+1),"Bild "+(i+1)+": "+t.s[x][2]);
+      b.onclick=()=>{if(x!==dran)return melde(m,"Dieses Bild kommt noch nicht. Was passiert vorher?","f");dran++;b.disabled=true;const z=document.createElement("i");z.textContent=dran;b.append(z);
+        melde(m,dran===n?"Super, die Reihenfolge stimmt!":"Richtig: «"+t.s[x][0]+"». Was kommt danach?","g")};return b}));
+    melde(m,"Tippe zuerst auf das Bild von Schritt 1.")};
+  neu.onclick=los;ort.append(d,m,r);los();
+}
+
+/* ---------- Wickel-Labor für Pompon und Garnquaste ---------- */
+function wickelLabor(ort,t){
+  const P=t.id==="pompon",[von,bis]=P?[40,70]:[25,45];let fest=false;
+  ort.append(html(`<h3><span class="tag">Ausprobieren</span> Wickel-Labor</h3><p>Wie oft musst du wickeln? Und was passiert, wenn du nicht fest abbindest?</p>`));
+  const svg=el("svg",{viewBox:"0 0 640 250",role:"img","aria-label":"Vorschau: "+t.n},ort);
+  const u=html(`<label class="feld"><span>Wicklungen: <b></b></span><input type="range" min="10" max="80" step="5" value="15"></label><div class="reihe" role="group" aria-label="Bindefaden"><span>Bindefaden:</span><button type="button">locker</button><button type="button">fest</button></div><p role="status"></p>`);ort.append(u);
+  const [lo,fe]=u.querySelectorAll("button"),inp=u.querySelector("input"),m=u.querySelector("p");u.style="display:flex;flex-direction:column;gap:12px";
+  const male=()=>{
+    const n=+inp.value,z=i=>{const x=Math.sin(i*127.1+3)*43758.5;return x-Math.floor(x)};svg.replaceChildren();u.querySelector("b").textContent=n;lo.setAttribute("aria-pressed",!fest);fe.setAttribute("aria-pressed",fest);
+    const faden=(d,f,rand=6)=>{el("path",{d,stroke:"#2a2d36","stroke-width":rand,fill:"none","stroke-linecap":"round"},svg);el("path",{d,stroke:f,"stroke-width":3.8,fill:"none","stroke-linecap":"round"},svg)};
+    if(P){
+      faden("M320 130C312 80 318 50 308 12","#7f90ae");faden("M320 130C328 80 322 50 334 12","#7f90ae");
+      for(let i=0;i<n*2;i++){const a=i*2.39996+(fest?0:z(i)),r=fest?66-Math.max(0,i/n-.9)*46:(54+z(i+900)*50)*(.55+.45*Math.sqrt(z(i+300)));const w=fest?0:z(i+500)*34;faden(`M${320+Math.cos(a)*r*(fest?.04:.25)} ${145+Math.sin(a)*r*(fest?.04:.25)+w}L${320+Math.cos(a)*r} ${145+Math.sin(a)*r+w}`,i%3?"#f6f1e6":"#e2dac8")}
+    }else{
+      faden("M320 62C300 30 306 12 320 12C334 12 340 30 320 62","#9db583");const b=8+n*.55;
+      for(let i=0;i<n;i++){const q=(i/(n-1)-.5)*2,o=fest?1:1.5;faden(`M320 58C${320+q*b*1.5} 64 ${320+q*b*1.3} 84 ${320+q*b*(fest?.7:1.5)} 100C${320+q*b*o} 140 ${320+q*b*2*o} 190 ${320+q*b*2.1*o+(fest?0:(z(i)-.5)*30)} ${232-(fest?0:z(i+40)*40)}`,i%3?"#f6f1e6":"#e2dac8",n>25?4.5:5.4)}
+      if(fest)[0,1,2,3].forEach(i=>faden(`M${320-b*.75} ${94+i*5}H${320+b*.75}`,"#9db583"));else faden(`M${320-b*1.5} 104Q320 122 ${320+b*1.5} 100`,"#9db583");
+    }
+    if(!fest)melde(m,P?"Der Bindefaden ist locker: Der Pompon fällt auseinander. Ziehe ihn so fest wie möglich an!":"Die Bindung ist locker: Die Fäden rutschen heraus. Ziehe sie fest an!","f");
+    else if(n<von)melde(m,(P?"Der Pompon":"Die Quaste")+" ist noch zu dünn. Wickle öfter.","f");
+    else if(n<=bis)melde(m,P?"Dicht und rund: So wird der Pompon schön. Je nach Wolle brauchst du mehr oder weniger Wicklungen.":"Schön dicht! Je nach Garn brauchst du mehr oder weniger Wicklungen.","g");
+    else melde(m,"Sehr dick! Das geht, aber das Abbinden und Schneiden wird schwieriger.");
+  };
+  lo.onclick=()=>{fest=false;male()};fe.onclick=()=>{fest=true;male()};inp.oninput=male;male();
+}
+
+/* ---------- Perlen-Planer ---------- */
+const perle=(g,x,y,r,f)=>{el("circle",{cx:x,cy:y,r,fill:f,stroke:"#1f2532","stroke-width":1.8},g);el("circle",{cx:x-r*.32,cy:y-r*.35,r:r*.24,fill:"#fff","fill-opacity":.65},g)};
+const PR=[10,15,20];
+function perlenPlaner(ort){
+  let gr=1,fa=3;
+  ort.append(html(`<h3><span class="tag">Planen</span> Perlen-Planer</h3><p>Stelle deine Perlenfolge zusammen. Tippe auf eine Perle in der Zeichnung, um sie wieder zu entfernen.</p>`));
+  const groesse=html("","reihe"),fb=html("","stoffe"),kn=html("","reihe");
+  const GB=["klein","mittel","gross"].map((n,i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",i===gr);b.onclick=()=>{gr=i;GB.forEach((x,j)=>x.setAttribute("aria-pressed",j===i))};groesse.append(b);return b});
+  farbknoepfe(fb,fa,i=>{fa=i});
+  const plus=document.createElement("button");plus.type="button";plus.className="haupt";plus.textContent="Perle auffädeln";const weg=document.createElement("button");weg.type="button";weg.textContent="Alle entfernen";kn.append(plus,weg);
+  const svg=el("svg",{viewBox:"0 0 640 130",role:"group","aria-label":"Deine Perlenfolge, vom Ring nach rechts"});ort.append(groesse,fb,kn,svg);
+  const m=document.createElement("p");m.className="legende";m.setAttribute("role","status");ort.append(m);
+  const male=()=>{
+    svg.replaceChildren();let x=92;const l=S.perlen.reduce((s,p)=>s+PR[p[0]]*2+1,0);
+    [60,70].forEach(y=>el("path",{d:`M62 65L92 ${y}H${x+l+14}L${x+l+74} ${y===60?50:80}`,stroke:"#8b6a55","stroke-width":4,fill:"none"},svg));
+    el("circle",{cx:38,cy:65,r:25,fill:"none",stroke:"#1f2532","stroke-width":8},svg);el("circle",{cx:38,cy:65,r:25,fill:"none",stroke:"#cfd4dc","stroke-width":4.5},svg);
+    S.perlen.forEach(([g,f],i)=>{x+=PR[g];const b=el("g",{class:"klick",tabindex:0,role:"button","aria-label":`Perle ${i+1}: ${["klein","mittel","gross"][g]}, ${FARBEN[f][0]}, entfernen`},svg);perle(b,x,65,PR[g],FARBEN[f][1]);klick(b,()=>{S.perlen.splice(i,1);save();male()});x+=PR[g]+1});
+    if(S.perlen.length)el("ellipse",{cx:x+8,cy:65,rx:9,ry:11,fill:"#8b6a55",stroke:"#1f2532","stroke-width":1.8},svg);
+    plus.disabled=S.perlen.length>=9;weg.disabled=!S.perlen.length;m.textContent=S.perlen.length?S.perlen.length+(S.perlen.length===1?" Perle":" Perlen")+" auf der Kordel. Am Schluss kommt der Knoten.":"Noch keine Perle aufgefädelt.";
+  };
+  plus.onclick=()=>{S.perlen.push([gr,fa]);save();male()};weg.onclick=()=>{S.perlen=[];save();male()};male();
+}
+function lochTest(ort){
+  ort.append(html(`<h3><span class="tag">Ausprobieren</span> Loch-Test</h3><p>Passen <b>zwei</b> Kordelstränge durch das Perlenloch?</p>`));
+  const svg=el("svg",{viewBox:"0 0 640 190",role:"img","aria-label":"Perle von vorne mit Loch und zwei Kordelsträngen"},ort);
+  const u=html(`<label class="feld"><span>Dicke der Kordel: <b></b></span><input type="range" min="1" max="4" step="0.5" value="2"></label><label class="feld"><span>Loch in der Perle: <b></b></span><input type="range" min="2" max="10" step="0.5" value="3"></label><p role="status"></p>`);u.style="display:flex;flex-direction:column;gap:12px";ort.append(u);
+  const [k,l]=u.querySelectorAll("input"),[bk,bl]=u.querySelectorAll("b"),m=u.querySelector("p"),E=8.5;
+  const male=()=>{const d=k.valueAsNumber,D=l.valueAsNumber,ok=D>=2*d;bk.textContent=zahl(d)+" mm";bl.textContent=zahl(D)+" mm";svg.replaceChildren();
+    el("circle",{cx:320,cy:95,r:86,fill:"#e9c98f",stroke:"#1f2532","stroke-width":2.5},svg);el("circle",{cx:320,cy:95,r:D*E,fill:"#4a3a26",stroke:"#1f2532","stroke-width":2},svg);
+    [-1,1].forEach(s=>el("circle",{cx:320+s*d*E,cy:95,r:d*E,fill:ok?"#8fc3a5":"#e59a8c","fill-opacity":.92,stroke:"#1f2532","stroke-width":2},svg));
+    if(!ok)melde(m,"Zu eng: Zwei Stränge brauchen mindestens "+zahl(2*d)+" mm. Nimm dünnere Kordel oder Perlen mit grösserem Loch.","f");
+    else if(D>=3.5*d)melde(m,"Die Stränge passen gut durch. Aber Achtung: Das Loch ist gross. Mache einen dicken Knoten, damit die Perle nicht rutscht.");
+    else melde(m,"Passt! Beide Kordelstränge gehen durch das Loch.","g")};
+  k.oninput=l.oninput=male;male();
+}
+
+/* ---------- Übersicht ---------- */
+const GR=[["","Alle"],["q","Quasten und Pompons"],["k","Knoten und Kordeln"]];let filter="";
+const FB=GR.map(([k,n])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{filter=k;uebersicht()};$("filter").append(b);return b});
+const KB=TECHNIKEN.map(t=>{const b=document.createElement("button");b.type="button";b.className="kachel kf-"+(t.f==="a"?"a":t.f);b.innerHTML=`<span class="kb">${bild(t.id+"-0","")}</span><span class="kt"><b>${t.n}</b><small>${t.w}</small><small class="ks"></small></span>`;b.onclick=()=>oeffne(t.id);$("kacheln").append(b);return b});
+function uebersicht(){
+  FB.forEach((b,i)=>b.setAttribute("aria-pressed",GR[i][0]===filter));
+  KB.forEach((b,i)=>{const t=TECHNIKEN[i],s=b.querySelector(".ks"),e=erledigt(t);b.hidden=!!filter&&t.g!==filter;s.textContent=fertig(t)?"Fertig ✓":e?e+" von "+t.s.length+" Schritten":t.s.length+" Schritte";s.className="ks"+(fertig(t)?" g":"")});
+  const f=TECHNIKEN.filter(fertig).length;$("standtext").textContent=f+" von "+TECHNIKEN.length+" Anleitungen fertig"+(f===TECHNIKEN.length?" · Du hast alles ausprobiert!":"");$("balken").style.width=f/TECHNIKEN.length*100+"%";
+}
+$("zupannen").onclick=()=>$("pannencheck").scrollIntoView({block:"start"});
+let sicher=0;
+$("loeschen").onclick=()=>{const b=$("loeschen");if(!sicher){b.textContent="Wirklich löschen?";sicher=setTimeout(()=>{sicher=0;b.textContent="Häkchen löschen"},4000);return}
+  clearTimeout(sicher);sicher=0;b.textContent="Häkchen löschen";S.ck={};save();uebersicht()};
+
+/* ---------- Technikseite ---------- */
+const punkte=(t,A,z)=>A.map((x,i)=>{const id=t.id+"-"+z+(i+1);return `<li><label><input type="checkbox" data-ck="${id}"><span>${x}</span></label></li>`}).join("");
+function technik(t){
+  const o=$("technik"),n=TECHNIKEN.indexOf(t),vor=TECHNIKEN[n-1],nach=TECHNIKEN[n+1];
+  o.innerHTML=`<div class="reihe"><button type="button" data-zu="">← Alle Techniken</button></div>
+<header class="hero"><div><div class="eyebrow">Werkstatt · ${t.w}</div><h1>${t.t}</h1><p class="lead">${t.l}</p>
+<div class="reihe" style="margin-top:16px"><a class="chip" style="font-size:15px;padding:8px 14px" href="pdf/werkstatt/${t.pdf}.pdf" download>Dossier als PDF</a></div></div><div class="bild titelbild">${bild(t.id+"-0",t.n)}</div></header>
+<section class="card two"><div><h2>Material</h2><ul class="check">${punkte(t,t.m,"m")}</ul></div><div><h2>Werkzeug</h2><ul class="check">${punkte(t,t.z,"z")}</ul></div></section>
+<div class="teil"><h2>So gehst du vor</h2><span id="tstand" role="status"></span></div>
+${t.s.map((s,i)=>`<section class="step" data-s="${i+1}"><div><label class="kopf"><input type="checkbox" data-ck="${t.id}-s${i+1}"><h3><span class="nr">${i+1}</span>${s[0]}</h3></label><p>${s[1]}</p>${t.foto?`<p><button type="button" data-foto="${i+1}" aria-pressed="false">Foto zeigen</button></p>`:""}</div><div class="bild">${bild(t.id+"-"+(i+1),s[2])}</div></section>`).join("")}
+<section class="kontrolle"><h2 style="margin-bottom:6px">Kontrolliere dein Ergebnis</h2><ul class="check">${punkte(t,t.k,"k")}</ul>${t.v?`<p class="tip warn"><b>${t.v}</b></p>`:""}</section>
+<div id="labore" class="ansicht"></div>
+<div class="reihe">${vor?`<button type="button" data-zu="${vor.id}">← ${vor.n}</button>`:""}<button type="button" data-zu="" class="haupt">Alle Techniken</button>${nach?`<button type="button" data-zu="${nach.id}">${nach.n} →</button>`:""}</div>`;
+  o.querySelector(".teil").style.setProperty("--tf","var(--accent)");
+  const stand=()=>{const e=erledigt(t);$("tstand").textContent=e===t.s.length?"Fertig ✓":e+" von "+t.s.length+" Schritten erledigt";o.querySelectorAll(".step").forEach(s=>s.classList.toggle("fertig",!!S.ck[t.id+"-s"+s.dataset.s]))};
+  o.querySelectorAll("[data-ck]").forEach(c=>{c.checked=!!S.ck[c.dataset.ck];c.onchange=()=>{S.ck[c.dataset.ck]=c.checked;save();stand()}});stand();
+  o.querySelectorAll("[data-zu]").forEach(b=>{b.onclick=()=>oeffne(b.dataset.zu)});
+  o.querySelectorAll("[data-foto]").forEach(b=>{b.onclick=()=>{const i=+b.dataset.foto,an=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",an);b.textContent=an?"Zeichnung zeigen":"Foto zeigen";b.closest(".step").querySelector(".bild").innerHTML=an?bild("diamant-foto"+i,"Foto: "+t.foto[i-1]):bild(t.id+"-"+i,t.s[i-1][2])}});
+  const L=$("labore"),lab=f=>{const d=html("","lab");f(d);L.append(d)};
+  if(t.id==="pompon"||t.id==="garnquaste")lab(d=>wickelLabor(d,t));
+  if(t.id==="perlen"){lab(lochTest);lab(perlenPlaner)}
+  lab(d=>{d.append(html(`<h3><span class="tag">Üben</span> Was kommt zuerst?</h3>`));ordnen(d,t)});
+  lab(d=>{d.append(html(`<h3><span class="tag">Testen</span> Kurz-Frage</h3>`));frage(d,t.q)});
+}
+/* Jede Technik hat eine eigene Adresse, zum Beispiel #takling. So funktioniert auch «Zurück» im Browser. */
+function zeige(rollen){
+  const t=NACH[location.hash.slice(1)];document.body.dataset.f=t?t.f:"a";$("uebersicht").hidden=!!t;$("technik").hidden=!t;
+  if(t)technik(t);else{$("technik").replaceChildren();uebersicht()}
+  if(rollen)$("oben").scrollIntoView({block:"start"});
+}
+let eigen=false;
+function oeffne(id){if(location.hash.slice(1)!==id){eigen=true;location.hash=id}zeige(true)}
+addEventListener("hashchange",()=>{if(eigen){eigen=false;return}zeige(true)});
+
+/* ---------- Pannen-Check ---------- */
+[["Pompon fällt auseinander","Nach dem Aufschneiden lösen sich die Wollfäden.",["Die Gabel hat zu viele Zinken.","Der Bindefaden ist zu locker.","Die Wolle hat verschiedene Farben."],1,"So fest wie möglich anziehen und doppelt knoten. Reissfesten Faden verwenden."],
+ ["Quaste zu dünn","Sie wirkt neben dem Pompon mager.",["Du hast zu wenig oft gewickelt.","Der Karton ist zu dick.","Die Fransen sind gleich lang."],0,"Mehr Wicklungen machen oder dickere Wolle nehmen."],
+ ["Perlen rutschen","Die unterste Perle fällt von der Kordel.",["Die Perlen sind zu bunt.","Der Schlüsselring ist zu klein.","Das Loch ist grösser als der Knoten."],2,"Unter der Perle einen dicken Knoten machen oder die Fäden doppelt nehmen."],
+ ["Takling löst sich","Die Wicklung geht wieder auf.",["Das lange Fadenende war nicht durch die Hilfsschlaufe geführt.","Die Wicklungen liegen dicht nebeneinander.","Die Kordel ist zu dick."],0,"Das lange Ende durch die Hilfsschlaufe führen und am kurzen Ende ziehen, bis beides unter der Wicklung liegt."]
+].forEach(([t,p,o,r,l])=>{
+  const d=document.createElement("div");d.className="panne";const add=(n,x,c)=>{const e=document.createElement(n);e.textContent=x;if(c)e.className=c;d.append(e);return e};
+  add("h3",t);add("p",p);
+  const B=o.map((x,i)=>{const b=add("button",x);b.type="button";b.onclick=()=>{if(i===r){B.forEach(y=>{y.disabled=true});b.className="r";melde(m,"Richtig! Lösung: "+l,"g")}else{b.className="x";b.disabled=true;melde(m,"Das ist nicht die Ursache. Versuche es nochmals.","f")}};return b});
+  const m=add("p","","meldung");m.setAttribute("role","status");$("pannen").append(d);
+});
+zeige(false);
+})();
+</script>
+<script>
+if (window.parent !== window) {
+  const reportHeight = () => {
+    window.parent.postMessage({ projectGuideHeight: document.body.getBoundingClientRect().height }, "*");
+  };
+  new ResizeObserver(reportHeight).observe(document.body);
+}
+</script>
+</body>
+</html>
+
