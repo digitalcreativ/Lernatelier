@@ -22,6 +22,11 @@
 - **Interaktive Anleitung** neu aufgebaut (`projekte/wimpelkette.html`, Zeichnungen aus dem Dossier in `projekte/wimpelkette/`): 12 Schritte zum Abhaken, Ansicht «Ein Schritt aufs Mal», Zähler für fertige Wimpel und Links zur Hilfe an der B 455.
 - **Fünf Labore**: Stoff sparen (Schritt 2), Naht-Labor (Schritt 6), Ecken-Labor (Schritt 7), Ketten-Planer mit Schrägband-Rechner (Schritt 11) und Pannen-Check. Häkchen und Kette bleiben nur im Browser.
 
+### Textiles Gestalten · Schmetterling falten
+- Neues **Dossier (4 Seiten A4)** als `projekte/pdf/Schmetterling_falten.pdf` eingesetzt, der Knopf heisst neu **«Dossier als PDF»**. Das PDF wird nicht mehr aus der Webseite erzeugt.
+- **Interaktive Anleitung** neu aufgebaut wie bei der Wimpelkette (`projekte/schmetterling.html`, Zeichnungen aus dem Dossier in `projekte/schmetterling/`): 11 Schritte zum Abhaken, Ansicht «Ein Schritt aufs Mal» und Schlusskontrolle.
+- **Fünf Übungen**: Falt-Labor (Schritte 1–4), Ziehharmonika-Labor (Schritt 5), Knick-Labor (Schritt 6), Schmetterling gestalten und Pannen-Check. Häkchen und Farben bleiben nur im Browser.
+
 ### Projektordner verkleinert
 - Ordner `projekte/archiv/` gelöscht: 9 doppelte Dateien (Originale der Kartenwerkstatt, Academy-Bild, Auftrag «Namensschild») und 3 frühere Word-Pläne. Keine Seite hat darauf verwiesen, im Git-Verlauf sind sie noch vorhanden.
 - 14 grosse PNG-Bilder im **Digital Lab** und in der **Kartenwerkstatt** durch JPG in gleicher Pixelgrösse ersetzt (23,3 auf 7,4 MB), Links angepasst.

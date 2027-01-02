@@ -3,499 +3,475 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>*,*::before,*::after{box-sizing:border-box} body{margin:0} img{max-width:100%}</style>
 <title>Schmetterling falten</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-/* Layout: eine Spalte, Phasen A–C, jeder Schritt = Text links + Zeichnung rechts (gestapelt auf dem Handy). Zeichnungen auf Schneidematte mit 1-cm-Raster */
+/* Aufbau wie im Dossier (pdf/Schmetterling_falten.pdf): Teile A–C mit 11 Schritten. Jeder Schritt = Text links, Zeichnung rechts, Labor darunter.
+   Texte und Zeichnungen (Ordner schmetterling/) stammen aus dem Dossier. Die Labore haben immer einen hellen Grund. */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{
-  --bg:#f7f5f2; --surface:#ffffff; --fg:#22201d; --muted:#6c675f; --line:#e1dcd4;
-  --grid:#e9e4dc; --accent:#d2603c; --accent-ink:#a8461f;
-  --paper:#e8744e; --paper-dark:#c2522d; --paper-back:#f7c9ab;
-  --paper2:#4f9a94; --paper2-dark:#36746f;
-  --wire:#8b9099; --bead:#3d68b0; --ok:#2c8657; --warn:#b4502c;
+  --bg:#faf7f8; --surface:#ffffff; --fg:#241e22; --muted:#6b5b62; --line:#e2d3d9;
+  --accent:#a0607a; --accent-ink:#7d3c50; --accent-tint:#f7eff2;
+  --ok:#25734a; --warn:#a33a24; --on:#ffffff;
   --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
   --f-body:"Inter","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#171513; --surface:#211e1b; --fg:#efebe5; --muted:#a8a197; --line:#37322c;
-  --grid:#2b2723; --accent:#ec8762; --accent-ink:#f0a080;
-  --paper:#e8805c; --paper-dark:#b4542f; --paper-back:#8a5a42;
-  --paper2:#5fb0a9; --paper2-dark:#3d7f79;
-  --wire:#9aa0a9; --bead:#6f9be0; --ok:#5cc08d; --warn:#e48a62; color-scheme:dark }}
+  --bg:#1a1518; --surface:#241d21; --fg:#f5eff2; --muted:#c0adb5; --line:#463840;
+  --accent:#c995a9; --accent-ink:#e5bccb; --accent-tint:#33282e; --ok:#6fcf9b; --warn:#f0967e; --on:#241e22; color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#171513; --surface:#211e1b; --fg:#efebe5; --muted:#a8a197; --line:#37322c;
-  --grid:#2b2723; --accent:#ec8762; --accent-ink:#f0a080;
-  --paper:#e8805c; --paper-dark:#b4542f; --paper-back:#8a5a42;
-  --paper2:#5fb0a9; --paper2-dark:#3d7f79;
-  --wire:#9aa0a9; --bead:#6f9be0; --ok:#5cc08d; --warn:#e48a62; color-scheme:dark }
-
-body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);
+  --bg:#1a1518; --surface:#241d21; --fg:#f5eff2; --muted:#c0adb5; --line:#463840;
+  --accent:#c995a9; --accent-ink:#e5bccb; --accent-tint:#33282e; --ok:#6fcf9b; --warn:#f0967e; --on:#241e22; color-scheme:dark }
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
-.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+img{max-width:100%;height:auto}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
-h1{font-size:clamp(28px,5vw,40px)}
-h2{font-size:21px}
-p{margin:0}
-b{font-weight:600}
-.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center}
-.hero .lead{color:var(--muted);margin-top:10px;max-width:44ch}
+h1{font-size:clamp(30px,5.4vw,44px)} h2{font-size:21px} h3{font-size:18px}
+p,ul,figure{margin:0} b{font-weight:600}
+a{color:var(--accent-ink)}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
+.hero>*{min-width:0}
+.lead{color:var(--muted);margin-top:10px}
 .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--muted);background:var(--surface)}
+.card,.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card>h2{margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bild{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;justify-content:center;align-items:center;gap:14px;color:#1a1d24}
+.bild img{display:block;max-height:270px;width:auto;min-width:0;object-fit:contain}
+.bild figure{flex:1 1 0;min-width:0;text-align:center;font-size:13px;font-weight:600;line-height:1.35}
+.bild figure img{margin:0 auto 6px;max-height:200px}
+.legende{font-size:14px;color:var(--muted);margin-top:8px}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
-.material{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.material ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
-.material h2{margin-bottom:10px}
+/* Häkchen */
+ul.check{list-style:none;padding:0;display:flex;flex-direction:column}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
 
-.phase{display:flex;align-items:baseline;gap:12px;margin-top:8px;border-bottom:2px solid var(--accent);padding-bottom:8px}
-.phase .tag{font:700 22px var(--f-display);color:var(--accent-ink)}
-.phase p{color:var(--muted);font-size:14px}
+/* Knöpfe */
+button{font:600 15px var(--f-body);border:1px solid var(--accent);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--accent-tint)}
+button.haupt,button[aria-pressed=true]{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-.step{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.step > div{min-width:0}
-.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
-  background:var(--accent);color:#fff;font:700 15px var(--f-display);margin-bottom:10px}
-.step h2{margin-bottom:8px;font-size:19px}
-.step p + p{margin-top:8px}
-.tip{margin-top:12px;font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px}
-figure{margin:0;display:flex;flex-direction:column;gap:8px}
-figure svg{width:100%;height:auto;display:block;border-radius:8px;background:var(--bg)}
-figcaption{font-size:13px;color:var(--muted)}
+/* Fortschritt */
+.balken{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 14px}
+.balken i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
 
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.lvl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.lvl .stufe{font:700 13px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
-.lvl ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px}
-.errors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.err{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.err h3{font-size:16px}
-.err p{font-size:14px;color:var(--muted)}
-.err .fix{color:var(--ok);font-weight:600;font-size:14px}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
+/* Teile A–D */
+.teil{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--tf);padding-bottom:10px;margin-top:12px;scroll-margin-top:12px}
+.teil span:last-child{margin-left:auto;font-size:14px;color:var(--muted);text-align:right}
+.teil h2{font-size:24px}.teil small{font:500 14px var(--f-body);color:var(--muted)}
+.bst{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tf);color:var(--tt);font:700 21px var(--f-display);flex:none}
+.tA{--tf:#8f4e65;--tt:#fff}.tB{--tf:#c195a9;--tt:#241e22}.tC{--tf:#eadbe2;--tt:#241e22}
+.ablauf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ablauf button{display:block;text-align:left;border:0;background:var(--tf);color:var(--tt);padding:12px 14px;line-height:1.35}
+.ablauf button:hover{filter:brightness(1.06)}
+.ablauf.drei{grid-template-columns:repeat(3,1fr)}
+.ablauf b{display:block;font:700 24px var(--f-display)}.ablauf small{display:block;font-weight:400;font-size:13px}
 
-/* SVG-Bausteine */
-.gl{stroke:var(--grid);fill:none}
-.front{fill:var(--paper)} .back{fill:var(--paper-back)}
-.p1{fill:var(--paper)} .p2{fill:var(--paper-dark)}
-.alt .p1{fill:var(--paper2)} .alt .p2{fill:var(--paper2-dark)}
-.edge{stroke:var(--paper-dark);stroke-width:1;fill:none}
-.valley{stroke:var(--fg);stroke-width:1.3;stroke-dasharray:6 4;fill:none;opacity:.7}
-.mount{stroke:var(--fg);stroke-width:1.3;stroke-dasharray:8 3 2 3;fill:none;opacity:.7}
-.ghost{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
-.arrow{stroke:var(--fg);stroke-width:1.6;fill:none}
-.dim{stroke:var(--muted);stroke-width:1.2;fill:none}
-.cut{stroke:var(--warn);stroke-width:2;stroke-dasharray:4 3;fill:none}
-.wire{stroke:var(--wire);stroke-width:2;fill:none;stroke-linecap:round}
-.bead{fill:var(--bead)}
-.lbl{fill:var(--muted);font:500 12px var(--f-body)}
-.lblb{fill:var(--fg);font:600 13px var(--f-body)}
-.okl{stroke:var(--ok);fill:none;stroke-width:2}
+/* Schritt */
+.step{display:grid;grid-template-columns:1fr 1.05fr;gap:16px 24px;align-items:start;scroll-margin-top:12px}
+.step>div{min-width:0}
+.step.fertig{border-color:var(--ok)}
+.kopf{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin-bottom:10px}
+.kopf input{width:24px;height:24px}
+.kopf .nr{color:var(--accent);margin-right:8px}
+.step p+p,.step p+ul,.step ul+p{margin-top:8px}
+.tip{margin-top:12px;font-size:15px;color:var(--muted);border-left:4px solid var(--accent);padding-left:10px}
+.tip.warn{border-left-color:var(--warn);color:var(--fg)}
 
-@media (max-width:720px){
-  .hero,.step,.levels,.errors,.material{grid-template-columns:1fr}
-  .card{padding:16px}
+/* Labore */
+.lab{grid-column:1/-1;background:var(--accent-tint);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.tag{display:inline-block;background:var(--accent-ink);color:var(--on);font:600 12px var(--f-body);padding:3px 9px;border-radius:4px;margin-right:6px;vertical-align:2px}
+.lab svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;user-select:none;-webkit-user-select:none}
+.lab .meldung+p,.lab p+p{margin:0}
+.meldung{font-weight:500;min-height:3.2em}
+.meldung.g{color:var(--ok);font-weight:600}.meldung.f{color:var(--warn);font-weight:600}
+.feld{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);width:min(320px,100%);height:32px}
+.stoffe{display:flex;flex-wrap:wrap;gap:8px}
+.stoffe button{padding:3px;width:48px;height:48px;background:var(--surface)}
+.stoffe button[aria-pressed=true]{outline:3px solid var(--accent-ink);outline-offset:1px}
+.stoffe svg{width:100%;height:100%;border:0;border-radius:5px}
+
+/* Pannen */
+.pannen{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panne{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.panne button{text-align:left;font-weight:500}
+.panne button.r{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:600}.panne button.x{border-color:var(--warn);color:var(--warn);opacity:1}
+
+@media (max-width:760px){
+  .hero,.step,.two,.pannen{grid-template-columns:1fr}
+  .ablauf.drei{grid-template-columns:1fr}
+  .step,.card{padding:16px}.lab{padding:12px}
+  .teil span:last-child{display:none}
 }
-@page{ size:A4; margin:10mm }
-@media print{
-  html{zoom:.8}
-  body{padding:0;font-size:14px;line-height:1.45}
-  .wrap{max-width:none;gap:12px}
-  .hero{grid-template-columns:1fr 1.1fr;gap:18px}
-  .material,.step{grid-template-columns:1fr 1fr;gap:18px}
-  .card{padding:14px 16px}
-  .errors{grid-template-columns:repeat(3,1fr);gap:10px}
-  .err{padding:12px}
-  .card,.err,.hero{break-inside:avoid}
-  .phase{break-after:avoid;margin-top:4px}
-}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:12mm}
+@media print{.lab,.stand,.ablauf,#weiterleiste{display:none}.step,.card{break-inside:avoid}.teil{break-after:avoid}html{zoom:.8}body{padding:0;background:#fff}}
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <pattern id="mat" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="gl"/></pattern>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker>
-    <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
-  </defs>
-</svg>
-
 <div class="wrap">
 
-  <header class="hero">
-    <div>
-      <div class="eyebrow">Textiles und Technisches Gestalten · Papier</div>
-      <h1>Schmetterling falten</h1>
-      <p class="lead">Aus zwei Papieren entstehen mit der Ziehharmonika-Faltung zwei Flügelpaare. Ein dünner Draht hält sie in der Mitte zusammen und wird zu den Fühlern.</p>
-      <div class="meta"><span class="chip">ca. 30–45 Min.</span><span class="chip">Deko · Zyklus 3</span><span class="chip">Technik: Ziehharmonika-Falz</span></div>
-    </div>
-    <figure>
-      <svg viewBox="0 0 420 240" role="img" aria-label="Zwei fertige Papierschmetterlinge">
-        <rect width="420" height="240" fill="url(#mat)"/>
-        <g class="bfly" data-mode="final" transform="translate(150,130)"></g>
-        <g class="bfly alt" data-mode="final" transform="translate(330,150) scale(.62) rotate(14)"></g>
-      </svg>
-    </figure>
-  </header>
+<header class="hero">
+  <div>
+    <div class="eyebrow">Textiles und Technisches Gestalten · Papier</div>
+    <h1>Schmetterling falten</h1>
+    <p class="lead">Aus zwei gefalteten Papierstücken entsteht ein Schmetterling. Dünner Draht verbindet die Flügel und bildet die Fühler.</p>
+    <div class="meta"><span class="chip">Zyklus 3</span><span class="chip">Ziehharmonikafaltung</span></div>
+  </div>
+  <div class="bild"><img src="schmetterling/schmetterling.webp" width="800" height="588" alt="Gefalteter Schmetterling mit vier Flügeln und zwei Fühlern mit Perlen"></div>
+</header>
 
-  <section class="card material">
-    <div>
-      <h2>Material</h2>
-      <ul>
-        <li>2 Papiere, je ca. <b>7 × 12 cm</b> (z. B. Origami-, Geschenk- oder Notenpapier)</li>
-        <li>Dünner Draht, ca. <b>20 cm</b> (Basteldraht, 0,3–0,5 mm)</li>
-        <li>2 kleine Perlen</li>
-      </ul>
-    </div>
-    <div>
-      <h2>Werkzeug</h2>
-      <ul>
-        <li>Schere</li>
-        <li>Falzbein oder Fingernagel zum Nachstreichen</li>
-        <li>Evtl. Seitenschneider für den Draht</li>
-      </ul>
-      <div class="legend" style="margin-top:12px">
-        <span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" class="valley"/></svg> Faltlinie</span>
-        <span><svg width="34" height="12" aria-hidden="true"><path d="M2 10 Q17 -4 32 8" class="arrow" marker-end="url(#ah)"/></svg> Faltrichtung</span>
-        <span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" class="cut"/></svg> Schneiden</span>
-      </div>
-    </div>
-  </section>
+<section class="card two">
+  <div><h2>Material</h2>
+    <ul class="check">
+      <li><label><input type="checkbox" id="m1"><span><b>2 Papierstücke</b> (ca. 7 × 12 cm; eines etwas kleiner)</span></label></li>
+      <li><label><input type="checkbox" id="m2"><span>Dünner Draht</span></label></li>
+      <li><label><input type="checkbox" id="m3"><span>2 kleine Perlen</span></label></li>
+    </ul></div>
+  <div><h2>Werkzeug</h2>
+    <ul class="check"><li><label><input type="checkbox" id="m4"><span>Schere</span></label></li></ul></div>
+</section>
 
-  <!-- PHASE A -->
-  <div class="phase"><span class="tag">A</span><div><h2>Die oberen Flügel</h2><p>Erstes Papier · Schritte 1–8</p></div></div>
+<nav class="ablauf drei" aria-label="Arbeitsablauf">
+  <button type="button" class="tA" data-teil="1"><b>A</b>Obere Flügel falten<small>Schritte 1–6</small></button>
+  <button type="button" class="tB" data-teil="7"><b>B</b>Untere Flügel falten<small>Schritte 7–8</small></button>
+  <button type="button" class="tC" data-teil="9"><b>C</b>Schmetterling zusammensetzen<small>Schritte 9–11</small></button>
+</nav>
 
-  <section class="card step">
-    <div>
-      <span class="num">1</span>
-      <h2>Mittellinie falten</h2>
-      <p>Das Papier quer und gerade vor euch auf den Tisch legen. Entlang der langen Seite einmal in der Mitte nach oben falten, gut nachstreichen und wieder öffnen.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Rechteckiges Papier mit Mittellinie">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <rect x="50" y="30" width="240" height="140" class="front"/>
-        <line x1="50" y1="100" x2="290" y2="100" class="valley"/>
-        <path d="M305 160 Q330 100 305 40" class="arrow" marker-end="url(#ah)"/>
-        <text x="170" y="190" text-anchor="middle" class="lbl">12 cm</text>
-        <text x="30" y="104" text-anchor="middle" class="lbl">7 cm</text>
-      </svg>
-      <figcaption>Der Knick in der Mitte ist die Hilfslinie für die nächsten Schritte.</figcaption>
-    </figure>
-  </section>
+<section class="card">
+  <h2>Zum Ausprobieren</h2>
+  <div class="reihe"><button type="button" data-lab="l-falt">Falt-Labor</button><button type="button" data-lab="l-zieh">Ziehharmonika-Labor</button><button type="button" data-lab="l-knick">Knick-Labor</button><button type="button" data-lab="l-farbe">Schmetterling gestalten</button><button type="button" data-lab="l-panne">Pannen-Check</button></div>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">2</span>
-      <h2>Linke Ecken zur Mitte</h2>
-      <p>Die obere und die untere linke Ecke zur Mittellinie falten. Links entsteht eine Spitze.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Linke Ecken zur Mitte gefaltet">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <polygon points="50,30 120,30 50,100" class="ghost"/>
-        <polygon points="50,170 120,170 50,100" class="ghost"/>
-        <polygon points="120,30 290,30 290,170 120,170 50,100" class="front"/>
-        <polygon points="50,100 120,30 120,170" class="back"/>
-        <line x1="50" y1="100" x2="120" y2="100" class="edge"/>
-        <line x1="120" y1="100" x2="290" y2="100" class="valley"/>
-        <path d="M40 40 Q50 80 92 92" class="arrow" marker-end="url(#ah)"/>
-        <path d="M40 160 Q50 120 92 108" class="arrow" marker-end="url(#ah)"/>
-      </svg>
-    </figure>
-  </section>
+<section class="card stand" id="stand">
+  <h2>Mein Stand</h2>
+  <p id="standtext" role="status"></p>
+  <div class="balken"><i id="balken"></i></div>
+  <div class="reihe"><button type="button" id="alle" aria-pressed="true">Alle Schritte</button><button type="button" id="einzeln" aria-pressed="false">Ein Schritt aufs Mal</button><button type="button" id="naechster" hidden>Nächster Schmetterling</button><button type="button" id="loeschen">Häkchen löschen</button></div>
+  <p class="legende">Deine Häkchen und deine Farben bleiben nur auf diesem Gerät gespeichert.</p>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">3</span>
-      <h2>Rechte Ecken zur Mitte</h2>
-      <p>Jetzt die beiden rechten Ecken genau gleich zur Mittellinie falten. Das Papier hat nun zwei Spitzen.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Sechseck mit zwei Spitzen">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <polygon points="290,30 220,30 290,100" class="ghost"/>
-        <polygon points="290,170 220,170 290,100" class="ghost"/>
-        <polygon points="50,100 120,30 220,30 290,100 220,170 120,170" class="front"/>
-        <polygon points="50,100 120,30 120,170" class="back"/>
-        <polygon points="290,100 220,30 220,170" class="back"/>
-        <line x1="50" y1="100" x2="120" y2="100" class="edge"/>
-        <line x1="220" y1="100" x2="290" y2="100" class="edge"/>
-        <path d="M300 40 Q290 80 248 92" class="arrow" marker-end="url(#ah)"/>
-        <path d="M300 160 Q290 120 248 108" class="arrow" marker-end="url(#ah)"/>
-      </svg>
-    </figure>
-  </section>
+<!-- TEIL A -->
+<div class="teil tA" data-von="1" data-bis="6"><span class="bst">A</span><h2>Obere Flügel falten</h2><span>Schritte 1–6 · Dossier S. 2–3</span></div>
 
-  <section class="card step">
-    <div>
-      <span class="num">4</span>
-      <h2>Wenden</h2>
-      <p>Das Papier umdrehen. Die gefalteten Ecken liegen jetzt unten auf dem Tisch.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Papier gewendet">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <polygon points="50,100 120,30 220,30 290,100 220,170 120,170" class="front"/>
-        <line x1="50" y1="100" x2="290" y2="100" class="valley" opacity=".35"/>
-        <path d="M140 20 A40 14 0 1 1 200 20" class="arrow" marker-end="url(#ah)" transform="translate(0,-2)"/>
-        <text x="170" y="196" text-anchor="middle" class="lblb">wenden</text>
-      </svg>
-    </figure>
-  </section>
+<section class="step" data-n="1">
+  <div><label class="kopf"><input type="checkbox" id="s1"><h3><span class="nr">1</span>Mittellinie falten</h3></label>
+    <p>Lege das grössere Papier quer vor dich. Falte es einmal der Länge nach in der Mitte. Öffne es wieder.</p></div>
+  <div class="bild"><figure><img src="schmetterling/mittellinie.webp" width="800" height="445" alt="Querliegendes Papier mit gestrichelter Linie in der Mitte">Waagrechte Mittellinie</figure></div>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">5</span>
-      <h2>Lange Ränder umfalten</h2>
-      <p>Den oberen und den unteren langen Rand je um ein paar Millimeter (ca. 5 mm) umfalten.</p>
-      <p class="tip">Wer die Ziehharmonika-Faltung kennt, sieht hier schon, wie es weitergeht.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Oberer und unterer Rand schmal umgefaltet">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <polygon points="50,100 120,30 220,30 290,100 220,170 120,170" class="front"/>
-        <polygon points="110,40 230,40 220,50 120,50" class="back"/>
-        <polygon points="110,160 230,160 220,150 120,150" class="back"/>
-        <path d="M170 14 Q186 24 176 38" class="arrow" marker-end="url(#ah)"/>
-        <path d="M170 186 Q186 176 176 162" class="arrow" marker-end="url(#ah)"/>
-        <path d="M244 30 V50" class="dim" marker-start="url(#ahm)" marker-end="url(#ahm)"/>
-        <text x="252" y="44" class="lbl">ca. 5 mm</text>
-      </svg>
-    </figure>
-  </section>
+<section class="step" data-n="2">
+  <div><label class="kopf"><input type="checkbox" id="s2"><h3><span class="nr">2</span>Erste Ecken falten</h3></label>
+    <p>Falte an einem kurzen Ende zuerst die <b>untere</b>, dann die <b>obere Ecke</b> bis zur Mittellinie.</p></div>
+  <div class="bild"><figure><img src="schmetterling/ecke-unten.webp" width="672" height="408" alt="Die untere linke Ecke liegt an der Mittellinie"></figure><figure><img src="schmetterling/ecke-oben.webp" width="670" height="435" alt="Beide linken Ecken liegen an der Mittellinie, links entsteht eine Spitze"></figure></div>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">6</span>
-      <h2>Ziehharmonika falten</h2>
-      <p>Weiter im Zickzack falten: einmal nach vorne, einmal nach hinten, immer gleich breit. Von oben und von unten bis zur Mitte.</p>
-      <p>Am Ende das Papier ein letztes Mal umdrehen und in der Mitte zusammenfalten. Es sieht jetzt wie eine kleine Ziehharmonika aus.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Schmaler gefalteter Streifen und Zickzack-Querschnitt">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <polygon points="50,100 120,30 220,30 290,100 220,170 120,170" class="ghost"/>
-        <polygon points="50,100 80,86 260,86 290,100 260,114 80,114" class="front"/>
-        <line x1="66" y1="93" x2="274" y2="93" class="edge"/>
-        <line x1="60" y1="100" x2="280" y2="100" class="edge"/>
-        <line x1="66" y1="107" x2="274" y2="107" class="edge"/>
-        <polyline points="150,180 156,140 162,180 168,140 174,180 180,140 186,180 192,140" fill="none" stroke="var(--paper-dark)" stroke-width="2"/>
-        <text x="204" y="166" class="lbl">Querschnitt</text>
-      </svg>
-      <figcaption>Gestrichelt: so gross war das Papier vorher.</figcaption>
-    </figure>
-  </section>
+<section class="step" data-n="3">
+  <div><label class="kopf"><input type="checkbox" id="s3"><h3><span class="nr">3</span>Weitere Ecken falten</h3></label>
+    <p>Falte die beiden Ecken am anderen Ende ebenfalls zur Mittellinie. Nun hat das Papier auf beiden Seiten eine Spitze.</p></div>
+  <div class="bild"><img src="schmetterling/vier-ecken.webp" width="800" height="454" alt="Alle vier Ecken sind gefaltet, das Papier hat links und rechts eine Spitze" style="max-height:220px"></div>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">7</span>
-      <h2>In der Mitte zusammenklappen</h2>
-      <p>Den Streifen quer in der Mitte zusammenklappen. Nehmt euch Zeit, damit beide Seiten gleich lang sind.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Streifen in der Mitte zum V geklappt">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <g class="bfly" data-mode="v" transform="translate(170,175)"></g>
-        <path d="M60 60 Q90 40 110 62" class="arrow" marker-end="url(#ah)"/>
-        <path d="M280 60 Q250 40 230 62" class="arrow" marker-end="url(#ah)"/>
-        <circle cx="170" cy="170" r="12" class="okl"/>
-        <text x="190" y="190" class="lbl">Mitte</text>
-      </svg>
-    </figure>
-  </section>
+<section class="step" data-n="4">
+  <div><label class="kopf"><input type="checkbox" id="s4"><h3><span class="nr">4</span>Ziehharmonikafaltung beginnen</h3></label>
+    <p>Falte am oberen und unteren langen Rand je einen schmalen Streifen von einigen Millimetern nach innen. <b>Wende</b> danach das Papier.</p></div>
+  <div class="bild"><figure><img src="schmetterling/streifen.webp" width="678" height="530" alt="Oben und unten ist ein schmaler Streifen nach innen gefaltet">Streifen falten</figure><figure><img src="schmetterling/wenden.webp" width="689" height="471" alt="Das Papier ist gewendet">Papier wenden</figure></div>
+  <div class="lab" id="l-falt">
+    <h3><span class="tag">Ausprobieren</span> Falt-Labor</h3>
+    <p>Falte die Schritte 1 bis 4 zuerst hier. Wähle immer, was als Nächstes kommt.</p>
+    <svg id="faltsvg" viewBox="0 0 640 290" role="img" aria-label="Papier, das Schritt für Schritt gefaltet wird"></svg>
+    <p id="falttext" class="meldung" role="status"></p>
+    <div class="reihe" id="faltknoepfe"><button type="button" data-a="s">Streifen falten</button><button type="button" data-a="l">Ecken links</button><button type="button" data-a="w">Papier wenden</button><button type="button" data-a="m">Mittellinie falten</button><button type="button" data-a="r">Ecken rechts</button></div>
+    <div class="reihe"><button type="button" id="faltneu">Neu beginnen</button></div>
+  </div>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">8</span>
-      <h2>Auffächern</h2>
-      <p>Die beiden Seiten leicht auffächern. Dabei die Mitte gut festhalten, damit die Faltung nicht wieder aufgeht.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Obere Flügel aufgefächert">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <g class="bfly" data-mode="upper" transform="translate(170,175)"></g>
-        <circle cx="170" cy="172" r="12" class="okl"/>
-        <text x="188" y="194" class="lbl">hier festhalten</text>
-      </svg>
-      <figcaption>Das ist das obere Flügelpaar.</figcaption>
-    </figure>
-  </section>
+<section class="step" data-n="5">
+  <div><label class="kopf"><input type="checkbox" id="s5"><h3><span class="nr">5</span>Abwechselnd falten</h3></label>
+    <p>Falte oben und unten weitere gleich breite Streifen. <b>Wende das Papier nach jedem Faltvorgang.</b> Wiederhole dies, bis ein schmaler Ziehharmonikastreifen entsteht.</p></div>
+  <div class="bild"><img src="schmetterling/abwechselnd.webp" width="1300" height="284" alt="Das Papier wird mit jeder Faltung schmaler, bis ein Streifen entsteht"></div>
+  <div class="lab" id="l-zieh">
+    <h3><span class="tag">Ausprobieren</span> Ziehharmonika-Labor</h3>
+    <p>Hier siehst du das Papier <b>von der Seite</b>. Falte 5-mal und finde heraus, warum das Wenden so wichtig ist.</p>
+    <svg id="ziehsvg" viewBox="0 0 640 250" role="img" aria-label="Querschnitt des Papiers mit den Falten"></svg>
+    <p id="ziehtext" class="meldung" role="status"></p>
+    <div class="reihe"><button type="button" id="zfalten" class="haupt">Streifen falten</button><button type="button" id="zwenden">Papier wenden</button><button type="button" id="zauf">Letzte Falte öffnen</button><button type="button" id="zneu">Neu beginnen</button></div>
+  </div>
+</section>
 
-  <!-- PHASE B -->
-  <div class="phase"><span class="tag">B</span><div><h2>Die unteren Flügel</h2><p>Zweites Papier · Schritte 9–10</p></div></div>
+<section class="step" data-n="6">
+  <div><label class="kopf"><input type="checkbox" id="s6"><h3><span class="nr">6</span>Flügel formen</h3></label>
+    <p>Knicke den Streifen in der <b>Mitte</b>, damit beide Seiten gleich lang sind. Fächere beide Seiten leicht auf und halte die Mitte fest.</p></div>
+  <div class="bild"><figure><img src="schmetterling/knicken.webp" width="687" height="498" alt="Der Streifen ist in der Mitte geknickt, beide Seiten zeigen nach oben">In der Mitte knicken</figure><figure><img src="schmetterling/auffaechern.webp" width="689" height="356" alt="Beide Flügel sind aufgefächert">Leicht auffächern</figure></div>
+  <div class="lab" id="l-knick">
+    <h3><span class="tag">Ausprobieren</span> Knick-Labor</h3>
+    <p>Der Streifen ist 12 cm lang. Wo musst du ihn knicken, damit der Schmetterling gerade fliegt?</p>
+    <svg id="knicksvg" viewBox="0 0 640 300" role="img" aria-label="Streifen mit Knickstelle, darunter die beiden Flügel"></svg>
+    <label class="feld" for="knick"><span>Knick bei: <b id="knickwert"></b></span><input type="range" id="knick" min="3" max="9" step="0.5" value="4"></label>
+    <p id="knicktext" class="meldung" role="status"></p>
+  </div>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">9</span>
-      <h2>Ziehharmonika über die kurze Seite</h2>
-      <p>Das zweite Papier parallel zur kurzen Seite im Zickzack falten. Das Prinzip ist das gleiche wie beim ersten Papier, nur ohne die Ecken.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Rechteck mit senkrechten Faltlinien und Zickzack-Querschnitt">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <rect x="50" y="20" width="240" height="130" class="front"/>
-        <g id="folds9"></g>
-        <polyline id="zig9" fill="none" stroke="var(--paper-dark)" stroke-width="2"/>
-        <text x="170" y="196" text-anchor="middle" class="lbl">Querschnitt: abwechselnd vor und zurück</text>
-      </svg>
-    </figure>
-  </section>
+<!-- TEIL B -->
+<div class="teil tB" data-von="7" data-bis="8"><span class="bst">B</span><h2>Untere Flügel falten</h2><span>Schritte 7–8 · Dossier S. 3</span></div>
 
-  <section class="card step">
-    <div>
-      <span class="num">10</span>
-      <h2>Kürzen und zusammenklappen</h2>
-      <p>Ist alles gefaltet, die beiden Enden um 2–3 mm abschneiden. Dann den Streifen in der Mitte zusammenklappen und auffächern.</p>
-      <p>Jetzt sind beide Flügelpaare fertig.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 200" role="img" aria-label="Gefalteter Streifen mit Schnittlinien an den Enden, daneben das untere Flügelpaar">
-        <rect width="340" height="200" fill="url(#mat)"/>
-        <rect x="62" y="30" width="22" height="140" class="front"/>
-        <line x1="70" y1="30" x2="70" y2="170" class="edge"/>
-        <line x1="77" y1="30" x2="77" y2="170" class="edge"/>
-        <line x1="54" y1="37" x2="92" y2="37" class="cut"/>
-        <line x1="54" y1="163" x2="92" y2="163" class="cut"/>
-        <text x="98" y="41" class="lbl">2–3 mm</text>
-        <path d="M130 100 H160" class="arrow" marker-end="url(#ah)"/>
-        <g class="bfly" data-mode="lower" transform="translate(250,50) scale(.95)"></g>
-      </svg>
-    </figure>
-  </section>
+<section class="step" data-n="7">
+  <div><label class="kopf"><input type="checkbox" id="s7"><h3><span class="nr">7</span>Zweites Papier falten</h3></label>
+    <p>Falte das zweite, etwas kleinere Papier von der kurzen Seite her zu einer Ziehharmonika. Die Falten verlaufen parallel zur langen Kante.</p></div>
+  <div class="bild"><figure><img src="schmetterling/ziehharmonika.webp" width="638" height="734" alt="Papier mit gleichmässigen Zickzackfalten" style="max-height:240px">Gleichmässige Falten</figure></div>
+</section>
 
-  <!-- PHASE C -->
-  <div class="phase"><span class="tag">C</span><div><h2>Zusammensetzen</h2><p>Draht und Perlen · Schritte 11–13</p></div></div>
+<section class="step" data-n="8">
+  <div><label class="kopf"><input type="checkbox" id="s8"><h3><span class="nr">8</span>Untere Flügel formen</h3></label>
+    <p>Kürze bei Bedarf die beiden Enden um <b>2–3 mm</b>. Knicke das gefaltete Papier in der Mitte und fächere die beiden Seiten leicht nach unten auf.</p></div>
+  <div class="bild"><figure><img src="schmetterling/untere.webp" width="800" height="596" alt="Die geknickte Ziehharmonika fächert nach unten auf" style="max-height:230px">Geknickte Ziehharmonika</figure></div>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">11</span>
-      <h2>Flügel auf den Draht legen</h2>
-      <p>Den Draht vor euch auf den Tisch legen und beide Flügelpaare darüber. Wie bei einem echten Schmetterling kommen die grösseren Flügel nach oben.</p>
-      <p>Die gefalteten Mitten liegen genau aneinander.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 220" role="img" aria-label="Oberes und unteres Flügelpaar auf dem Draht">
-        <rect width="340" height="220" fill="url(#mat)"/>
-        <g class="bfly" data-mode="wire" transform="translate(170,112) scale(.95)"></g>
-      </svg>
-    </figure>
-  </section>
+<!-- TEIL C -->
+<div class="teil tC" data-von="9" data-bis="11"><span class="bst">C</span><h2>Schmetterling zusammensetzen</h2><span>Schritte 9–11 · Dossier S. 4</span></div>
 
-  <section class="card step">
-    <div>
-      <span class="num">12</span>
-      <h2>Mit Draht verbinden</h2>
-      <p>Den Draht mehrmals um die Mitte wickeln. Die beiden Enden nach oben führen und dort fest zusammendrehen.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 220" role="img" aria-label="Draht um die Mitte gewickelt, Enden nach oben">
-        <rect width="340" height="220" fill="url(#mat)"/>
-        <g class="bfly" data-mode="coil" transform="translate(170,125) scale(.95)"></g>
-      </svg>
-    </figure>
-  </section>
+<section class="step" data-n="9">
+  <div><label class="kopf"><input type="checkbox" id="s9"><h3><span class="nr">9</span>Flügel zusammenlegen</h3></label>
+    <p>Lege den dünnen Draht auf den Tisch. Lege die beiden Flügelteile so darüber, dass sich die gefalteten <b>Mittelpunkte berühren</b>. Die grösseren Flügel liegen oben.</p></div>
+  <div class="bild"><figure><img src="schmetterling/zusammenlegen.webp" width="800" height="494" alt="Obere und untere Flügel treffen sich auf dem Draht" style="max-height:230px">Beide Flügelteile treffen sich in der Mitte</figure></div>
+</section>
 
-  <section class="card step">
-    <div>
-      <span class="num">13</span>
-      <h2>Fühler mit Perlen</h2>
-      <p>An beide Drahtenden je eine Perle stecken. Die Fühler auf die gewünschte Länge zurückschneiden und das Drahtende zu einer kleinen Schlaufe biegen, damit die Perle hält.</p>
-    </div>
-    <figure>
-      <svg viewBox="0 0 340 220" role="img" aria-label="Fertiger Schmetterling mit Perlen an den Fühlern">
-        <rect width="340" height="220" fill="url(#mat)"/>
-        <g class="bfly" data-mode="final" transform="translate(170,125) scale(.95)"></g>
-      </svg>
-      <figcaption>Fertig!</figcaption>
-    </figure>
-  </section>
+<section class="step" data-n="10">
+  <div><label class="kopf"><input type="checkbox" id="s10"><h3><span class="nr">10</span>Flügel mit Draht verbinden</h3></label>
+    <p>Wickle den dünnen Draht <b>mehrmals</b> um die Mitte beider Papierstücke. Drehe die Enden oben fest zusammen, sodass zwei Fühler entstehen.</p></div>
+  <div class="bild"><figure><img src="schmetterling/draht.webp" width="800" height="718" alt="Draht ist um die Mitte gewickelt, die Enden sind oben verdreht" style="max-height:240px">Draht um die Mitte wickeln</figure></div>
+</section>
 
-  <section>
-    <h2 style="margin-bottom:14px">Häufige Fehler</h2>
-    <div class="errors">
-      <div class="err">
-        <h3>Flügel ungleich lang</h3>
-        <p>Der Schmetterling sieht schief aus.</p>
-        <span class="fix">Lösung: Beim Zusammenklappen die Enden genau aufeinanderlegen.</span>
-      </div>
-      <div class="err">
-        <h3>Falten unterschiedlich breit</h3>
-        <p>Die Flügel fächern unregelmässig auf.</p>
-        <span class="fix">Lösung: Jede Falte gleich breit und scharf nachstreichen.</span>
-      </div>
-      <div class="err">
-        <h3>Faltung geht wieder auf</h3>
-        <p>Die Flügel öffnen sich ganz.</p>
-        <span class="fix">Lösung: Mitte festhalten und den Draht straff wickeln.</span>
-      </div>
-    </div>
-  </section>
+<section class="step" data-n="11">
+  <div><label class="kopf"><input type="checkbox" id="s11"><h3><span class="nr">11</span>Fühler verzieren</h3></label>
+    <p>Fädle an jedes Drahtende eine kleine <b>Perle</b>. Kürze die Fühler auf die gewünschte Länge und biege die Drahtenden vorsichtig um, damit die Perlen halten.</p></div>
+  <div class="bild"><figure><img src="schmetterling/fuehler.webp" width="800" height="649" alt="Zwei Fühler mit je einer Perle" style="max-height:240px">Je eine Perle pro Fühler</figure></div>
+</section>
+
+<div class="reihe" id="weiterleiste" hidden><button type="button" id="zurueck">Zurück</button><button type="button" id="weiter" class="haupt">Weiter</button><span id="wo"></span></div>
+
+<section class="card">
+  <h2>Fertig!</h2>
+  <p>Kontrolliere deinen Schmetterling:</p>
+  <ul class="check">
+    <li><label><input type="checkbox" id="k1"><span>Die Flügel sind <b>gleichmässig aufgefächert</b>.</span></label></li>
+    <li><label><input type="checkbox" id="k2"><span>Der Draht <b>sitzt fest</b>.</span></label></li>
+    <li><label><input type="checkbox" id="k3"><span>Beide Perlen <b>halten sicher</b>.</span></label></li>
+  </ul>
+  <p class="tip"><b>Tipp:</b> Unterschiedliche Papiere ergeben ganz verschiedene Schmetterlinge.</p>
+  <div class="lab" id="l-farbe" style="margin-top:16px">
+    <h3><span class="tag">Planen</span> Schmetterling gestalten</h3>
+    <p>Welche Papiere passen zusammen? Wähle für jeden Teil eine Farbe.</p>
+    <svg id="farbsvg" viewBox="0 0 640 330" role="img" aria-label="Vorschau deines Schmetterlings"></svg>
+    <div class="feld"><span>Obere Flügel</span><div class="stoffe" id="w-o" role="group" aria-label="Papier für die oberen Flügel"></div></div>
+    <div class="feld"><span>Untere Flügel</span><div class="stoffe" id="w-u" role="group" aria-label="Papier für die unteren Flügel"></div></div>
+    <div class="feld"><span>Perlen</span><div class="stoffe" id="w-p" role="group" aria-label="Farbe der Perlen"></div></div>
+    <label class="feld" for="faecher"><span>Flügel auffächern</span><input type="range" id="faecher" min="45" max="115" value="100"></label>
+    <div class="reihe"><button type="button" id="zufall">Überrasche mich</button></div>
+  </div>
+</section>
+
+<section class="card" id="l-panne" style="scroll-margin-top:12px">
+  <h2>Pannen-Check</h2>
+  <p style="margin-bottom:14px">Was ist hier schiefgelaufen? Wähle die Ursache. So vermeidest du die häufigsten Fehler.</p>
+  <div class="pannen" id="pannen"></div>
+</section>
 
 </div>
-
 <script>
 (function(){
-  var NS="http://www.w3.org/2000/svg";
-  function el(tag, attrs, parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
-  function parse(s){ return s.trim().split(/\s+/).map(function(p){ return p.split(",").map(Number); }); }
-  function mirror(pts){ return pts.map(function(p){ return [-p[0],p[1]]; }).reverse(); }
-  function sample(pts,n){
-    var seg=[],total=0,i;
-    for(i=0;i<pts.length-1;i++){ var d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]); seg.push(d); total+=d; }
-    var out=[];
-    for(var k=0;k<=n;k++){
-      var t=total*k/n, j=0;
-      while(j<seg.length-1 && t>seg[j]){ t-=seg[j]; j++; }
-      var f=seg[j]?Math.min(t/seg[j],1):0;
-      out.push([pts[j][0]+(pts[j+1][0]-pts[j][0])*f, pts[j][1]+(pts[j+1][1]-pts[j][1])*f]);
-    }
-    return out;
+"use strict";
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.append(e);return e};
+const melde=(e,t,a)=>{e.textContent=t;e.className="meldung"+(a?" "+a:"")};
+const zahl=x=>String(Math.round(x*10)/10).replace(".",",");
+/* Bewegung von 0 bis 1, am Schluss folgt «dann» */
+const ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const bewege=(dauer,f,dann)=>{const t0=performance.now();const g=t=>{const k=ruhig?1:Math.min(1,Math.max(0,(t-t0)/dauer));f(k*k*(3-2*k));if(k<1)requestAnimationFrame(g);else dann()};requestAnimationFrame(g)};
+const schrift={"font-family":"Inter,sans-serif","font-weight":600,"font-size":16,fill:"#7d3c50"};
+
+/* ---------- Gespeicherter Stand ---------- */
+const KEY="schmetterling_v1";
+let S={ck:{},w:0,n:1,einzeln:false,farbe:{o:1,u:2,p:1,f:100}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ck&&s.farbe)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const steps=[...document.querySelectorAll(".step")],haken=[...document.querySelectorAll(".check input,.kopf input")];
+
+function zeige(){
+  haken.forEach(h=>{h.checked=!!S.ck[h.id]});
+  steps.forEach(s=>{const n=+s.dataset.n;s.classList.toggle("fertig",!!S.ck["s"+n]);s.hidden=S.einzeln&&n!==S.n});
+  document.querySelectorAll(".teil").forEach(t=>{t.hidden=S.einzeln&&(S.n<+t.dataset.von||S.n>+t.dataset.bis)});
+  const f=steps.filter(s=>S.ck["s"+s.dataset.n]).length,bereit=steps.slice(0,11).every(s=>S.ck["s"+s.dataset.n]);
+  $("balken").style.width=f/11*100+"%";
+  $("standtext").textContent=f+" von 11 Schritten erledigt"+(S.w?" · "+S.w+(S.w===1?" Schmetterling":" Schmetterlinge")+" fertig":"")+(f===11?" · Dein Schmetterling ist fertig!":"");
+  $("naechster").hidden=!bereit;
+  $("alle").setAttribute("aria-pressed",!S.einzeln);$("einzeln").setAttribute("aria-pressed",S.einzeln);
+  $("weiterleiste").hidden=!S.einzeln;$("zurueck").disabled=S.n===1;$("weiter").disabled=S.n===11;$("wo").textContent="Schritt "+S.n+" von 11";
+}
+const hin=e=>e.scrollIntoView({block:"start"});
+function geh(n){S.n=n;save();zeige();hin(S.einzeln?steps[n-1].previousElementSibling.matches(".teil")?steps[n-1].previousElementSibling:steps[n-1]:steps[n-1])}
+haken.forEach(h=>h.addEventListener("change",()=>{S.ck[h.id]=h.checked;save();zeige()}));
+$("alle").onclick=()=>{S.einzeln=false;save();zeige()};
+$("einzeln").onclick=()=>{const o=steps.find(s=>!S.ck["s"+s.dataset.n]);S.einzeln=true;geh(o?+o.dataset.n:1)};
+$("weiter").onclick=()=>geh(Math.min(11,S.n+1));$("zurueck").onclick=()=>geh(Math.max(1,S.n-1));
+$("naechster").onclick=()=>{S.w++;for(let i=1;i<=11;i++)delete S.ck["s"+i];["k1","k2","k3"].forEach(k=>delete S.ck[k]);S.n=1;save();zeige()};
+/* Löschen erst beim zweiten Tippen */
+let sicher=0;
+$("loeschen").onclick=()=>{const b=$("loeschen");if(!sicher){b.textContent="Wirklich löschen?";sicher=setTimeout(()=>{sicher=0;b.textContent="Häkchen löschen"},4000);return}
+  clearTimeout(sicher);sicher=0;b.textContent="Häkchen löschen";S.ck={};S.w=0;S.n=1;save();zeige()};
+document.querySelectorAll("[data-teil]").forEach(b=>{b.onclick=()=>{const n=+b.dataset.teil;S.n=n;save();zeige();hin(steps[n-1].previousElementSibling)}});
+document.querySelectorAll("[data-lab]").forEach(b=>{b.onclick=()=>{const l=$(b.dataset.lab),s=l.closest(".step");if(s&&S.einzeln){S.n=+s.dataset.n;save();zeige()}hin(l)}});
+
+/* Flügel: Punkte am Rand, von der Mitte (0,0) aus gesehen, rechte Seite. Masse aus der Zeichnung im Dossier */
+const OBEN=[[56,-89],[88,-102],[163,-128],[137,-75],[131,-40],[101,-4]],UNTEN=[[106,22],[109,42],[96,69],[74,91],[51,100],[26,103]];
+function fluegel(g,P,seite,mass,weite,fuellung){
+  const pol=P.map(([x,y])=>[Math.atan2(y,x),Math.hypot(x,y)]),m=(pol[0][0]+pol[pol.length-1][0])/2;
+  const Q=pol.map(([a,r])=>{const w=m+(a-m)*weite;return [seite*Math.cos(w)*r*mass,Math.sin(w)*r*mass]}),F=[];
+  Q.forEach((q,i)=>{if(i){const v=Q[i-1];F.push([v,[(v[0]+q[0])/2,(v[1]+q[1])/2]],[[(v[0]+q[0])/2,(v[1]+q[1])/2],q])}});
+  el("path",{d:"M0 0L"+Q.join("L")+"Z",fill:fuellung},g);
+  F.forEach(([a,b],i)=>el("path",{d:`M0 0L${a}L${b}Z`,fill:i%2?"#000":"#fff","fill-opacity":i%2?.13:.12,stroke:"#2a2228","stroke-width":1,"stroke-linejoin":"round"},g));
+  el("path",{d:"M0 0L"+Q.join("L")+"Z",fill:"none",stroke:"#2a2228","stroke-width":2.2,"stroke-linejoin":"round"},g);
+}
+
+/* ---------- Falt-Labor ---------- */
+{
+  const svg=$("faltsvg"),T=$("falttext"),H=210,B=360,M=105,R=15,VORN="#fff",HINTEN="#e6c0cd",G=el("g",{},svg);
+  const info=el("text",Object.assign({x:20,y:272},schrift),svg);
+  let z,laeuft;
+  const poly=(p,f,a)=>el("path",Object.assign({d:"M"+p.join("L")+"Z",fill:f,stroke:"#2a2228","stroke-width":2.2,"stroke-linejoin":"round"},a),G);
+  const mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+  /* z: m = Mittellinie, e = Ecken [unten links, oben links, unten rechts, oben rechts], s = Streifen, w = gewendet; Werte 0 bis 1 */
+  function male(){
+    G.replaceChildren();
+    const [ul,ol,ur,or]=z.e,c=Math.cos(Math.PI*z.w),t=z.s*R;
+    G.setAttribute("transform",`translate(140,${30+M}) scale(1,${Math.abs(c)<.02?.02:Math.abs(c)}) translate(0,${-M})`);
+    if(c<0){const a=M-R,b=B-M+R;poly([[0,M],[a,R],[b,R],[B,M],[b,H-R],[a,H-R]],HINTEN);return}
+    const p=[];
+    ol?p.push([0,M],[M-t,t]):p.push([0,t]);or?p.push([B-M+t,t],[B,M]):p.push([B,t]);ur?p.push([B-M+t,H-t]):p.push([B,H-t]);ul?p.push([M-t,H-t]):p.push([0,H-t]);
+    if(!ol&&ul)p.push([0,M]);if(!or&&ur)p.splice(p.findIndex(q=>q[0]===B)+1,0,[B,M]);
+    poly(p,VORN);
+    if(z.m)el("path",{d:`M0 ${M}H${B}`,stroke:"#8f4e65","stroke-width":1.6,"stroke-dasharray":"8 5","stroke-opacity":z.m},G);
+    const ecke=(k,a,b,von,nach)=>{if(k)poly([a,b,mix(von,nach,k)],k<.5?VORN:HINTEN)};
+    ecke(ul,[0,M],[M,H],[0,H],[M,M]);ecke(ol,[0,M],[M,0],[0,0],[M,M]);ecke(ur,[B,M],[B-M,H],[B,H],[B-M,M]);ecke(or,[B,M],[B-M,0],[B,0],[B-M,M]);
+    if(z.s){const o=2*t;el("path",{d:`M${M-t-2} -3H${B-M+t+2}V${t-1}H${M-t-2}Z M${M-t-2} ${H+3}H${B-M+t+2}V${H-t+1}H${M-t-2}Z`,fill:"#fff"},G);
+      poly([[M-t,t],[B-M+t,t],[B-M,o],[M,o]],HINTEN);poly([[M-t,H-t],[B-M+t,H-t],[B-M,H-o],[M,H-o]],HINTEN)}
   }
-  function fan(g,pts,n,dx,dy){
-    dx=dx||0; dy=dy||0;
-    var s=sample(pts,n);
-    for(var i=0;i<n;i++){
-      el("polygon",{points:[dx+","+dy, (s[i][0]+dx)+","+(s[i][1]+dy), (s[i+1][0]+dx)+","+(s[i+1][1]+dy)].join(" "), "class":(i%2?"p2":"p1")}, g);
-    }
+  const zeig=()=>{info.textContent=z.w?"Aussenseite":"Innenseite"};
+  function neu(){z={m:0,e:[0,0,0,0],s:0,w:0};laeuft=false;male();zeig();melde(T,"Das grössere Papier liegt quer vor dir. Womit beginnst du?")}
+  function tu(a){
+    if(laeuft)return;
+    const l=z.e[0],r=z.e[2],ok=(t,w,f,dauer)=>{laeuft=true;bewege(dauer||600,k=>{f(k);male()},()=>{laeuft=false;zeig();melde(T,t,"g")})};
+    const nein=t=>melde(T,t,"f");
+    if(z.w)return melde(T,"Die Schritte 1 bis 4 sind fertig. Mit «Neu beginnen» kannst du nochmals üben.");
+    if(a==="m")return z.m?nein("Die Mittellinie ist schon gefaltet."):ok("Die Mittellinie zeigt dir, wie weit du die Ecken falten musst. Was kommt jetzt?",0,k=>{z.m=k});
+    if(!z.m)return nein("Noch nicht. Ohne Mittellinie weisst du nicht, wie weit du falten musst.");
+    if(a==="l"||a==="r"){const i=a==="l"?0:2;if(z.e[i])return nein("Diese Ecken sind schon gefaltet.");const fertig=a==="l"?r:l;
+      return ok(fertig?"Das Papier hat auf beiden Seiten eine Spitze. Wie geht es weiter?":"Zuerst die untere, dann die obere Ecke: Eine Spitze ist fertig. Und jetzt?",0,k=>{z.e[i]=Math.min(1,k*2);z.e[i+1]=Math.max(0,k*2-1)},1100)}
+    if(!l||!r)return nein("Falte zuerst alle vier Ecken zur Mittellinie.");
+    if(a==="s")return z.s?nein("Die Streifen sind schon gefaltet. Was machst du nach jedem Faltvorgang?"):ok("Oben und unten liegt ein schmaler Streifen. Was fehlt noch?",0,k=>{z.s=k});
+    if(!z.s)return nein("Noch nicht. Falte zuerst oben und unten einen schmalen Streifen.");
+    ok("Super! Die Ziehharmonikafaltung hat begonnen. Weiter geht es mit Schritt 5.",0,k=>{z.w=k},700);
   }
-  var UL=parse("-130,-50 -118,-80 -90,-100 -40,-105"), UR=mirror(UL);
-  var LL=parse("-95,10 -100,40 -85,70 -55,85"), LR=mirror(LL);
-  var VL=parse("-104,-120 -90,-128"), VR=mirror(VL);
-  function antennae(g,beads,long){
-    var y=long?-80:-64;
-    el("path",{d:"M-1,-8 C-4,-30 -14,"+(y+14)+" -22,"+y,"class":"wire"},g);
-    el("path",{d:"M1,-8 C4,-30 14,"+(y+14)+" 22,"+y,"class":"wire"},g);
-    if(beads){ el("circle",{cx:-22,cy:y-3,r:5.5,"class":"bead"},g); el("circle",{cx:22,cy:y-3,r:5.5,"class":"bead"},g); }
+  document.querySelectorAll("#faltknoepfe [data-a]").forEach(b=>{b.onclick=()=>tu(b.dataset.a)});$("faltneu").onclick=neu;neu();
+}
+
+/* ---------- Ziehharmonika-Labor ----------
+   Jede Falte dreht das Papier um 150 Grad. Mit Wenden wechselt die Richtung (Zickzack), ohne Wenden rollt es sich ein. */
+{
+  const svg=$("ziehsvg"),T=$("ziehtext"),N=5,U=38;let F,sicht,laeuft;
+  el("text",Object.assign({x:20,y:30},schrift),svg,"Blick von der Seite");const zahlen=el("text",Object.assign({x:620,y:30,"text-anchor":"end"},schrift),svg);
+  el("path",{d:"M30 214H610",stroke:"#d9ccd1","stroke-width":2},svg);el("path",{d:"M320 200V228",stroke:"#8f4e65","stroke-width":1.5,"stroke-dasharray":"4 3"},svg);el("text",Object.assign({x:320,y:244,"text-anchor":"middle"},schrift,{"font-size":13}),svg,"Mitte");
+  const L=el("path",{fill:"none",stroke:"#8f4e65","stroke-width":5,"stroke-linejoin":"round","stroke-linecap":"round"},svg);
+  function male(k=1){
+    const h=(N+1.5-F.length)*U,P=[[h,0]];let a=0;
+    for(let i=F.length-1;i>=0;i--){a+=F[i]*150*(i===F.length-1?k:1);const [x,y]=P[P.length-1],w=a*Math.PI/180;P.push([x+U*Math.cos(w),y-U*Math.sin(w)*sicht])}
+    L.setAttribute("d","M"+P.slice().reverse().map(([x,y])=>[320-x,130+y]).concat(P.map(([x,y])=>[320+x,130+y])).join("L"));
+    zahlen.textContent=F.length+" von "+N+" Falten";
   }
-  function coil(g){ for(var y=-8;y<=10;y+=4) el("line",{x1:-5,y1:y,x2:5,y2:y+2,"class":"wire"},g); }
-  document.querySelectorAll(".bfly").forEach(function(g){
-    var m=g.getAttribute("data-mode");
-    if(m==="v"){ fan(g,VL,6); fan(g,VR,6); return; }
-    if(m==="upper"){ fan(g,UL,14); fan(g,UR,14); return; }
-    if(m==="lower"){ fan(g,LL,12); fan(g,LR,12); return; }
-    if(m==="wire"){
-      el("path",{d:"M0,-40 V92 Q2,104 24,100","class":"wire"},g);
-      fan(g,UL,14,0,-6); fan(g,UR,14,0,-6); fan(g,LL,12,0,6); fan(g,LR,12,0,6);
-      el("path",{d:"M-140,-6 H-110","class":"wire",style:"stroke:none"},g);
-      return;
-    }
-    fan(g,LL,12); fan(g,LR,12); fan(g,UL,14); fan(g,UR,14);
-    coil(g);
-    antennae(g, m==="final", m==="coil");
-  });
-  // Schritt 9: Faltlinien und Querschnitt
-  var f=document.getElementById("folds9");
-  if(f){ for(var x=70,i=0;x<290;x+=20,i++) el("line",{x1:x,y1:20,x2:x,y2:150,"class":(i%2?"mount":"valley")},f); }
-  var z=document.getElementById("zig9");
-  if(z){ var pts=[]; for(var x2=50,j=0;x2<=290;x2+=20,j++) pts.push(x2+","+(j%2?162:176)); z.setAttribute("points",pts.join(" ")); }
+  const schlecht=()=>F.some((f,i)=>i&&f===F[i-1]);
+  function knoepfe(){$("zauf").disabled=!F.length}
+  function neu(){F=[];sicht=1;laeuft=false;male();knoepfe();melde(T,"Das Papier liegt flach. Falte oben und unten den ersten Streifen nach innen.")}
+  $("zfalten").onclick=()=>{
+    if(laeuft)return;
+    if(schlecht())return melde(T,"So wird es keine Ziehharmonika. Öffne die letzte Falte und wende das Papier.","f");
+    if(F.length===N)return melde(T,"Dein Streifen ist fertig. Mit «Neu beginnen» kannst du nochmals üben.");
+    F.push(sicht);laeuft=true;bewege(500,male,()=>{laeuft=false;knoepfe();
+      if(schlecht())melde(T,"Ohne Wenden rollt sich das Papier ein! Öffne die letzte Falte und wende zuerst.","f");
+      else if(F.length===N)melde(T,"Geschafft! Immer abwechselnd vor und zurück: So entsteht ein schmaler Ziehharmonikastreifen.","g");
+      else melde(T,"Gut gefaltet. Was musst du nach jedem Faltvorgang tun?","g")});
+  };
+  $("zwenden").onclick=()=>{
+    if(laeuft)return;const von=sicht;laeuft=true;
+    bewege(450,k=>{sicht=von*(1-2*k);male()},()=>{sicht=-von;laeuft=false;male();
+      if(schlecht()||F.length===N)return;
+      if(F.length&&F[F.length-1]===sicht)melde(T,"Jetzt hast du zweimal gewendet. Die letzte Falte liegt wieder oben.");
+      else melde(T,F.length?"Gewendet. Falte jetzt den nächsten, gleich breiten Streifen.":"Gewendet. Falte den ersten Streifen.","g")});
+  };
+  $("zauf").onclick=()=>{if(laeuft||!F.length)return;laeuft=true;bewege(350,k=>male(1-k),()=>{F.pop();laeuft=false;male();knoepfe();melde(T,"Die letzte Falte ist wieder offen.")})};
+  $("zneu").onclick=()=>{if(!laeuft)neu()};neu();
+}
+
+/* ---------- Knick-Labor ---------- */
+{
+  const svg=$("knicksvg"),male=()=>{
+    const p=$("knick").valueAsNumber,x0=140,E=30,x=x0+p*E;svg.replaceChildren();
+    el("path",{d:`M${x0} 42L${x0+26} 30H${x0+334}L${x0+360} 42L${x0+334} 54H${x0+26}Z`,fill:"#f3e6eb",stroke:"#2a2228","stroke-width":2,"stroke-linejoin":"round"},svg);
+    [36,42,48].forEach(y=>el("path",{d:`M${x0+14} ${y}H${x0+346}`,stroke:"#2a2228","stroke-width":.8},svg));
+    el("path",{d:`M${x} 20V64`,stroke:"#a33a24","stroke-width":3,"stroke-dasharray":"6 4"},svg);
+    const t=(a,v)=>el("text",Object.assign({x:a,y:84,"text-anchor":"middle"},schrift),svg,zahl(v)+" cm");t((x0+x)/2,p);t((x+x0+360)/2,12-p);
+    const g=el("g",{transform:`translate(320,268) rotate(${(6-p)*4})`},svg);fluegel(g,OBEN,-1,p/6*1.12,1,"#dfb6c4");fluegel(g,OBEN,1,(12-p)/6*1.12,1,"#dfb6c4");
+    $("knickwert").textContent=zahl(p)+" cm";const d=Math.abs(12-2*p);
+    if(!d)melde($("knicktext"),"Genau in der Mitte! Beide Flügel sind gleich lang.","g");
+    else melde($("knicktext"),`Ein Flügel ist ${zahl(d)} cm länger als der andere. ${d>2?"Der Schmetterling wird schief.":"Es fehlt nur noch wenig."}`,d>2?"f":"");
+  };
+  $("knick").addEventListener("input",male);male();
+}
+
+/* ---------- Schmetterling gestalten ---------- */
+{
+  const PA=[["Weiss","#ffffff"],["Bordeaux","#a5506c"],["Rosa gestreift","#eeb4c4","s"],["Gelb","#f2c94c"],["Orange gepunktet","#ef9a52","p"],["Blau","#5f86c4"],["Hellblau kariert","#8cc0dc","k"],["Grün gestreift","#7fb89a","s"],["Violett gepunktet","#8c7bb8","p"]],PE=[["Silber","#c9cdd3"],["Gold","#d9a93a"],["Rot","#c8323c"],["Blau","#3b6cc0"],["Grün","#3f9a63"],["Schwarz","#2b2b30"]];
+  const defs=el("defs",{},document.body.appendChild(el("svg",{width:0,height:0,style:"position:absolute","aria-hidden":"true"})));
+  PA.forEach(([,f,m],i)=>{const p=el("pattern",{id:"pa"+i,width:14,height:14,patternUnits:"userSpaceOnUse"},defs);el("rect",{width:14,height:14,fill:f},p);
+    if(m==="s")el("rect",{width:5,height:14,fill:"#fff"},p);if(m==="k"){el("rect",{width:7,height:14,fill:"#fff","fill-opacity":.5},p);el("rect",{width:14,height:7,fill:"#fff","fill-opacity":.5},p)}if(m==="p")el("circle",{cx:7,cy:7,r:2.8,fill:"#fff"},p)});
+  const gut=(v,n)=>Number.isInteger(v)&&v>=0&&v<n,C=S.farbe;if(!gut(C.o,PA.length))C.o=1;if(!gut(C.u,PA.length))C.u=2;if(!gut(C.p,PE.length))C.p=1;if(!(C.f>=45&&C.f<=115))C.f=100;
+  const wahl=(id,k,L,muster)=>{const B=L.map(([n,f],i)=>{const b=document.createElement("button");b.type="button";b.title=n;b.setAttribute("aria-label",n);const s=el("svg",{viewBox:"0 0 40 40","aria-hidden":"true"},b);muster?el("rect",{width:40,height:40,fill:`url(#pa${i})`},s):el("circle",{cx:20,cy:20,r:13,fill:f,stroke:"#2a2228"},s);b.onclick=()=>{C[k]=i;save();male()};$(id).append(b);return b});return ()=>B.forEach((b,i)=>b.setAttribute("aria-pressed",i===C[k]))};
+  const M=[wahl("w-o","o",PA,1),wahl("w-u","u",PA,1),wahl("w-p","p",PE)],svg=$("farbsvg");
+  function male(){
+    svg.replaceChildren();const g=el("g",{transform:"translate(320,180) scale(1.25)"},svg),w=C.f/100;
+    [-1,1].forEach(s=>fluegel(g,UNTEN,s,1,w,`url(#pa${C.u})`));[-1,1].forEach(s=>fluegel(g,OBEN,s,1,w,`url(#pa${C.o})`));
+    [-1,1].forEach(s=>{el("path",{d:`M${s} -8C${s*3} -45 ${s*12} -80 ${s*25} -100`,fill:"none",stroke:"#55505a","stroke-width":2},g);el("circle",{cx:s*26,cy:-104,r:6,fill:PE[C.p][1],stroke:"#2a2228","stroke-width":1.3},g)});
+    [-4,0,4].forEach(x=>el("rect",{x:x-2,y:-13,width:4,height:27,rx:2,fill:"#d5d8de",stroke:"#2a2228","stroke-width":1.1},g));
+    M.forEach(f=>f());$("faecher").value=C.f;
+  }
+  $("faecher").addEventListener("input",()=>{C.f=$("faecher").valueAsNumber;save();male()});
+  $("zufall").onclick=()=>{const z=n=>Math.floor(Math.random()*n);C.o=z(PA.length);do C.u=z(PA.length);while(C.u===C.o);C.p=z(PE.length);save();male()};
+  male();
+}
+
+/* ---------- Pannen-Check ---------- */
+[["Flügel ungleich lang","Der Schmetterling sieht schief aus.",["Der Draht ist zu dünn.","Der Streifen ist nicht in der Mitte geknickt.","Die Ecken sind gefaltet."],1,"Beim Zusammenklappen die Enden genau aufeinanderlegen."],
+ ["Falten unterschiedlich breit","Die Flügel fächern unregelmässig auf.",["Die Streifen sind nicht gleich breit gefaltet.","Das Papier ist gewendet worden.","Die Perlen sind zu gross."],0,"Jede Falte gleich breit falten und scharf nachstreichen."],
+ ["Faltung geht wieder auf","Die Flügel öffnen sich ganz.",["Die Fühler sind zu kurz.","Das Papier hat eine Mittellinie.","Der Draht sitzt zu locker."],2,"Mitte festhalten und den Draht straff wickeln."],
+ ["Perle fällt ab","Kaum ist der Schmetterling fertig, ist eine Perle weg.",["Das Drahtende ist nicht umgebogen.","Die Flügel sind zu weit aufgefächert.","Der Draht ist zu oft gewickelt."],0,"Das Drahtende hinter der Perle vorsichtig umbiegen."]
+].forEach(([t,p,o,r,l])=>{
+  const d=document.createElement("div");d.className="panne";const add=(n,x,c)=>{const e=document.createElement(n);e.textContent=x;if(c)e.className=c;d.append(e);return e};
+  add("h3",t);add("p",p);
+  const B=o.map((x,i)=>{const b=add("button",x);b.type="button";b.onclick=()=>{if(i===r){B.forEach(y=>{y.disabled=true});b.className="r";melde(m,"Richtig! Lösung: "+l,"g")}else{b.className="x";b.disabled=true;melde(m,"Das ist nicht die Ursache. Versuche es nochmals.","f")}};return b});
+  const m=add("p","","meldung");m.setAttribute("role","status");$("pannen").append(d);
+});
+zeige();
 })();
 </script>
-
 <script>
 if (window.parent !== window) {
   const reportHeight = () => {
@@ -506,3 +482,4 @@ if (window.parent !== window) {
 </script>
 </body>
 </html>
+
